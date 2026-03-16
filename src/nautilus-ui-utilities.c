@@ -618,6 +618,17 @@ nautilus_ui_timed_wait_stop (TimedWaitCancelCallback cancel_callback,
     timed_wait_free (wait);
 }
 
+#define UNMOUNT_NOTIFICATION_TIMEOUT 30
+
+static void
+withdraw_notification_cb (gpointer user_data)
+{
+    g_autofree gchar *notification_id = user_data;
+    NautilusApplication *application = nautilus_application_get_default ();
+
+    nautilus_application_withdraw_notification (application, notification_id);
+}
+
 static void
 notify_unmount_done (GMountOperation *op,
                      const gchar     *message,
@@ -644,6 +655,11 @@ notify_unmount_done (GMountOperation *op,
         g_notification_set_category (unplug, XDG_NOTIFICATION_CATEGORY_DEVICE_REMOVED);
 
         nautilus_application_send_notification (application, notification_id, unplug);
+
+        g_timeout_add_seconds_once (UNMOUNT_NOTIFICATION_TIMEOUT,
+                                    withdraw_notification_cb,
+                                    g_strdup (notification_id));
+
         g_object_unref (unplug);
         g_object_unref (icon);
         g_strfreev (strings);
