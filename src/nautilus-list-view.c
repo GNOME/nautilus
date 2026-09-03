@@ -15,7 +15,6 @@
 #include "nautilus-list-view.h"
 
 #include "libnautilus-extension/nautilus-column-private.h"
-#include "nautilus-column-chooser.h"
 #include "nautilus-column-utilities.h"
 #include "nautilus-directory.h"
 #include "nautilus-file.h"
@@ -26,6 +25,7 @@
 #include "nautilus-search-directory.h"
 #include "nautilus-star-cell.h"
 #include "nautilus-tag-manager.h"
+#include "nautilus-view-configure-dialog.h"
 #include "nautilus-view-item.h"
 #include "nautilus-view-model.h"
 
