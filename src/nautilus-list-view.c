@@ -439,7 +439,7 @@ create_column_editor (NautilusListView *view)
     NautilusFile *file;
 
     file = nautilus_list_base_get_directory_as_file (NAUTILUS_LIST_BASE (view));
-    column_chooser = nautilus_column_chooser_new (file);
+    column_chooser = nautilus_view_configure_dialog_new (file);
 
     g_signal_connect_swapped (column_chooser, "changed",
                               G_CALLBACK (apply_columns_settings),

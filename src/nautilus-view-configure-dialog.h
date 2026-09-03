@@ -14,8 +14,8 @@
 #include <adwaita.h>
 #include <gtk/gtk.h>
 
-#define NAUTILUS_TYPE_COLUMN_CHOOSER nautilus_column_chooser_get_type()
+#define NAUTILUS_TYPE_VIEW_CONFIGURE_DIALOG nautilus_view_configure_dialog_get_type()
 
-G_DECLARE_FINAL_TYPE (NautilusColumnChooser, nautilus_column_chooser, NAUTILUS, COLUMN_CHOOSER, AdwDialog);
+G_DECLARE_FINAL_TYPE (NautilusViewConfigureDialog, nautilus_view_configure_dialog, NAUTILUS, VIEW_CONFIGURE_DIALOG, AdwDialog);
 
-GtkWidget *nautilus_column_chooser_new             (NautilusFile            *file);
+GtkWidget *nautilus_view_configure_dialog_new             (NautilusFile            *file);

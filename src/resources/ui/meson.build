@@ -30,7 +30,7 @@ blueprint_names = [
   'nautilus-search-types-dialog',
   'nautilus-sidebar-row',
   'nautilus-toolbar',
-  'nautilus-view-configure-dialog.blp',
+  'nautilus-view-configure-dialog',
   'nautilus-view-controls',
   'nautilus-window',
   'shortcuts-dialog',

@@ -323,7 +323,7 @@ nautilus_column_class_init (NautilusColumnClass *class)
     /**
      * NautilusColumn:visible: (type gboolean)
      *
-     * Whether to show the NautilusColumn in a ColumnChooser.
+     * Whether to show the NautilusColumn in a ViewConfigureDialog.
      *
      * This is not meant to be used by extensions. The value may be changed
      * over the life of the NautilusColumn.
