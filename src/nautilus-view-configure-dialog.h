@@ -18,4 +18,6 @@
 
 G_DECLARE_FINAL_TYPE (NautilusViewConfigureDialog, nautilus_view_configure_dialog, NAUTILUS, VIEW_CONFIGURE_DIALOG, AdwDialog);
 
-GtkWidget *nautilus_view_configure_dialog_new             (NautilusFile            *file);
+AdwDialog *
+nautilus_view_configure_dialog_new (NautilusFile *file,
+                                    guint         view_id);

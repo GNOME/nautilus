@@ -10,7 +10,7 @@ template $NautilusViewConfigureDialog: Adw.Dialog {
     [top]
     Adw.HeaderBar {
       title-widget: Adw.WindowTitle window_title {
-        title: _("Visible Columns");
+        title: bind template.title;
       };
     }
 

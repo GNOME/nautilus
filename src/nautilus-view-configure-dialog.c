@@ -19,6 +19,7 @@
 #include "nautilus-global-preferences.h"
 #include "nautilus-metadata.h"
 #include "nautilus-tag-manager.h"
+#include "nautilus-view-info.h"
 
 #include "nautilus-column-utilities.h"
 
@@ -44,11 +45,15 @@ struct _NautilusViewConfigureDialog
     GtkListBoxRow *row_with_open_menu;
 
     gboolean show_starred_row;
+    guint view_id;
+    const char *title;
 };
 
 enum
 {
     PROP_FILE = 1,
+    PROP_TITLE,
+    PROP_VIEW_ID,
     NUM_PROPERTIES
 };
 
@@ -152,6 +157,25 @@ static const GActionEntry actions[] =
 };
 
 static void
+set_view_id (NautilusViewConfigureDialog *self,
+             guint                        view_id)
+{
+    switch (view_id)
+    {
+        case NAUTILUS_VIEW_LIST_ID:
+        {
+            self->title = _("Visible Columns");
+        }
+        break;
+
+        default:
+        {
+            g_assert_not_reached ();
+        }
+    }
+}
+
+static void
 nautilus_view_configure_dialog_set_property (GObject      *object,
                                              guint         param_id,
                                              const GValue *value,
@@ -166,6 +190,37 @@ nautilus_view_configure_dialog_set_property (GObject      *object,
         case PROP_FILE:
         {
             self->file = g_value_get_object (value);
+        }
+        break;
+
+        case PROP_VIEW_ID:
+        {
+            set_view_id (self, g_value_get_uint (value));
+            g_object_notify (object, "title");
+        }
+        break;
+
+        default:
+        {
+            G_OBJECT_WARN_INVALID_PROPERTY_ID (object, param_id, pspec);
+        }
+        break;
+    }
+}
+
+static void
+nautilus_view_configure_dialog_get_property (GObject    *object,
+                                             guint       param_id,
+                                             GValue     *value,
+                                             GParamSpec *pspec)
+{
+    NautilusViewConfigureDialog *self = NAUTILUS_VIEW_CONFIGURE_DIALOG (object);
+
+    switch (param_id)
+    {
+        case PROP_TITLE:
+        {
+            g_value_set_string (value, self->title);
         }
         break;
 
@@ -597,6 +652,7 @@ nautilus_view_configure_dialog_class_init (NautilusViewConfigureDialogClass *kla
     GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
     GObjectClass *oclass = G_OBJECT_CLASS (klass);
 
+    oclass->get_property = nautilus_view_configure_dialog_get_property;
     oclass->set_property = nautilus_view_configure_dialog_set_property;
     oclass->constructed = nautilus_view_configure_dialog_constructed;
     oclass->dispose = nautilus_view_configure_dialog_dispose;
@@ -625,7 +681,18 @@ nautilus_view_configure_dialog_class_init (NautilusViewConfigureDialogClass *kla
         g_param_spec_object ("file", NULL, NULL,
                              NAUTILUS_TYPE_FILE,
                              G_PARAM_CONSTRUCT_ONLY |
-                             G_PARAM_WRITABLE);
+                             G_PARAM_WRITABLE | G_PARAM_STATIC_STRINGS);
+
+    properties[PROP_TITLE] =
+        g_param_spec_string ("title", NULL, NULL,
+                             NULL,
+                             G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
+
+    properties[PROP_VIEW_ID] =
+        g_param_spec_uint ("view-id", NULL, NULL,
+                           NAUTILUS_VIEW_LIST_ID, NAUTILUS_VIEW_GRID_ID,
+                           NAUTILUS_VIEW_LIST_ID,
+                           G_PARAM_CONSTRUCT_ONLY | G_PARAM_WRITABLE | G_PARAM_STATIC_STRINGS);
 
     g_object_class_install_properties (oclass, G_N_ELEMENTS (properties), properties);
 }
@@ -658,8 +725,12 @@ nautilus_view_configure_dialog_init (NautilusViewConfigureDialog *self)
                              self, G_CONNECT_SWAPPED);
 }
 
-GtkWidget *
-nautilus_view_configure_dialog_new (NautilusFile *file)
+AdwDialog *
+nautilus_view_configure_dialog_new (NautilusFile *file,
+                                    guint         view_id)
 {
-    return g_object_new (NAUTILUS_TYPE_VIEW_CONFIGURE_DIALOG, "file", file, NULL);
+    return g_object_new (NAUTILUS_TYPE_VIEW_CONFIGURE_DIALOG,
+                         "file", file,
+                         "view-id", view_id,
+                         NULL);
 }
