@@ -49,11 +49,13 @@ struct _NautilusViewConfigureDialog
     guint view_id;
     const char *title;
     guint max_active;
+    const char *description;
 };
 
 enum
 {
-    PROP_FILE = 1,
+    PROP_DESCRIPTION = 1,
+    PROP_FILE,
     PROP_MAX_REACHED,
     PROP_TITLE,
     PROP_VIEW_ID,
@@ -168,6 +170,7 @@ set_view_id (NautilusViewConfigureDialog *self,
         case NAUTILUS_VIEW_LIST_ID:
         {
             self->title = _("Visible Columns");
+            self->description = NULL;
             self->max_active = G_MAXUINT;
         }
         break;
@@ -222,6 +225,12 @@ nautilus_view_configure_dialog_get_property (GObject    *object,
 
     switch (param_id)
     {
+        case PROP_DESCRIPTION:
+        {
+            g_value_set_string (value, self->description);
+        }
+        break;
+
         case PROP_MAX_REACHED:
         {
             g_value_set_boolean (value, self->current_active >= self->max_active);
@@ -720,6 +729,11 @@ nautilus_view_configure_dialog_class_init (NautilusViewConfigureDialogClass *kla
                            g_cclosure_marshal_generic,
                            G_TYPE_NONE,
                            2, G_TYPE_STRV, G_TYPE_STRV);
+
+    properties[PROP_DESCRIPTION] =
+        g_param_spec_string ("description", NULL, NULL,
+                             NULL,
+                             G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
     properties[PROP_FILE] =
         g_param_spec_object ("file", NULL, NULL,

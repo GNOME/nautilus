@@ -25,6 +25,8 @@ template $NautilusViewConfigureDialog: Adw.Dialog {
 
       Adw.PreferencesPage {
         Adw.PreferencesGroup {
+          description: bind template.description;
+
           ListBox list_box {
             selection-mode: none;
 
