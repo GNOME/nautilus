@@ -45,13 +45,16 @@ struct _NautilusViewConfigureDialog
     GtkListBoxRow *row_with_open_menu;
 
     gboolean show_starred_row;
+    guint current_active;
     guint view_id;
     const char *title;
+    guint max_active;
 };
 
 enum
 {
     PROP_FILE = 1,
+    PROP_MAX_REACHED,
     PROP_TITLE,
     PROP_VIEW_ID,
     NUM_PROPERTIES
@@ -165,6 +168,7 @@ set_view_id (NautilusViewConfigureDialog *self,
         case NAUTILUS_VIEW_LIST_ID:
         {
             self->title = _("Visible Columns");
+            self->max_active = G_MAXUINT;
         }
         break;
 
@@ -218,6 +222,12 @@ nautilus_view_configure_dialog_get_property (GObject    *object,
 
     switch (param_id)
     {
+        case PROP_MAX_REACHED:
+        {
+            g_value_set_boolean (value, self->current_active >= self->max_active);
+        }
+        break;
+
         case PROP_TITLE:
         {
             g_value_set_string (value, self->title);
@@ -238,8 +248,25 @@ notify_row_switch_cb (GObject    *object,
                       gpointer    user_data)
 {
     NautilusViewConfigureDialog *self = user_data;
+    guint active_rows = 0;    
 
     list_changed (self);
+
+    for (guint i = 0; i < g_list_model_get_n_items (self->model); i++)
+    {
+        g_autoptr (NautilusColumn) column = g_list_model_get_item (self->model, i);
+        gboolean visible;
+
+        g_object_get (column, "visible", &visible, NULL);
+
+        if (visible)
+        {
+            active_rows += 1;
+        }
+    }
+
+    self->current_active = active_rows;
+    g_object_notify_by_pspec (G_OBJECT (self), properties[PROP_MAX_REACHED]);
 }
 
 static GdkContentProvider *
@@ -374,6 +401,21 @@ on_create_row_menu_cb (GtkMenuButton *menu_button,
     }
 }
 
+static gboolean
+determine_row_sensitivity(GBinding*     binding,
+                          const GValue* from_value,
+                          GValue*       to_value,
+                          gpointer      user_data)
+{
+    AdwSwitchRow *row = (AdwSwitchRow *) g_binding_dup_target (binding);
+    gboolean is_sensitive = (row != NULL && adw_switch_row_get_active (row)) ||
+                            !g_value_get_boolean (from_value);
+
+    g_value_set_boolean (to_value, is_sensitive);
+
+    return TRUE;
+}
+
 static GtkWidget *
 add_list_box_row (GObject  *item,
                   gpointer  user_data)
@@ -397,11 +439,13 @@ add_list_box_row (GObject  *item,
 
     row = adw_switch_row_new ();
     adw_preferences_row_set_title (ADW_PREFERENCES_ROW (row), label);
-
-    /* Column can be en/disabled, add switch */
-    gtk_list_box_row_set_activatable (GTK_LIST_BOX_ROW (row), TRUE);
+    
     g_object_bind_property (column, "visible", row, "active",
                             G_BINDING_SYNC_CREATE | G_BINDING_BIDIRECTIONAL);
+    g_object_bind_property_full (self, "max-reached", row, "activatable",
+                                 G_BINDING_SYNC_CREATE | G_BINDING_INVERT_BOOLEAN,
+                                 determine_row_sensitivity,
+                                 NULL, self, NULL);
     g_signal_connect (row, "notify::active",
                       G_CALLBACK (notify_row_switch_cb),
                       self);
@@ -682,6 +726,11 @@ nautilus_view_configure_dialog_class_init (NautilusViewConfigureDialogClass *kla
                              NAUTILUS_TYPE_FILE,
                              G_PARAM_CONSTRUCT_ONLY |
                              G_PARAM_WRITABLE | G_PARAM_STATIC_STRINGS);
+
+    properties[PROP_MAX_REACHED] =
+        g_param_spec_boolean ("max-reached", NULL, NULL,
+                              FALSE,
+                              G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
 
     properties[PROP_TITLE] =
         g_param_spec_string ("title", NULL, NULL,
