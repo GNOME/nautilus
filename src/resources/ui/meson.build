@@ -12,7 +12,6 @@ blueprint_names = [
   'nautilus-files-view-select-items',
   'nautilus-files-view',
   'nautilus-grid-cell',
-  'nautilus-grid-view-captions-dialog',
   'nautilus-history-controls',
   'nautilus-name-cell',
   'nautilus-network-address-bar',

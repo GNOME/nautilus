@@ -43,7 +43,6 @@
 #include "nautilus-floating-bar.h"
 #include "nautilus-global-preferences.h"
 #include "nautilus-grid-view.h"
-#include "nautilus-grid-view-captions-dialog.h"
 #include "nautilus-list-view.h"
 #include "nautilus-metadata.h"
 #include "nautilus-mime-actions.h"
@@ -63,6 +62,7 @@
 #include "nautilus-tag-manager.h"
 #include "nautilus-trash-monitor.h"
 #include "nautilus-ui-utilities.h"
+#include "nautilus-view-configure-dialog.h"
 #include "nautilus-view-info.h"
 #include "nautilus-view-item.h"
 #include "nautilus-view-model.h"
@@ -2544,6 +2544,16 @@ action_visible_columns (GSimpleAction *action,
 }
 
 static void
+captions_changed_callback (NautilusFilesView *self,
+                           GStrv             *column_order G_GNUC_UNUSED,
+                           GStrv             *visible_columns)
+{
+    g_settings_set_strv (nautilus_icon_view_preferences,
+                         NAUTILUS_PREFERENCES_ICON_VIEW_CAPTIONS,
+                         (const char **) visible_columns);
+}
+
+static void
 action_visible_captions (GSimpleAction *action,
                          GVariant      *state,
                          gpointer       user_data)
@@ -2552,7 +2562,14 @@ action_visible_captions (GSimpleAction *action,
 
     g_return_if_fail (NAUTILUS_IS_GRID_VIEW (self->list_base));
 
-    nautilus_grid_view_captions_dialog_present (GTK_WIDGET (self));
+    AdwDialog *dialog = nautilus_view_configure_dialog_new (self->directory_as_file,
+                                                            NAUTILUS_VIEW_GRID_ID);
+
+    g_signal_connect_swapped (dialog, "changed",
+                              G_CALLBACK (captions_changed_callback),
+                              self);    
+
+    adw_dialog_present (dialog, GTK_WIDGET (self));
 }
 
 static void

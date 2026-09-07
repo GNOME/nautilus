@@ -17,6 +17,7 @@
 #include "libnautilus-extension/nautilus-column-private.h"
 #include "nautilus-file.h"
 #include "nautilus-global-preferences.h"
+#include "nautilus-grid-cell.h"
 #include "nautilus-metadata.h"
 #include "nautilus-tag-manager.h"
 #include "nautilus-view-info.h"
@@ -44,6 +45,7 @@ struct _NautilusViewConfigureDialog
     NautilusFile *file;
     GtkListBoxRow *row_with_open_menu;
 
+    gboolean show_name_row;
     gboolean show_starred_row;
     guint current_active;
     guint view_id;
@@ -171,7 +173,20 @@ set_view_id (NautilusViewConfigureDialog *self,
         {
             self->title = _("Visible Columns");
             self->description = NULL;
+            self->show_name_row = TRUE;
+            self->show_starred_row = TRUE;
             self->max_active = G_MAXUINT;
+        }
+        break;
+
+        case NAUTILUS_VIEW_GRID_ID:
+        {
+            self->title = _("Grid View Captions");
+            self->description = _("Add information to be displayed beneath file and folder names. "
+                                  "More information will appear when zooming closer.");
+            self->show_name_row = FALSE;
+            self->show_starred_row = FALSE;
+            self->max_active = NAUTILUS_GRID_CELL_N_CAPTIONS;
         }
         break;
 
@@ -204,6 +219,7 @@ nautilus_view_configure_dialog_set_property (GObject      *object,
         {
             set_view_id (self, g_value_get_uint (value));
             g_object_notify (object, "title");
+            g_object_notify (object, "description");
         }
         break;
 
@@ -396,9 +412,9 @@ on_create_row_menu_cb (GtkMenuButton *menu_button,
     g_simple_action_set_enabled (G_SIMPLE_ACTION (action_up), TRUE);
     g_simple_action_set_enabled (G_SIMPLE_ACTION (action_down), TRUE);
 
-    if (row_index <= 1)
+    if (row_index == 0 || (self->show_name_row && row_index <= 1))
     {
-        /* "Name" is always the first column */
+        /* If shown, "name" is always the first row */
         g_simple_action_set_enabled (G_SIMPLE_ACTION (action_up), FALSE);
     }
     guint last_movable_index =
@@ -433,16 +449,20 @@ add_list_box_row (GObject  *item,
     NautilusViewConfigureDialog *self = user_data;
     const char *label = nautilus_column_peek_label (column);
     const char *name = nautilus_column_peek_name (column);
-    GtkWidget *row;
+    GtkWidget *row = NULL;
     GtkWidget *menu_button;
     GtkWidget *drag_image;
     GtkEventController *controller;
 
     if (g_strcmp0 (name, "name") == 0)
     {
-        row = adw_action_row_new ();
-        adw_action_row_add_prefix (ADW_ACTION_ROW (row), gtk_image_new ());
-        adw_preferences_row_set_title (ADW_PREFERENCES_ROW (row), label);
+        //if (self->show_name_row)
+        {
+            row = adw_action_row_new ();
+            adw_action_row_add_prefix (ADW_ACTION_ROW (row), gtk_image_new ());
+            adw_preferences_row_set_title (ADW_PREFERENCES_ROW (row), label);
+        }
+
         return row;
     }
 
@@ -538,6 +558,14 @@ nautilus_view_configure_dialog_close_attempt (NautilusViewConfigureDialog *self)
     g_auto (GStrv) visible_columns = get_column_names (self, TRUE);
     gboolean has_custom;
 
+    if (self->view_id == NAUTILUS_VIEW_GRID_ID)
+    {
+        nautilus_file_set_metadata (self->file,
+                                    NAUTILUS_METADATA_KEY_ICON_VIEW_CAPTIONS,
+                                    NAUTILUS_METADATA_STRING, NULL);
+        return;
+    }
+
     has_custom = adw_switch_row_get_active (ADW_SWITCH_ROW (self->use_custom_row));
     if (has_custom)
     {
@@ -584,9 +612,12 @@ use_default_clicked_callback (GtkWidget *button,
                               gpointer   user_data)
 {
     NautilusViewConfigureDialog *self = user_data;
+
     g_auto (GStrv) default_columns = NULL;
     g_auto (GStrv) default_order = NULL;
 
+    if (self->view_id == NAUTILUS_VIEW_LIST_ID)
+    {
     nautilus_column_save_metadata (self->file, NULL, NULL);
 
     /* set view values ourselves, as new metadata could not have been
@@ -596,6 +627,13 @@ use_default_clicked_callback (GtkWidget *button,
     default_order = nautilus_column_get_default_column_order (self->file);
     set_visible_columns (self, default_columns);
     set_column_order (self, default_order);
+    }
+    else if (self->view_id == NAUTILUS_VIEW_GRID_ID)
+    {
+        nautilus_file_set_metadata (self->file,
+                                    NAUTILUS_METADATA_KEY_ICON_VIEW_CAPTIONS,
+                                    NAUTILUS_METADATA_STRING, NULL);
+    }
 
     gtk_widget_set_visible (self->use_custom_box, TRUE);
     adw_switch_row_set_active (ADW_SWITCH_ROW (self->use_custom_row), FALSE);
@@ -626,6 +664,11 @@ populate_list (NautilusViewConfigureDialog *self)
         NautilusColumn *column = l->data;
         const char *name = nautilus_column_peek_name (column);
 
+        if (!self->show_name_row && strcmp (name, "name") == 0)
+        {
+            continue;
+        }
+
         if (strcmp (name, "starred") == 0)
         {
             star_column = l->data;
@@ -636,13 +679,16 @@ populate_list (NautilusViewConfigureDialog *self)
     }
 
     /* Assure star column is always shown last */
-    if (star_column != NULL && can_star_contents (self->file))
+    if (self->show_starred_row && star_column != NULL && can_star_contents (self->file))
     {
         /* Translators: Shown in the column chooser dialog, but not in
          *              the actual column header */
         g_object_set (star_column, "label", _("Starred"), NULL);
         g_list_store_append (G_LIST_STORE (self->model), star_column);
-        self->show_starred_row = TRUE;
+    }
+    else
+    {
+        self->show_starred_row = FALSE;
     }
 
     set_visible_columns (self, visible_columns);
@@ -654,14 +700,13 @@ populate_list (NautilusViewConfigureDialog *self)
 static void
 nautilus_view_configure_dialog_constructed (GObject *object)
 {
-    NautilusViewConfigureDialog *self;
-    const char *name = NULL;
+    NautilusViewConfigureDialog *self = NAUTILUS_VIEW_CONFIGURE_DIALOG (object);
+    const char *name = nautilus_file_get_display_name (self->file);
     gboolean has_custom_columns;
+    gboolean special_folder = is_special_folder (self);
 
     G_OBJECT_CLASS (nautilus_view_configure_dialog_parent_class)->constructed (object);
 
-    self = NAUTILUS_VIEW_CONFIGURE_DIALOG (object);
-    name = nautilus_file_get_display_name (self->file);
 
     adw_window_title_set_subtitle (ADW_WINDOW_TITLE (self->window_title), name);
 
@@ -670,10 +715,11 @@ nautilus_view_configure_dialog_constructed (GObject *object)
     has_custom_columns = nautilus_column_has_custom_settings (self->file);
 
     adw_switch_row_set_active (ADW_SWITCH_ROW (self->use_custom_row), has_custom_columns);
-    gtk_widget_set_visible (self->use_custom_box, !has_custom_columns);
+
+    gtk_widget_set_visible (self->use_custom_box, !special_folder && !has_custom_columns);
     adw_banner_set_revealed (ADW_BANNER (self->banner), has_custom_columns);
 
-    if (is_special_folder (self))
+    if (special_folder)
     {
         adw_banner_set_button_label (ADW_BANNER (self->banner), NULL);
     }
