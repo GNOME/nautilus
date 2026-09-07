@@ -10,6 +10,7 @@
 #include "nautilus-global-preferences.h"
 #include "nautilus-grid-cell.h"
 #include "nautilus-list-base-private.h"
+#include "nautilus-metadata.h"
 #include "nautilus-view-cell.h"
 #include "nautilus-view-item.h"
 #include "nautilus-view-model.h"
@@ -156,13 +157,10 @@ get_default_zoom_level (void)
 }
 
 static void
-set_captions_from_preferences (NautilusGridView *self)
+apply_captions_settings (NautilusGridView *self,
+                         const GStrv       captions)
 {
-    g_auto (GStrv) value = NULL;
     gint n_captions_for_zoom_level;
-
-    value = g_settings_get_strv (nautilus_icon_view_preferences,
-                                 NAUTILUS_PREFERENCES_ICON_VIEW_CAPTIONS);
 
     /* Set a celling on the number of captions depending on the zoom level. */
     n_captions_for_zoom_level = MIN ((uint) self->zoom_level + 1,
@@ -171,19 +169,43 @@ set_captions_from_preferences (NautilusGridView *self)
     /* Reset array to zeros beforehand, as we may not refill all elements. */
     memset (&self->caption_attributes, 0, sizeof (self->caption_attributes));
     for (gint i = 0, quark_i = 0;
-         value[i] != NULL && quark_i < n_captions_for_zoom_level;
+         captions[i] != NULL && quark_i < n_captions_for_zoom_level;
          i++)
     {
-        if (g_strcmp0 (value[i], "none") == 0)
+        if (g_strcmp0 (captions[i], "none") == 0)
         {
             continue;
         }
 
         /* Convert to quarks in advance, otherwise each NautilusFile attribute
          * getter would call g_quark_from_string() once for each file. */
-        self->caption_attributes[quark_i] = g_quark_from_string (value[i]);
+        self->caption_attributes[quark_i] = g_quark_from_string (captions[i]);
         quark_i++;
     }
+}
+
+static GStrv
+get_captions (NautilusFile *file)
+{
+    const GStrv custom_captions =
+        nautilus_file_get_metadata_list (file, NAUTILUS_METADATA_KEY_ICON_VIEW_CAPTIONS);
+
+    if (custom_captions != NULL && custom_captions[0] != NULL)
+    {
+        return g_strdupv (custom_captions);
+    }
+
+    return g_settings_get_strv (nautilus_icon_view_preferences,
+                                NAUTILUS_PREFERENCES_ICON_VIEW_CAPTIONS);
+}
+
+static void
+update_captions_from_metadata_and_preferences (NautilusGridView *self)
+{
+    NautilusFile *file = nautilus_list_base_get_directory_as_file (NAUTILUS_LIST_BASE (self));
+    g_auto (GStrv) captions = get_captions (file);
+
+    apply_captions_settings (self, captions);
 }
 
 static void
@@ -208,7 +230,7 @@ real_set_zoom_level (NautilusListBase *list_base,
     /* The zoom level may change how many captions are allowed. Update it before
      * notifying the icon size change, under the assumption that NautilusGridCell
      * updates captions whenever the icon size is set*/
-    set_captions_from_preferences (self);
+    update_captions_from_metadata_and_preferences (self);
 
     g_object_notify (G_OBJECT (self), "icon-size");
 }
@@ -389,7 +411,7 @@ real_set_sort_state (NautilusListBase *list_base,
 static void
 on_captions_preferences_changed (NautilusGridView *self)
 {
-    set_captions_from_preferences (self);
+    update_captions_from_metadata_and_preferences (self);
 
     /* Hack: this relies on the assumption that NautilusGridCell updates
      * captions whenever the icon size is set (even if it's the same value). */
@@ -550,7 +572,7 @@ nautilus_grid_view_init (NautilusGridView *self)
 
     gtk_widget_add_css_class (GTK_WIDGET (self), "nautilus-grid-view");
 
-    set_captions_from_preferences (self);
+    update_captions_from_metadata_and_preferences (self);
     g_signal_connect_object (nautilus_icon_view_preferences,
                              "changed::" NAUTILUS_PREFERENCES_ICON_VIEW_CAPTIONS,
                              G_CALLBACK (on_captions_preferences_changed),

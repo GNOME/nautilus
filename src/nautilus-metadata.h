@@ -17,6 +17,7 @@
 
 /* Per-file */
 
+#define NAUTILUS_METADATA_KEY_ICON_VIEW_CAPTIONS            "nautilus-icon-view-captions"
 #define NAUTILUS_METADATA_KEY_ICON_VIEW_SORT_BY          	"nautilus-icon-view-sort-by"
 #define NAUTILUS_METADATA_KEY_ICON_VIEW_SORT_REVERSED    	"nautilus-icon-view-sort-reversed"
 
