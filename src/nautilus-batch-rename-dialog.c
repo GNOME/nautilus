@@ -1033,6 +1033,8 @@ update_display_text (NautilusBatchRenameDialog *dialog)
 
     dialog->new_names = batch_rename_dialog_get_new_names (dialog);
 
+    cancel_conflict_check (dialog);
+
     if (have_unallowed_character (dialog))
     {
         return;
