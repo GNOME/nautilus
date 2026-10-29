@@ -111,7 +111,12 @@ update_labels (NautilusNameCell *self)
     const gchar *fts_snippet = NULL;
 
     item = nautilus_view_cell_get_item (NAUTILUS_VIEW_CELL (self));
-    g_return_if_fail (item != NULL);
+    if (item == NULL)
+    {
+        /* Not bound yet. */
+        return;
+    }
+
     file = nautilus_view_item_get_file (item);
 
     path_text = get_path_text (file,
@@ -495,15 +500,28 @@ nautilus_name_cell_set_path (NautilusNameCell *self,
                              GQuark            path_attribute_q,
                              GFile            *base_location)
 {
+    if (self->path_attribute_q == path_attribute_q &&
+        self->file_path_base_location == base_location)
+    {
+        return;
+    }
+
     self->path_attribute_q = path_attribute_q;
     g_set_object (&self->file_path_base_location, base_location);
+    update_labels (self);
 }
 
 void
 nautilus_name_cell_set_show_snippet (NautilusNameCell *self,
                                      gboolean          show)
 {
+    if (self->show_snippet == show)
+    {
+        return;
+    }
+
     self->show_snippet = show;
+    update_labels (self);
 }
 
 GtkTreeExpander *
