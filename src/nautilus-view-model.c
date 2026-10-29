@@ -654,6 +654,43 @@ nautilus_view_model_add_items (NautilusViewModel *self,
     }
 }
 
+/**
+ * nautilus_view_model_replace_all_items:
+ *
+ * Like nautilus_view_model_remove_all_items() followed by
+ * nautilus_view_model_add_items(), but in a single model change, so the view
+ * can reuse the widgets of the removed items for the added ones.
+ */
+void
+nautilus_view_model_replace_all_items (NautilusViewModel *self,
+                                       GPtrArray         *items)
+{
+    GListStore *store = G_LIST_STORE (gtk_filter_list_model_get_model (self->root_filter_model));
+    g_autoptr (GPtrArray) sorted_items = g_ptr_array_copy (items, NULL, NULL);
+
+    g_ptr_array_set_free_func (sorted_items, NULL);
+
+    g_hash_table_remove_all (self->map_files_to_model);
+    g_hash_table_remove_all (self->directory_reverse_map);
+
+    /* The first added file becomes the initial focus and scroll anchor.
+     * With no subdirectories left, all of them go into the root store. */
+    g_ptr_array_sort_values_with_data (sorted_items, compare_data_func, self);
+
+    for (guint i = 0; i < sorted_items->len; i++)
+    {
+        NautilusViewItem *item = NAUTILUS_VIEW_ITEM (g_ptr_array_index (sorted_items, i));
+
+        g_hash_table_insert (self->map_files_to_model,
+                             nautilus_view_item_get_file (item),
+                             item);
+    }
+
+    g_list_store_splice (store,
+                         0, g_list_model_get_n_items (G_LIST_MODEL (store)),
+                         sorted_items->pdata, sorted_items->len);
+}
+
 void
 nautilus_view_model_clear_subdirectory (NautilusViewModel *self,
                                         NautilusViewItem  *item)
