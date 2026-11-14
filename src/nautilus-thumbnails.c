@@ -285,15 +285,16 @@ thumbnail_result_free (ThumbnailResult *result)
 G_DEFINE_AUTOPTR_CLEANUP_FUNC (ThumbnailResult, thumbnail_result_free)
 
 static GdkTexture *
-scale_image_to_texture (GlyImage   *image,
-                        GdkDisplay *display)
+scale_image_to_texture (GlyImage    *image,
+                        GdkDisplay  *display,
+                        GError     **error)
 {
     g_autoptr (GlyFrameRequest) frame_request = gly_frame_request_new ();
     g_autoptr (GlyFrame) frame = NULL;
     gint max_size = nautilus_thumbnail_get_max_size ();
 
     gly_frame_request_set_scale (frame_request, max_size, max_size);
-    frame = gly_image_get_specific_frame (image, frame_request, NULL);
+    frame = gly_image_get_specific_frame (image, frame_request, error);
 
     if (frame == NULL)
     {
@@ -335,11 +336,31 @@ thumbnail_load_from_stream_thread (GTask        *task,
                                    gpointer      task_data,
                                    GCancellable *cancellable)
 {
+    GdkDisplay *display = task_data;
+
+    if (display == NULL)
+    {
+        g_task_return_new_error (task,
+                                 G_IO_ERROR,
+                                 G_IO_ERROR_FAILED,
+                                 "Failed to load thumbnail");
+
+        return;
+    }
+
     GInputStream *self = source_object;
+    g_autoptr (GError) error = NULL;
     g_autoptr (GlyLoader) loader = gly_loader_new_for_stream (self);
-    g_autoptr (GlyImage) image = gly_loader_load (loader, NULL);
-    GdkDisplay *display = g_task_get_task_data (task);
-    GdkTexture *texture = scale_image_to_texture (image, display);
+    g_autoptr (GlyImage) image = gly_loader_load (loader, &error);
+
+    if (image == NULL)
+    {
+        g_task_return_error (task, g_steal_pointer (&error));
+
+        return;
+    }
+
+    GdkTexture *texture = scale_image_to_texture (image, display, &error);
 
     if (texture != NULL)
     {
@@ -354,10 +375,7 @@ thumbnail_load_from_stream_thread (GTask        *task,
     }
     else
     {
-        g_task_return_error (task,
-                             g_error_new (G_IO_ERROR,
-                                          G_IO_ERROR_FAILED,
-                                          "Failed to load thumbnail"));
+        g_task_return_error (task, g_steal_pointer (&error));
     }
 }
 
@@ -367,16 +385,12 @@ thumbnail_load_from_stream_async (GInputStream        *stream,
                                   GAsyncReadyCallback  callback,
                                   gpointer             user_data)
 {
-    GdkDisplay *display = gdk_display_get_default ();
-
-    g_return_if_fail (display != NULL);
-
     g_autoptr (GTask) task = g_task_new (stream, cancellable, callback, user_data);
 
     /* We're potentially starving other important threads from reaching the
      *  thread pool, so lets reduce the priority. */
     g_task_set_priority (task, G_PRIORITY_LOW);
-    g_task_set_task_data (task, display, NULL);
+    g_task_set_task_data (task, gdk_display_get_default (), NULL);
 
     g_task_run_in_thread (task, thumbnail_load_from_stream_thread);
 }
