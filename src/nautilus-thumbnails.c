@@ -336,6 +336,11 @@ thumbnail_load_from_stream_thread (GTask        *task,
                                    gpointer      task_data,
                                    GCancellable *cancellable)
 {
+    if (g_task_return_error_if_cancelled (task))
+    {
+        return;
+    }
+
     GdkDisplay *display = task_data;
 
     if (display == NULL)
@@ -357,6 +362,11 @@ thumbnail_load_from_stream_thread (GTask        *task,
     {
         g_task_return_error (task, g_steal_pointer (&error));
 
+        return;
+    }
+
+    if (g_task_return_error_if_cancelled (task))
+    {
         return;
     }
 
