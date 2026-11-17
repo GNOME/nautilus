@@ -1806,6 +1806,7 @@ mount_volume (NautilusSidebarRow *row,
     g_autoptr (GMountOperation) mount_op = NULL;
     VolumeMountCallbackData *callback_data = NULL;
 
+    nautilus_sidebar_row_set_busy (row, TRUE);
     g_object_get (row, "sidebar", &sidebar, NULL);
 
     mount_op = get_mount_operation (sidebar);
@@ -1842,7 +1843,6 @@ open_row (NautilusSidebarRow *self,
     }
     else if (volume != NULL)
     {
-        nautilus_sidebar_row_set_busy (self, TRUE);
         mount_volume (self, volume, open_flags);
     }
     else if (drive != NULL)
