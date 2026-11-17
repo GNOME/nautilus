@@ -193,14 +193,14 @@ nautilus_location_entry_set_location (NautilusLocationEntry *self,
     /* Note: This is called in reaction to external changes, and
      * thus should not emit the LOCATION_CHANGED signal. */
 
+    g_set_object (&self->current_location, location);
+
     if (nautilus_scheme_is_internal (scheme))
     {
         nautilus_location_entry_set_special_text (self, "");
     }
     else
     {
-        g_set_object (&self->current_location, location);
-
         g_autofree gchar *formatted_uri = g_file_get_parse_name (location);
 
         nautilus_location_entry_set_text (self, formatted_uri);
