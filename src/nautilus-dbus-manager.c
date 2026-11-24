@@ -99,6 +99,48 @@ handle_undo_internal (NautilusFileOperationsDBusData *dbus_data)
 }
 
 static gboolean
+is_valid_uri (const char *uri)
+{
+    return uri != NULL && g_uri_peek_scheme (uri) != NULL;
+}
+
+/* Returns FALSE and replies with an error if @uris is empty or invalid */
+static gboolean
+check_uris (GDBusMethodInvocation  *invocation,
+            const char            **uris)
+{
+    if (uris == NULL || uris[0] == NULL)
+    {
+        g_dbus_method_invocation_return_error_literal (invocation,
+                                                       G_DBUS_ERROR,
+                                                       G_DBUS_ERROR_INVALID_ARGS,
+                                                       "No URIs given");
+        return FALSE;
+    }
+
+    for (guint i = 0; uris[i] != NULL; i++)
+    {
+        if (!is_valid_uri (uris[i]))
+        {
+            g_dbus_method_invocation_return_error (invocation,
+                                                   G_DBUS_ERROR,
+                                                   G_DBUS_ERROR_INVALID_ARGS,
+                                                   "Invalid URI: “%s”", uris[i]);
+            return FALSE;
+        }
+    }
+
+    return TRUE;
+}
+
+static gboolean
+check_uri (GDBusMethodInvocation *invocation,
+           const char            *uri)
+{
+    return check_uris (invocation, (const char *[]) { uri, NULL });
+}
+
+static gboolean
 handle_undo2 (NautilusDBusFileOperations2 *object,
               GDBusMethodInvocation       *invocation,
               GVariant                    *platform_data)
@@ -140,6 +182,11 @@ handle_create_folder2 (NautilusDBusFileOperations2 *object,
                        GVariant                    *platform_data)
 {
     g_autoptr (NautilusFileOperationsDBusData) dbus_data = NULL;
+
+    if (!check_uri (invocation, parent_uri))
+    {
+        return TRUE;
+    }
 
     dbus_data = nautilus_file_operations_dbus_data_new (platform_data);
 
@@ -187,6 +234,11 @@ handle_copy_uris2 (NautilusDBusFileOperations2  *object,
 {
     g_autoptr (NautilusFileOperationsDBusData) dbus_data = NULL;
 
+    if (!check_uris (invocation, sources) || !check_uri (invocation, destination))
+    {
+        return TRUE;
+    }
+
     dbus_data = nautilus_file_operations_dbus_data_new (platform_data);
 
     handle_copy_uris_internal (sources, destination, dbus_data);
@@ -224,6 +276,11 @@ handle_move_uris2 (NautilusDBusFileOperations2  *object,
                    GVariant                     *platform_data)
 {
     g_autoptr (NautilusFileOperationsDBusData) dbus_data = NULL;
+
+    if (!check_uris (invocation, sources) || !check_uri (invocation, destination))
+    {
+        return TRUE;
+    }
 
     dbus_data = nautilus_file_operations_dbus_data_new (platform_data);
 
@@ -292,6 +349,11 @@ handle_trash_uris2 (NautilusDBusFileOperations2  *object,
 {
     g_autoptr (NautilusFileOperationsDBusData) dbus_data = NULL;
 
+    if (!check_uris (invocation, uris))
+    {
+        return TRUE;
+    }
+
     dbus_data = nautilus_file_operations_dbus_data_new (platform_data);
 
     handle_trash_uris_internal (uris, dbus_data);
@@ -335,6 +397,11 @@ handle_delete_uris2 (NautilusDBusFileOperations2  *object,
 {
     g_autoptr (NautilusFileOperationsDBusData) dbus_data = NULL;
 
+    if (!check_uris (invocation, uris))
+    {
+        return TRUE;
+    }
+
     dbus_data = nautilus_file_operations_dbus_data_new (platform_data);
 
     handle_delete_uris_internal (uris, dbus_data);
@@ -375,6 +442,11 @@ handle_rename_uri2 (NautilusDBusFileOperations2 *object,
                     GVariant                    *platform_data)
 {
     g_autoptr (NautilusFileOperationsDBusData) dbus_data = NULL;
+
+    if (!check_uri (invocation, uri))
+    {
+        return TRUE;
+    }
 
     dbus_data = nautilus_file_operations_dbus_data_new (platform_data);
 
