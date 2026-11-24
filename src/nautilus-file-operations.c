@@ -7308,6 +7308,18 @@ extract_job_on_progress (AutoarExtractor *extractor,
 
     archive_total_decompressed_size = autoar_extractor_get_total_size (extractor);
 
+    if (archive_total_decompressed_size == G_MAXUINT64)
+    {
+        /* The total size is unknown so just show the current progress */
+        g_autofree gchar *formatted_size = g_format_size (archive_current_decompressed_size);
+
+        /* To translators: %s will expand to a size like "2 bytes" or "3 MB" */
+        nautilus_progress_info_take_details (common->progress,
+                                             g_strdup_printf (_("%s extracted"), formatted_size));
+        nautilus_progress_info_pulse_progress (common->progress);
+        return;
+    }
+
     archive_decompress_progress = (gdouble) archive_current_decompressed_size /
                                   (gdouble) archive_total_decompressed_size;
 
