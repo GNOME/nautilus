@@ -57,6 +57,7 @@ static GParamSpec *properties[NUM_PROPERTIES];
 enum
 {
     SIGNAL_ACTIVATE_FILES,
+    SIGNAL_INITIAL_LOAD_FAILED,
     LAST_SIGNAL
 };
 
@@ -1944,12 +1945,19 @@ got_file_info_for_view_selection_callback (NautilusFile *ready_file,
         if (self->location == NULL)
         {
             /* This happens when a new slot cannot display its initial URI.
-             * As usual, fallback to $HOME.
+             * As usual, fallback to $HOME, unless it's a new tab, then close it.
              *
              * But guard against the case that $HOME cannot be displayed either,
              * otherwise we would enter an infinite loop. */
+            gboolean handled = FALSE;
 
-            if (!nautilus_is_home_directory (self->pending_location))
+            g_signal_emit (self, signals[SIGNAL_INITIAL_LOAD_FAILED], 0, &handled);
+
+            if (handled)
+            {
+                return;
+            }
+            else if (!nautilus_is_home_directory (self->pending_location))
             {
                 nautilus_window_slot_go_home (self);
             }
@@ -2684,6 +2692,13 @@ nautilus_window_slot_class_init (NautilusWindowSlotClass *klass)
                                                    G_SIGNAL_RUN_LAST, 0, NULL, NULL,
                                                    g_cclosure_marshal_VOID__POINTER,
                                                    G_TYPE_NONE, 1, G_TYPE_POINTER);
+
+    signals[SIGNAL_INITIAL_LOAD_FAILED] = g_signal_new ("initial-load-failed",
+                                                        G_TYPE_FROM_CLASS (oclass),
+                                                        G_SIGNAL_RUN_LAST, 0,
+                                                        g_signal_accumulator_true_handled, NULL,
+                                                        NULL,
+                                                        G_TYPE_BOOLEAN, 0);
 }
 
 GFile *

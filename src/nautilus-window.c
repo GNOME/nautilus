@@ -405,11 +405,29 @@ on_update_page_tooltip (NautilusWindowSlot *slot,
     adw_tab_page_set_tooltip (page, escaped_name);
 }
 
+static gboolean
+on_slot_initial_load_failed (NautilusWindowSlot *slot,
+                             NautilusWindow     *window)
+{
+    if (adw_tab_view_get_n_pages (window->tab_view) <= 1)
+    {
+        return FALSE;
+    }
+
+    AdwTabPage *page = adw_tab_view_get_page (window->tab_view, GTK_WIDGET (slot));
+
+    adw_tab_view_close_page (window->tab_view, page);
+
+    return TRUE;
+}
+
 static NautilusWindowSlot *
 nautilus_window_create_and_init_slot (NautilusWindow *window)
 {
     g_autoptr (NautilusWindowSlot) slot = nautilus_window_slot_new (NAUTILUS_MODE_BROWSE);
 
+    g_signal_connect (slot, "initial-load-failed",
+                      G_CALLBACK (on_slot_initial_load_failed), window);
     g_signal_connect_swapped (slot, "notify::allow-stop",
                               G_CALLBACK (update_cursor), window);
     g_signal_connect (slot, "notify::location",
