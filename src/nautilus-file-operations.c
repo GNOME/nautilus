@@ -3418,6 +3418,26 @@ make_file_name_valid_for_dest_fs (char       *filename,
     return FALSE;
 }
 
+/* Returns the basename of @src or the hostname if it's the root.
+ * This is useful for remote location (e.g. "https://example.com/") */
+static char *
+get_source_basename (GFile *src)
+{
+    if (!g_file_has_parent (src, NULL))
+    {
+        g_autofree char *uri = g_file_get_uri (src);
+        g_autoptr (GUri) parsed_uri = g_uri_parse (uri, G_URI_FLAGS_NONE, NULL);
+        const char *host = (parsed_uri != NULL) ? g_uri_get_host (parsed_uri) : NULL;
+
+        if (host != NULL && *host != '\0')
+        {
+            return g_strdup (host);
+        }
+    }
+
+    return g_file_get_basename (src);
+}
+
 static GFile *
 get_unique_target_file (GFile        *src,
                         GFile        *dest_dir,
@@ -3457,7 +3477,7 @@ get_unique_target_file (GFile        *src,
 
     if (dest == NULL)
     {
-        basename = g_file_get_basename (src);
+        basename = get_source_basename (src);
         g_assert (basename != NULL);
 
         if (g_utf8_validate (basename, -1, NULL))
@@ -3614,7 +3634,7 @@ get_target_file_with_custom_name (GFile       *src,
 
     if (dest == NULL)
     {
-        basename = g_file_get_basename (src);
+        basename = get_source_basename (src);
         make_file_name_valid_for_dest_fs (basename, dest_fs_type);
         dest = g_file_get_child (dest_dir, basename);
         g_free (basename);
@@ -4975,9 +4995,10 @@ nautilus_file_operations_copy (GTask        *task,
 
         src_dir = g_file_get_parent (job->files->data);
         /* In the case of duplicate, the undo_info is already set, so we don't want to
-         * overwrite it wrongfully.
+         * overwrite it wrongfully. If the source has no parent (e.g. the root
+         * of a remote location), there's no folder to describe undo with.
          */
-        if (job->common.undo_info == NULL)
+        if (job->common.undo_info == NULL && src_dir != NULL)
         {
             job->common.undo_info = nautilus_file_undo_info_ext_new (NAUTILUS_FILE_UNDO_OP_COPY,
                                                                      g_list_length (job->files),
