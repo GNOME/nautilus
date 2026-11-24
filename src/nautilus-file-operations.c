@@ -7504,6 +7504,14 @@ extract_job_on_scanned (AutoarExtractor *extractor,
                                            G_FILE_ATTRIBUTE_FILESYSTEM_READONLY,
                                            extract_job->common.cancellable,
                                            NULL);
+
+    /* Some backends, e.g. OneDrive, don't report free space. */
+    if (fsinfo == NULL ||
+        !g_file_info_has_attribute (fsinfo, G_FILE_ATTRIBUTE_FILESYSTEM_FREE))
+    {
+        return;
+    }
+
     free_size = g_file_info_get_attribute_uint64 (fsinfo,
                                                   G_FILE_ATTRIBUTE_FILESYSTEM_FREE);
 
