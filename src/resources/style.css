@@ -16,6 +16,12 @@
   font-weight: normal;
 }
 
+/* The overflow row sits outside the list view, so it needs the same weight. */
+.nautilus-progress-indicator menubutton > button .overflow-row {
+  font-weight: normal;
+  padding: 2px;
+}
+
 /* Give the button same colors as the rows */
 .nautilus-progress-indicator menubutton > button:hover {
   background-color: color-mix(in srgb, var(--sidebar-fg-color) 7%, transparent);

@@ -6,6 +6,8 @@
 
 #include "nautilus-progress-indicator.h"
 
+#include <glib/gi18n.h>
+
 #include "nautilus-progress-info.h"
 #include "nautilus-progress-info-manager.h"
 #include "nautilus-progress-info-widget.h"
@@ -40,6 +42,9 @@ struct _NautilusProgressIndicator
     GtkFilter *filter;
     GtkFilterListModel *filter_model;
     GtkWidget *sidebar_list;
+    GtkSliceListModel *sidebar_slice;
+    GtkWidget *overflow_row;
+    GtkWidget *overflow_label;
 
     gboolean reveal;
     GtkPositionType popover_position;
@@ -212,7 +217,12 @@ get_paintable (GtkListItem          *listitem,
 static void
 on_filter_model_n_items_changed (NautilusProgressIndicator *self)
 {
-    gboolean reveal = g_list_model_get_n_items (G_LIST_MODEL (self->filter_model)) > 0;
+    guint n_items = g_list_model_get_n_items (G_LIST_MODEL (self->filter_model));
+    gboolean reveal = n_items > 0;
+    gboolean has_overflow = n_items > MAX_ITEMS_IN_SIDEBAR;
+    /* The sidebar keeps the same height whether or not there is overflow: the
+     * overflow row takes the place of the last operation row. */
+    guint n_visible = has_overflow ? MAX_ITEMS_IN_SIDEBAR - 1 : MAX_ITEMS_IN_SIDEBAR;
 
     if (reveal && !self->reveal)
     {
@@ -220,6 +230,22 @@ on_filter_model_n_items_changed (NautilusProgressIndicator *self)
     }
 
     nautilus_progress_indicator_set_reveal (self, reveal);
+
+    gtk_slice_list_model_set_size (self->sidebar_slice, n_visible);
+
+    gtk_widget_set_visible (self->overflow_row, has_overflow);
+
+    if (has_overflow)
+    {
+        guint n_hidden = n_items - n_visible;
+        /* Translators: %u is the number of additional operations not shown here. */
+        g_autofree char *label = g_strdup_printf (ngettext ("%u more operation…",
+                                                            "%u more operations…",
+                                                            n_hidden),
+                                                  n_hidden);
+
+        gtk_label_set_text (GTK_LABEL (self->overflow_label), label);
+    }
 }
 
 static void
@@ -375,6 +401,14 @@ nautilus_progress_indicator_constructed (GObject *object)
     g_signal_connect_swapped (self->filter_model, "notify::n-items",
                               G_CALLBACK (on_filter_model_n_items_changed), self);
 
+    /* Needed for picking up running operations */
+    self->sidebar_slice = gtk_slice_list_model_new (g_object_ref (G_LIST_MODEL (self->filter_model)),
+                                                    0, MAX_ITEMS_IN_SIDEBAR);
+    g_autoptr (GtkNoSelection) selection_model =
+        gtk_no_selection_new (G_LIST_MODEL (g_object_ref (self->sidebar_slice)));
+
+    gtk_list_view_set_model (GTK_LIST_VIEW (self->sidebar_list), GTK_SELECTION_MODEL (selection_model));
+
     /* Pick up operations that started before this window was opened. The
      * manager's list is newest first, like ours. */
     for (GList *l = g_list_last (nautilus_progress_info_manager_get_all_infos (self->progress_manager));
@@ -388,12 +422,6 @@ nautilus_progress_indicator_constructed (GObject *object)
                              (GtkListBoxCreateWidgetFunc) operations_list_create_widget,
                              NULL,
                              NULL);
-
-    GtkSliceListModel *slice = gtk_slice_list_model_new (g_object_ref (G_LIST_MODEL (self->filter_model)),
-                                                         0, MAX_ITEMS_IN_SIDEBAR);
-    g_autoptr (GtkNoSelection) selection_model = gtk_no_selection_new (G_LIST_MODEL (slice));
-
-    gtk_list_view_set_model (GTK_LIST_VIEW (self->sidebar_list), GTK_SELECTION_MODEL (selection_model));
 
     g_signal_connect (self->operations_popover, "show",
                       (GCallback) gtk_widget_grab_focus, NULL);
@@ -422,6 +450,7 @@ nautilus_progress_indicator_finalize (GObject *obj)
 
     g_clear_object (&self->filter_model);
     g_clear_object (&self->filter);
+    g_clear_object (&self->sidebar_slice);
     g_clear_object (&self->progress_infos_model);
     g_clear_object (&self->progress_manager);
 
@@ -446,6 +475,8 @@ nautilus_progress_indicator_class_init (NautilusProgressIndicatorClass *klass)
     gtk_widget_class_bind_template_child (widget_class, NautilusProgressIndicator, operations_popover);
     gtk_widget_class_bind_template_child (widget_class, NautilusProgressIndicator, operations_list);
     gtk_widget_class_bind_template_child (widget_class, NautilusProgressIndicator, sidebar_list);
+    gtk_widget_class_bind_template_child (widget_class, NautilusProgressIndicator, overflow_row);
+    gtk_widget_class_bind_template_child (widget_class, NautilusProgressIndicator, overflow_label);
 
     gtk_widget_class_bind_template_callback (widget_class, get_paintable);
     gtk_widget_class_bind_template_callback (widget_class, on_operations_popover_notify_visible);
