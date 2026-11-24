@@ -7409,14 +7409,6 @@ extract_job_on_error (AutoarExtractor *extractor,
 
     source_file = autoar_extractor_get_source_file (extractor);
 
-    if (IS_IO_ERROR (error, NOT_SUPPORTED))
-    {
-        handle_unsupported_compressed_file (extract_job->common.parent_window,
-                                            source_file);
-
-        return;
-    }
-
     extract_job->extraction_failed = TRUE;
 
     /* It is safe to use extract_job->output_files->data only when the

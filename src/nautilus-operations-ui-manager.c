@@ -10,7 +10,6 @@
 
 #include "nautilus-file.h"
 #include "nautilus-file-conflict-dialog.h"
-#include "nautilus-program-choosing.h"
 
 typedef struct
 {
@@ -516,83 +515,6 @@ copy_move_conflict_ask_user_action (GtkWindow *parent_window,
     g_slice_free (FileConflictDialogData, data);
 
     return response;
-}
-
-typedef struct
-{
-    ContextInvokeData parent_type;
-    GtkWindow *parent_window;
-    NautilusFile *file;
-} HandleUnsupportedFileData;
-
-static void
-on_app_chooser_response (GtkDialog *dialog,
-                         gint       response_id,
-                         gpointer   user_data)
-{
-    HandleUnsupportedFileData *data = user_data;
-    g_autoptr (GAppInfo) application = NULL;
-
-    if (response_id == GTK_RESPONSE_OK)
-    {
-        application = gtk_app_chooser_get_app_info (GTK_APP_CHOOSER (dialog));
-    }
-
-    gtk_window_destroy (GTK_WINDOW (dialog));
-
-    if (application != NULL)
-    {
-        nautilus_launch_application (application,
-                                     &(NautilusFileList){ .data = data->file },
-                                     GTK_WIDGET (data->parent_window));
-    }
-
-    invoke_main_context_completed (user_data);
-}
-
-static gboolean
-open_file_in_application (gpointer user_data)
-{
-    HandleUnsupportedFileData *data;
-    GtkWidget *dialog;
-    const char *heading;
-
-    data = user_data;
-    dialog = gtk_app_chooser_dialog_new_for_content_type (data->parent_window,
-                                                          GTK_DIALOG_MODAL |
-                                                          GTK_DIALOG_DESTROY_WITH_PARENT |
-                                                          GTK_DIALOG_USE_HEADER_BAR,
-                                                          nautilus_file_get_mime_type (data->file));
-    heading = _("Password-protected archives are not yet supported. "
-                "This list contains apps that can open the archive.");
-
-    gtk_app_chooser_dialog_set_heading (GTK_APP_CHOOSER_DIALOG (dialog), heading);
-
-    g_signal_connect (dialog, "response", G_CALLBACK (on_app_chooser_response), data);
-    gtk_window_present (GTK_WINDOW (dialog));
-
-    return G_SOURCE_REMOVE;
-}
-
-/* This is used to open compressed files that are not supported by gnome-autoar
- * in another application
- */
-void
-handle_unsupported_compressed_file (GtkWindow *parent_window,
-                                    GFile     *compressed_file)
-{
-    HandleUnsupportedFileData *data;
-
-    data = g_slice_new0 (HandleUnsupportedFileData);
-    data->parent_window = parent_window;
-    data->file = nautilus_file_get (compressed_file);
-
-    invoke_main_context_sync (NULL, open_file_in_application, data);
-
-    nautilus_file_unref (data->file);
-    g_slice_free (HandleUnsupportedFileData, data);
-
-    return;
 }
 
 typedef struct
