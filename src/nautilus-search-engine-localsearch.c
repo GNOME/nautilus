@@ -314,8 +314,11 @@ create_statement (NautilusSearchProvider *provider,
     {
         /* STRSTARTS is faster than tracker:uri-is-descendant().
          * See https://gitlab.gnome.org/GNOME/tracker/-/issues/243
+         * But it is case-insensitive, so also compare the prefix exactly.
          */
-        g_string_append (sparql, "STRSTARTS(?url, CONCAT (~location, '/'))");
+        g_string_append (sparql,
+                         "STRSTARTS(?url, CONCAT (~location, '/'))"
+                         " && SUBSTR(?url, 1, STRLEN(~location) + 1) = CONCAT (~location, '/')");
     }
 
     if (features &
