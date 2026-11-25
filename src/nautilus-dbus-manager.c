@@ -286,7 +286,7 @@ handle_move_uris2 (NautilusDBusFileOperations2  *object,
 
     handle_move_uris_internal (sources, destination, dbus_data);
 
-    nautilus_dbus_file_operations2_complete_copy_uris (object, invocation);
+    nautilus_dbus_file_operations2_complete_move_uris (object, invocation);
     return TRUE; /* invocation was handled */
 }
 
