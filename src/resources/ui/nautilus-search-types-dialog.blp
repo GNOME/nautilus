@@ -44,6 +44,7 @@ Adw.Dialog file_types_dialog {
       child: SearchEntry search_entry {
         placeholder-text: _("Search for file types");
         activates-default: true;
+        stop-search => $adw_dialog_close(file_types_dialog);
       };
     }
 
