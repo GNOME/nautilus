@@ -7554,6 +7554,8 @@ nautilus_file_invalidate_attributes_internal (NautilusFile       *file,
         invalidate_mount (file);
     }
 
+    /* NAUTILUS_ATTRIBUTE_FILESYSTEM_INFO is only cancelled, never invalidated. */
+
     /* FIXME bugzilla.gnome.org 45075: implement invalidating metadata */
 }
 
@@ -7625,6 +7627,7 @@ nautilus_file_get_all_attributes (void)
            NAUTILUS_ATTRIBUTE_DEEP_COUNT |
            NAUTILUS_ATTRIBUTE_DIRECTORY_ITEM_COUNT |
            NAUTILUS_ATTRIBUTE_EXTENSION_INFO |
+           NAUTILUS_ATTRIBUTE_FILESYSTEM_INFO |
            NAUTILUS_ATTRIBUTE_THUMBNAIL_INFO |
            NAUTILUS_ATTRIBUTE_THUMBNAIL_BUFFER |
            NAUTILUS_ATTRIBUTE_MOUNT;

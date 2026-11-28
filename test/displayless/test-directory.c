@@ -3,6 +3,7 @@
 #include <glib.h>
 
 #include <nautilus-directory.h>
+#include <nautilus-directory-notify.h>
 #include <nautilus-directory-private.h>
 #include <nautilus-file-utilities.h>
 
@@ -129,6 +130,54 @@ test_directory_call_when_ready (void)
     g_assert_null (directory->details->file_list);
 }
 
+static void
+noop_file_callback (NautilusFile *file,
+                    gpointer      user_data)
+{
+}
+
+/** Check that moving a file cancels its pending filesystem info request in the old directory */
+static void
+test_directory_move_cancels_filesystem_info (void)
+{
+    const GStrv hierarchy = (char *[])
+    {
+        "move_fs_info_old/",
+        "move_fs_info_old/file",
+        "move_fs_info_new/",
+        NULL
+    };
+    g_autoptr (GFile) old_location = g_file_new_build_filename (test_get_tmp_dir (),
+                                                                "move_fs_info_old", "file", NULL);
+    g_autoptr (GFile) new_location = g_file_new_build_filename (test_get_tmp_dir (),
+                                                                "move_fs_info_new", "file", NULL);
+
+    file_hierarchy_create (hierarchy, "");
+
+    g_autoptr (NautilusFile) file = nautilus_file_get (old_location);
+    g_autoptr (NautilusDirectory) old_directory = nautilus_directory_ref (nautilus_file_get_directory (file));
+
+    nautilus_file_call_when_ready (file, NAUTILUS_ATTRIBUTE_FILESYSTEM_INFO,
+                                   noop_file_callback, NULL);
+    ITER_CONTEXT_WHILE (old_directory->details->filesystem_info_state == NULL);
+
+    g_assert_true (g_file_move (old_location, new_location, G_FILE_COPY_NONE, NULL, NULL, NULL, NULL));
+
+    GFilePair pair = { old_location, new_location };
+    g_autoptr (GList) file_pairs = g_list_prepend (NULL, &pair);
+    nautilus_directory_notify_files_moved (file_pairs);
+
+    g_assert_true (nautilus_file_get_directory (file) != old_directory);
+    g_assert_null (old_directory->details->filesystem_info_state);
+
+    /* Used to trip the assertion in filesystem_info_stop(). */
+    nautilus_directory_async_state_changed (old_directory);
+
+    nautilus_directory_cancel_callback_internal (old_directory, file, NULL,
+                                                 noop_file_callback, NULL);
+    test_clear_tmp_dir ();
+}
+
 int
 main (int   argc,
       char *argv[])
@@ -143,6 +192,8 @@ main (int   argc,
                      test_directory_hash_table_cleanup);
     g_test_add_func ("/directory-call-when-ready/1.0",
                      test_directory_call_when_ready);
+    g_test_add_func ("/directory-move-cancels-filesystem-info/1.0",
+                     test_directory_move_cancels_filesystem_info);
 
     return g_test_run ();
 }
