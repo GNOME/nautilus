@@ -327,6 +327,12 @@ nautilus_show_ok_dialog (const char *heading,
                          const char *body,
                          GtkWidget  *parent)
 {
+    if (g_test_initialized ())
+    {
+        g_debug ("Not showing dialog in test: %s: %s", heading, body != NULL ? body : "");
+        return;
+    }
+
     AdwAlertDialog *dialog = ADW_ALERT_DIALOG (adw_alert_dialog_new (heading, body));
 
     adw_alert_dialog_add_response (dialog, "ok", _("_OK"));
