@@ -21,6 +21,7 @@ static const char *DELETE = "delete";
 static const char *DELETE_ALL = "delete_all";
 static const char *EMPTY_TRASH = "empty_trash";
 static const char *MERGE = "merge";
+static const char *OK = "ok";
 static const char *PROCEED = "proceed";
 static const char *REPLACE = "replace";
 static const char *RETRY = "retry";
@@ -55,6 +56,10 @@ nautilus_dialog_response_from_string (const char *response)
     else if (g_str_equal (response, MERGE))
     {
         return RESPONSE_MERGE;
+    }
+    else if (g_str_equal (response, OK))
+    {
+        return RESPONSE_OK;
     }
     else if (g_str_equal (response, PROCEED))
     {
@@ -91,6 +96,16 @@ static void
 add_dialog_responses (AdwAlertDialog         *dialog,
                       NautilusDialogResponse  response)
 {
+    if (response & RESPONSE_OK)
+    {
+        /* Informational dialogs only have an OK response */
+        g_warn_if_fail (response == RESPONSE_OK);
+        adw_alert_dialog_add_response (dialog, OK, _("_OK"));
+        adw_alert_dialog_set_default_response (dialog, OK);
+        adw_alert_dialog_set_close_response (dialog, OK);
+        return;
+    }
+
     /* Cancel response is always available and the default response */
     adw_alert_dialog_add_response (dialog, CANCEL, _("_Cancel"));
     adw_alert_dialog_set_default_response (dialog, CANCEL);

@@ -17,7 +17,8 @@
  * Dialog responses can be combined via bit operations, allowing to represent multiple
  * response options in a single value. To add a new response, remember to also add it to
  * nautilus_dialog_response_from_string() and nautilus_dialog_with_responses().
- * Note that cancelling is always an option.
+ * Note that cancelling is always an option, except with RESPONSE_OK, which
+ * replaces it for dialogs that only inform the user.
  */
 typedef enum
 {
@@ -34,6 +35,7 @@ typedef enum
     RESPONSE_SKIP_ALL    = 1 << 10,
     RESPONSE_SKIP_FILES  = 1 << 11,
     RESPONSE_TRASHLESS_DELETE = 1 << 12,
+    RESPONSE_OK          = 1 << 13,
 } G_GNUC_FLAG_ENUM NautilusDialogResponse;
 
 NautilusDialogResponse

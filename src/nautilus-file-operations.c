@@ -2859,7 +2859,7 @@ verify_destination (CommonJob   *job,
             g_autofree char *heading = g_strdup_printf (_("Failed to Copy Files to “%s”"), basename);
             const char *body = _("The destination is not a folder.");
 
-            nautilus_show_ok_dialog (heading, body, GTK_WIDGET (job->parent_window));
+            run_dialog (job, heading, body, NULL, RESPONSE_OK);
 
             abort_job (job);
             return;
@@ -2966,7 +2966,7 @@ verify_destination (CommonJob   *job,
         g_autofree gchar *heading = g_strdup_printf (_("Failed to Copy Files to “%s”"), basename);
         const char *body = _("The destination is read-only.");
 
-        nautilus_show_ok_dialog (heading, body, GTK_WIDGET (job->parent_window));
+        run_dialog (job, heading, body, NULL, RESPONSE_OK);
 
         abort_job (job);
     }
@@ -4356,7 +4356,7 @@ get_target_file_from_source_display_name (CopyMoveJob *copy_job,
                               _("Failed to Move Files") :
                               _("Failed to Copy Files");
 
-        nautilus_show_ok_dialog (heading, error->message, GTK_WIDGET (job->parent_window));
+        run_dialog (job, heading, error->message, NULL, RESPONSE_OK);
 
         abort_job (job);
     }
@@ -7484,13 +7484,12 @@ extract_job_on_scanned (AutoarExtractor *extractor,
         g_autofree gchar *basename = get_basename (source_file);
         g_autofree char *primary = g_strdup_printf (_("Not Enough Free Space to Extract “%s”"),
                                                     basename);
-        GtkWidget *parent = GTK_WIDGET (extract_job->common.parent_window);
 
         nautilus_progress_info_take_status (extract_job->common.progress,
                                             g_strdup_printf (_("Error extracting “%s”"),
                                                              basename),
                                             NULL);
-        nautilus_show_ok_dialog (primary, NULL, parent);
+        run_dialog ((CommonJob *) extract_job, primary, NULL, NULL, RESPONSE_OK);
 
         abort_job ((CommonJob *) extract_job);
     }
@@ -7941,12 +7940,11 @@ compress_job_on_error (AutoarCompressor *compressor,
     nautilus_progress_info_take_status (compress_job->common.progress,
                                         status, short_status);
 
-    if (!g_test_initialized ())
-    {
-        nautilus_show_ok_dialog (_("Failed to Compress Files"),
-                                 error->message,
-                                 GTK_WIDGET (compress_job->common.parent_window));
-    }
+    run_dialog ((CommonJob *) compress_job,
+                _("Failed to Compress Files"),
+                error->message,
+                NULL,
+                RESPONSE_OK);
 
     abort_job ((CommonJob *) compress_job);
 }
