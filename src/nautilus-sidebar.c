@@ -716,6 +716,11 @@ update_places (NautilusSidebar *sidebar)
     /* Reset drag state, just in case we update the places while dragging or
      * ending a drag */
     stop_drop_feedback (sidebar);
+
+    /* Close the context menu opened for one a row about to be destroyed */
+    g_clear_pointer (&sidebar->popover, gtk_widget_unparent);
+    sidebar->context_row = NULL;
+
     while ((child = gtk_widget_get_first_child (GTK_WIDGET (sidebar->list_box))))
     {
         gtk_list_box_remove (GTK_LIST_BOX (sidebar->list_box), child);
