@@ -10,7 +10,12 @@ resources = gnome.compile_resources(
   'nautilus-resources',
   gresource_file,
   dependencies: [appdata, blueprints, gresource_file],
-  source_dir: 'resources',
+  source_dir: [
+    meson.current_source_dir(),
+    meson.current_source_dir() / 'icon',
+    # the compiled ui/*.ui files
+    meson.current_build_dir(),
+  ],
   c_name: 'nautilus',
   extra_args: '--manual-register',
 )
