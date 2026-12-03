@@ -323,13 +323,45 @@ test_portal_save_file_with_options (void)
     test_clear_tmp_dir ();
 }
 
+static GTestDBus *test_dbus;
+
+static void
+setup_dbus (void)
+{
+    g_autofree char *display = g_strdup (g_getenv ("DISPLAY"));
+    g_autofree char *runtime_dir = g_strdup (g_getenv ("XDG_RUNTIME_DIR"));
+
+    /* It must not be freed: disposing it waits for all users of the bus to
+     * disconnect, which process-wide GIO singletons never do. */
+    test_dbus = g_test_dbus_new (G_TEST_DBUS_NONE);
+    g_test_dbus_up (test_dbus);
+
+    /* g_test_dbus_up() unsets these, but this test needs them. */
+    if (display != NULL)
+    {
+        g_setenv ("DISPLAY", display, TRUE);
+    }
+    if (runtime_dir != NULL)
+    {
+        g_setenv ("XDG_RUNTIME_DIR", runtime_dir, TRUE);
+    }
+}
+
+static void
+teardown_dbus (void)
+{
+    /* Clear exit-on-close first, otherwise losing the daemon would terminate
+     * this process. */
+    g_autoptr (GDBusConnection) connection = g_bus_get_sync (G_BUS_TYPE_SESSION, NULL, NULL);
+
+    g_dbus_connection_set_exit_on_close (connection, FALSE);
+    g_test_dbus_stop (test_dbus);
+}
+
 int
 main (int   argc,
       char *argv[])
 {
-    g_autoptr (GDBusConnection) connection = NULL;
-    g_autoptr (GError) error = NULL;
-
     if (nautilus_application_is_sandboxed ())
     {
         /* TODO: Fix tracker-sandbox getting stuck when running this test,
@@ -337,50 +369,9 @@ main (int   argc,
         return 77;
     }
 
-    /* Register the portal on the D-Bus session bus */
-    connection = g_bus_get_sync (G_BUS_TYPE_SESSION, NULL, &error);
-    if (error != NULL)
-    {
-        g_critical ("Could not get D-Bus connection: %s", error->message);
-
-        return 1;
-    }
-
-    /* Check if an application with the same APP_ID is already running.
-     * query the bus via org.freedesktop.DBus NameHasOwner. */
-    g_autoptr (GVariant) name_has_owner_result = NULL;
-    gboolean name_has_owner = FALSE;
-
-    name_has_owner_result = g_dbus_connection_call_sync (connection,
-                                                         "org.freedesktop.DBus",
-                                                         "/org/freedesktop/DBus",
-                                                         "org.freedesktop.DBus",
-                                                         "NameHasOwner",
-                                                         g_variant_new ("(s)", BUS_NAME),
-                                                         G_VARIANT_TYPE ("(b)"),
-                                                         G_DBUS_CALL_FLAGS_NONE,
-                                                         500,
-                                                         NULL,
-                                                         &error);
-
-    if (error != NULL)
-    {
-        g_critical ("Could not get check owner of Bus name: %s", error->message);
-
-        return 1;
-    }
-
-    g_variant_get (name_has_owner_result, "(b)", &name_has_owner);
-
-    if (name_has_owner)
-    {
-        g_critical ("The application '" BUS_NAME "' is already running on D-Bus. "
-                    "This test suite needs an isolated application instance.");
-
-        return 1;
-    }
-
     g_test_init (&argc, &argv, NULL);
+
+    setup_dbus ();
 
     nautilus_register_resource ();
 
@@ -399,6 +390,8 @@ main (int   argc,
     int result = g_test_run ();
 
     g_application_quit (app);
+
+    teardown_dbus ();
 
     return result;
 }

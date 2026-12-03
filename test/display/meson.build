@@ -9,9 +9,7 @@ tests = {
   'test-sidebar': {
     'is_parallel': false,
   },
-  'test-portal-file-chooser': {
-    'is_parallel': false,
-  },
+  'test-portal-file-chooser': {},
   'test-properties': {},
   'test-thumbnails': {},
 }
