@@ -172,11 +172,38 @@ trigger_accept_action (gpointer user_data)
     gtk_widget_activate_action (GTK_WIDGET (self), "chooser.accept", NULL);
 }
 
+static GtkWidget *
+find_widget_by_action_name (GtkWidget  *parent,
+                            const char *action_name)
+{
+    for (GtkWidget *child = gtk_widget_get_first_child (parent);
+         child != NULL;
+         child = gtk_widget_get_next_sibling (child))
+    {
+        if (GTK_IS_ACTIONABLE (child) &&
+            g_strcmp0 (gtk_actionable_get_action_name (GTK_ACTIONABLE (child)),
+                       action_name) == 0)
+        {
+            return child;
+        }
+
+        GtkWidget *match = find_widget_by_action_name (child, action_name);
+
+        if (match != NULL)
+        {
+            return match;
+        }
+    }
+
+    return NULL;
+}
+
 static void
 file_chooser_window_shown_callback (GtkWidget *widget,
                                     gpointer   user_data)
 {
     NautilusFileChooser *self = NAUTILUS_FILE_CHOOSER (widget);
+    GtkWidget *accept_button;
 
     g_assert_true (gtk_widget_is_visible (GTK_WIDGET (self)));
     g_assert_true (gtk_widget_get_mapped (GTK_WIDGET (self)));
@@ -184,6 +211,12 @@ file_chooser_window_shown_callback (GtkWidget *widget,
     g_clear_handle_id (&accept_source_id, g_source_remove);
 
     gtk_test_widget_wait_for_draw (GTK_WIDGET (self));
+
+    accept_button = find_widget_by_action_name (GTK_WIDGET (self),
+                                                "chooser.accept");
+    g_assert_nonnull (accept_button);
+    /* Wait for the accept action to become enabled */
+    ITER_CONTEXT_WHILE (!gtk_widget_get_sensitive (accept_button));
 
     accept_source_id = g_timeout_add_once (250, trigger_accept_action, self);
 }
