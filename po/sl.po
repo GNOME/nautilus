@@ -11,8 +11,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: nautilus master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/nautilus/issues\n"
-"POT-Creation-Date: 2026-11-20 08:19+0000\n"
-"PO-Revision-Date: 2026-11-20 09:33+0100\n"
+"POT-Creation-Date: 2026-12-01 22:51+0000\n"
+"PO-Revision-Date: 2026-12-03 23:44+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -1182,7 +1182,7 @@ msgstr "7Z (.7z)"
 msgid "Smaller archives but must be installed on Windows and Mac."
 msgstr "Manjši arhivi le za sisteme Windows in Mac."
 
-#: src/nautilus-date-utilities.c:473
+#: src/nautilus-date-utilities.c:704
 #, c-format
 msgid "Since %s"
 msgstr "Od %s"
@@ -3349,7 +3349,7 @@ msgid "No matches in “%s”"
 msgstr "Ni zadetkov v »%s«."
 
 #: src/nautilus-files-view.c:3624
-#: src/resources/ui/nautilus-search-types-dialog.blp:66
+#: src/resources/ui/nautilus-search-types-dialog.blp:67
 msgid "No Results Found"
 msgstr "Ni zadetkov"
 
@@ -3601,7 +3601,7 @@ msgid "_Trash Settings"
 msgstr "Nastavitve _smeti"
 
 #: src/nautilus-location-entry.c:678
-#: src/resources/ui/nautilus-query-editor.blp:25
+#: src/resources/ui/nautilus-query-editor.blp:26
 msgid "Clear Entry"
 msgstr "Počisti vnos"
 
@@ -3777,7 +3777,7 @@ msgstr "Za_pri"
 
 #. Restore from Cancel to Connect
 #: src/nautilus-network-address-bar.c:89
-#: src/resources/ui/nautilus-network-address-bar.blp:97
+#: src/resources/ui/nautilus-network-address-bar.blp:107
 msgid "Con_nect"
 msgstr "_Poveži"
 
@@ -4054,6 +4054,16 @@ msgstr "Vse datoteke"
 #: src/nautilus-preferences-dialog.c:167
 msgid "All Folders"
 msgstr "Vse mape"
+
+#. Translators: %u is the number of additional operations not shown here.
+#: src/nautilus-progress-indicator.c:242
+#, c-format
+msgid "%u more operation…"
+msgid_plural "%u more operations…"
+msgstr[0] "%u dodatnih operacij …"
+msgstr[1] "%u dodatna operacija …"
+msgstr[2] "%u dodatni operaciji …"
+msgstr[3] "%u dodatne operacije …"
 
 #: src/nautilus-progress-info.c:433
 msgid "Cancelled"
@@ -5111,7 +5121,7 @@ msgstr "Pokaži stransko vrstico"
 
 #: src/resources/ui/nautilus-file-chooser.blp:159
 #: src/resources/ui/nautilus-new-folder-dialog.blp:5
-#: src/resources/ui/nautilus-toolbar.blp:104
+#: src/resources/ui/nautilus-toolbar.blp:109
 msgid "New Folder"
 msgstr "Nova mapa"
 
@@ -5128,12 +5138,12 @@ msgid "File Name"
 msgstr "Ime datoteke"
 
 #. Translators: 'Show' is a verb
-#: src/resources/ui/nautilus-file-chooser.blp:262
+#: src/resources/ui/nautilus-file-chooser.blp:267
 msgctxt "File Chooser tooltips"
 msgid "Show Options"
 msgstr "Pokaži možnosti"
 
-#: src/resources/ui/nautilus-file-chooser.blp:268
+#: src/resources/ui/nautilus-file-chooser.blp:273
 msgid "Visible Files Filter"
 msgstr "Filter »Vidne datoteke«"
 
@@ -5227,29 +5237,29 @@ msgstr "_Tretja"
 msgid "Full Text Match"
 msgstr "Išči celoten niz"
 
-#: src/resources/ui/nautilus-network-address-bar.blp:16
+#: src/resources/ui/nautilus-network-address-bar.blp:17
 msgid "Server Addresses"
 msgstr "Naslov strežnika"
 
-#: src/resources/ui/nautilus-network-address-bar.blp:25
+#: src/resources/ui/nautilus-network-address-bar.blp:26
 msgid ""
 "Server addresses are made up of a protocol prefix and an address. Examples:"
 msgstr ""
 "Naslovi strežnikov so sestavljeni in predpone protokola in naslova. Primeri:"
 
-#: src/resources/ui/nautilus-network-address-bar.blp:49
+#: src/resources/ui/nautilus-network-address-bar.blp:50
 msgid "Available Protocols"
 msgstr "Razpoložljivi protokoli"
 
-#: src/resources/ui/nautilus-network-address-bar.blp:63
+#: src/resources/ui/nautilus-network-address-bar.blp:64
 msgid "Prefix"
 msgstr "Predpona"
 
-#: src/resources/ui/nautilus-network-address-bar.blp:91
+#: src/resources/ui/nautilus-network-address-bar.blp:101
 msgid "Server address"
 msgstr "Naslov strežnika"
 
-#: src/resources/ui/nautilus-network-address-bar.blp:106
+#: src/resources/ui/nautilus-network-address-bar.blp:116
 msgid "Server Address Information"
 msgstr "Podatki o naslovu strežnika"
 
@@ -5468,16 +5478,16 @@ msgstr "Vsebinska varnost"
 msgid "Change Permissions for _Enclosed Files…"
 msgstr "Spremeni dovoljenja za _datoteke v mapi …"
 
-#: src/resources/ui/nautilus-query-editor.blp:35
+#: src/resources/ui/nautilus-query-editor.blp:36
 msgid "Filter Search Results"
 msgstr "Filtriraj zadetke iskanja"
 
-#: src/resources/ui/nautilus-query-editor.blp:53
+#: src/resources/ui/nautilus-query-editor.blp:54
 msgid "Search Information"
 msgstr "Informacije o iskanju"
 
 #. translators: This opens the search panel in the Settings app.
-#: src/resources/ui/nautilus-query-editor.blp:70
+#: src/resources/ui/nautilus-query-editor.blp:71
 msgid "_Search Settings"
 msgstr "Na_stavitve iskanja"
 
@@ -5590,15 +5600,15 @@ msgstr "_Dodaj"
 msgid "Search for file types"
 msgstr "Iskanje vrst datotek"
 
-#: src/resources/ui/nautilus-search-types-dialog.blp:56
+#: src/resources/ui/nautilus-search-types-dialog.blp:57
 msgid "Search File Types"
 msgstr "Iskanje po vrstah datotek"
 
-#: src/resources/ui/nautilus-search-types-dialog.blp:57
+#: src/resources/ui/nautilus-search-types-dialog.blp:58
 msgid "Search by type, name, or description"
 msgstr "Iskanje po vrsti, imenu ali opisu"
 
-#: src/resources/ui/nautilus-search-types-dialog.blp:67
+#: src/resources/ui/nautilus-search-types-dialog.blp:68
 msgid "Try a different search"
 msgstr "Poskusite z drugačnim iskanjem"
 
