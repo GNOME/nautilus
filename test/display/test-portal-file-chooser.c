@@ -20,7 +20,7 @@
 #define BUS_NAME APPLICATION_ID
 #define PORTAL_OBJECT_PATH "/org/freedesktop/portal/desktop"
 #define PORTAL_INTERFACE "org.freedesktop.impl.portal.FileChooser"
-#define DBUS_DELAY_MS 2500
+#define DBUS_DELAY_MS 10000
 
 typedef struct
 {
