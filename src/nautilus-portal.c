@@ -693,6 +693,11 @@ nautilus_portal_unregister (NautilusPortal *self)
 void
 nautilus_portal_setup_gxdp (void)
 {
+    if (g_test_initialized ())
+    {
+        return;
+    }
+
     g_autoptr (GError) error = NULL;
 
     can_use_gxdp = gxdp_init_gtk (GXDP_SERVICE_CLIENT_TYPE_FILE_CHOOSER,
