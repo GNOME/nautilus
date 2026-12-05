@@ -1704,29 +1704,61 @@ check_unmount_and_eject (GMount   *mount,
     }
 }
 
+typedef struct
+{
+    NautilusSidebarRow *row;
+    NautilusSidebar *sidebar;
+} DriveStartData;
+
 static void
 drive_start_cb (GObject      *source_object,
                 GAsyncResult *res,
                 gpointer      user_data)
 {
-    g_autoptr (NautilusSidebar) sidebar = NAUTILUS_PLACES_SIDEBAR (user_data);
-    GError *error;
-    char *primary;
-    char *name;
+    g_autofree DriveStartData *data = user_data;
+    g_autoptr (NautilusSidebar) sidebar = data->sidebar;
+    g_autoptr (NautilusSidebarRow) row = data->row;
+    g_autoptr (GError) error = NULL;
 
-    error = NULL;
     if (!g_drive_start_finish (G_DRIVE (source_object), res, &error))
     {
-        if (error->code != G_IO_ERROR_FAILED_HANDLED)
+        if (!g_error_matches (error, G_IO_ERROR, G_IO_ERROR_FAILED_HANDLED))
         {
-            name = g_drive_get_name (G_DRIVE (source_object));
-            primary = g_strdup_printf (_("Unable to start “%s”"), name);
-            g_free (name);
+            g_autofree char *name = g_drive_get_name (G_DRIVE (source_object));
+            g_autofree char *primary = g_strdup_printf (_("Unable to start “%s”"), name);
+
             show_error_message (sidebar, primary, error->message);
-            g_free (primary);
         }
-        g_error_free (error);
     }
+
+    nautilus_sidebar_row_set_busy (row, FALSE);
+}
+
+static void
+start_drive (NautilusSidebarRow *row,
+             NautilusSidebar    *sidebar,
+             GDrive             *drive)
+{
+    if (!g_drive_can_start (drive) && !g_drive_can_start_degraded (drive))
+    {
+        return;
+    }
+
+    g_autoptr (GMountOperation) mount_op = NULL;
+    DriveStartData *data;
+
+    mount_op = get_mount_operation (sidebar);
+    data = g_new0 (DriveStartData, 1);
+    data->row = g_object_ref (row);
+    data->sidebar = g_object_ref (sidebar);
+
+    nautilus_sidebar_row_set_busy (row, TRUE);
+    g_drive_start (drive,
+                   G_DRIVE_START_NONE,
+                   mount_op,
+                   NULL,
+                   drive_start_cb,
+                   data);
 }
 
 typedef struct
@@ -1847,18 +1879,7 @@ open_row (NautilusSidebarRow *self,
     }
     else if (drive != NULL)
     {
-        if (g_drive_can_start (drive) || g_drive_can_start_degraded (drive))
-        {
-            g_autoptr (GMountOperation) mount_op = get_mount_operation (sidebar);
-
-            nautilus_sidebar_row_set_busy (self, TRUE);
-            g_drive_start (drive,
-                           G_DRIVE_START_NONE,
-                           mount_op,
-                           NULL,
-                           drive_start_cb,
-                           g_object_ref (sidebar));
-        }
+        start_drive (self, sidebar, drive);
     }
 }
 
@@ -2591,7 +2612,7 @@ start_shortcut_cb (GSimpleAction *action,
                    gpointer       data)
 {
     NautilusSidebar *sidebar = data;
-    GDrive *drive;
+    g_autoptr (GDrive) drive = NULL;
 
     g_object_get (sidebar->context_row,
                   "drive", &drive,
@@ -2599,14 +2620,7 @@ start_shortcut_cb (GSimpleAction *action,
 
     if (drive != NULL)
     {
-        GMountOperation *mount_op;
-
-        mount_op = get_mount_operation (sidebar);
-
-        g_drive_start (drive, G_DRIVE_START_NONE, mount_op, NULL, drive_start_cb, g_object_ref (sidebar));
-
-        g_object_unref (mount_op);
-        g_object_unref (drive);
+        start_drive (sidebar->context_row, sidebar, drive);
     }
 }
 
