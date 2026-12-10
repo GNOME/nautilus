@@ -11,8 +11,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: nautilus master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/nautilus/issues\n"
-"POT-Creation-Date: 2026-12-01 22:51+0000\n"
-"PO-Revision-Date: 2026-12-03 23:44+0100\n"
+"POT-Creation-Date: 2026-12-09 02:46+0000\n"
+"PO-Revision-Date: 2026-12-10 08:35+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl_SI\n"
@@ -394,16 +394,16 @@ msgstr ""
 "programov. Podpira tri poglede; ikonski, seznamski in drevesni. Vse funkcije "
 "je mogoče razširiti s vstavki in skripti."
 
-#: data/org.gnome.Nautilus.metainfo.xml.in.in:62 src/nautilus-window.c:1667
-#: src/nautilus-window.c:1672 src/nautilus-window.c:1677
+#: data/org.gnome.Nautilus.metainfo.xml.in.in:62 src/nautilus-window.c:1685
+#: src/nautilus-window.c:1690 src/nautilus-window.c:1695
 msgid "The GNOME Project"
 msgstr "Projekt GNOME"
 
-#: data/org.gnome.Nautilus.metainfo.xml.in.in:76 src/nautilus-files-view.c:9329
+#: data/org.gnome.Nautilus.metainfo.xml.in.in:76 src/nautilus-files-view.c:9359
 msgid "Grid View"
 msgstr "Mrežni pogled"
 
-#: data/org.gnome.Nautilus.metainfo.xml.in.in:80 src/nautilus-files-view.c:9340
+#: data/org.gnome.Nautilus.metainfo.xml.in.in:80 src/nautilus-files-view.c:9370
 msgid "List View"
 msgstr "Seznamski pogled"
 
@@ -552,7 +552,7 @@ msgstr "Kanali"
 
 #: extensions/audio-video-properties/audio-video-properties-model.c:326
 #: extensions/image-properties/nautilus-image-properties-model.c:333
-#: src/nautilus-window-slot.c:1679
+#: src/nautilus-window-slot.c:1680
 msgid "Oops! Something went wrong."
 msgstr "Ops! Pri je do nepričakovane napake."
 
@@ -1784,7 +1784,7 @@ msgstr[3] "Poteka brisanje %'d datotek"
 #: src/nautilus-file-operations.c:1176 src/nautilus-file-operations.c:1184
 #: src/nautilus-file-operations.c:1224 src/nautilus-file-operations.c:3258
 #: src/nautilus-file-operations.c:3266 src/nautilus-file-operations.c:3337
-#: src/nautilus-file-operations.c:7824 src/nautilus-file-operations.c:7892
+#: src/nautilus-file-operations.c:7857 src/nautilus-file-operations.c:7925
 #, c-format
 msgid "%'d / %'d"
 msgstr "%'d / %'d"
@@ -1938,14 +1938,14 @@ msgstr[1] "Poteka priprava na stiskanje %'d datoteke."
 msgstr[2] "Poteka priprava na stiskanje %'d datotek."
 msgstr[3] "Poteka priprava na stiskanje %'d datotek."
 
-#: src/nautilus-file-operations.c:2410 src/nautilus-file-operations.c:3864
-#: src/nautilus-file-operations.c:4037 src/nautilus-file-operations.c:4111
-#: src/nautilus-file-operations.c:4374
+#: src/nautilus-file-operations.c:2410 src/nautilus-file-operations.c:3884
+#: src/nautilus-file-operations.c:4057 src/nautilus-file-operations.c:4131
+#: src/nautilus-file-operations.c:4394
 msgid "Failed to Copy Files"
 msgstr "Kopiranje datotek je spodletelo"
 
-#: src/nautilus-file-operations.c:2415 src/nautilus-file-operations.c:4033
-#: src/nautilus-file-operations.c:4107 src/nautilus-file-operations.c:4373
+#: src/nautilus-file-operations.c:2415 src/nautilus-file-operations.c:4053
+#: src/nautilus-file-operations.c:4127 src/nautilus-file-operations.c:4393
 msgid "Failed to Move Files"
 msgstr "Premikanje datotek je spodletelo"
 
@@ -1953,7 +1953,7 @@ msgstr "Premikanje datotek je spodletelo"
 msgid "Failed to Move Files to Trash"
 msgstr "Datotek ni mogoče vreči v Koš"
 
-#: src/nautilus-file-operations.c:2430 src/nautilus-file-operations.c:7953
+#: src/nautilus-file-operations.c:2430 src/nautilus-file-operations.c:7986
 msgid "Failed to Compress Files"
 msgstr "Stiskanje datotek je spodletelo"
 
@@ -1966,7 +1966,7 @@ msgstr ""
 "Z datotekami v mapi »%s« ni mogoče upravljati, ker ni ustreznih dovoljenj za "
 "ogled."
 
-#: src/nautilus-file-operations.c:2523 src/nautilus-file-operations.c:4048
+#: src/nautilus-file-operations.c:2523 src/nautilus-file-operations.c:4068
 #, c-format
 msgid ""
 "There was an error getting information about the files in the folder “%s”."
@@ -1981,7 +1981,7 @@ msgid ""
 msgstr ""
 "Z mapo »%s« ni mogoče upravljati, ker ni ustreznih dovoljenj za branje."
 
-#: src/nautilus-file-operations.c:2576 src/nautilus-file-operations.c:4122
+#: src/nautilus-file-operations.c:2576 src/nautilus-file-operations.c:4142
 #, c-format
 msgid "There was an error reading the folder “%s”."
 msgstr "Prišlo je do napake med branjem mape »%s«."
@@ -2205,8 +2205,8 @@ msgstr[3] "Podvojene so %'d datoteke na nosilec »%s«"
 #. To translators: %s will expand to a size like "2 bytes" or "3 MB", so something like "4 kB / 4 MB"
 #. To translators: %s will expand to a size like "2 bytes" or "3 MB".
 #: src/nautilus-file-operations.c:3248 src/nautilus-file-operations.c:3308
-#: src/nautilus-file-operations.c:7327 src/nautilus-file-operations.c:7552
-#: src/nautilus-file-operations.c:7819 src/nautilus-file-operations.c:7862
+#: src/nautilus-file-operations.c:7360 src/nautilus-file-operations.c:7585
+#: src/nautilus-file-operations.c:7852 src/nautilus-file-operations.c:7895
 #, c-format
 msgid "%s / %s"
 msgstr "%s / %s"
@@ -2229,8 +2229,8 @@ msgstr "%s / %s"
 #. *
 #. * The singular/plural form will be used depending on the remaining time (i.e. the %s argument).
 #.
-#: src/nautilus-file-operations.c:3292 src/nautilus-file-operations.c:7345
-#: src/nautilus-file-operations.c:7851
+#: src/nautilus-file-operations.c:3292 src/nautilus-file-operations.c:7378
+#: src/nautilus-file-operations.c:7884
 #, c-format
 msgid "%s / %s — %s left (%s/s)"
 msgid_plural "%s / %s — %s left (%s/s)"
@@ -2244,7 +2244,7 @@ msgstr[3] "%s / %s – še %s (%s/s)"
 #. *
 #. * The singular/plural form will be used depending on the remaining time (i.e. the %s argument).
 #.
-#: src/nautilus-file-operations.c:3326 src/nautilus-file-operations.c:7881
+#: src/nautilus-file-operations.c:3326 src/nautilus-file-operations.c:7914
 #, c-format
 msgid "%'d / %'d — %s left (%s/s)"
 msgid_plural "%'d / %'d — %s left (%s/s)"
@@ -2253,7 +2253,7 @@ msgstr[1] "%'d / %'d – še %s (%s/s)"
 msgstr[2] "%'d / %'d – še %s (%s/s)"
 msgstr[3] "%'d / %'d – še %s (%s/s)"
 
-#: src/nautilus-file-operations.c:3852
+#: src/nautilus-file-operations.c:3872
 #, c-format
 msgid ""
 "The folder “%s” cannot be copied because you do not have permissions to "
@@ -2262,12 +2262,12 @@ msgstr ""
 "Mape »%s« ni mogoče kopirati, ker ni ustreznih dovoljenj za zapisovanje na "
 "ciljnem mestu."
 
-#: src/nautilus-file-operations.c:3858
+#: src/nautilus-file-operations.c:3878
 #, c-format
 msgid "There was an error creating the folder “%s”."
 msgstr "Prišlo je do napake med ustvarjanjem mape »%s«."
 
-#: src/nautilus-file-operations.c:4043
+#: src/nautilus-file-operations.c:4063
 #, c-format
 msgid ""
 "Files in the folder “%s” cannot be copied because you do not have "
@@ -2275,76 +2275,76 @@ msgid ""
 msgstr ""
 "Datotek v mapi »%s« ni mogoče kopirati, ker ni ustreznih dovoljenj za ogled."
 
-#: src/nautilus-file-operations.c:4117
+#: src/nautilus-file-operations.c:4137
 #, c-format
 msgid ""
 "The folder “%s” cannot be copied because you do not have permissions to read "
 "it."
 msgstr "Mape »%s« ni mogoče kopirati, ker ni ustreznih dovoljenj za branje."
 
-#: src/nautilus-file-operations.c:4187 src/nautilus-file-operations.c:4739
-#: src/nautilus-file-operations.c:5373
+#: src/nautilus-file-operations.c:4207 src/nautilus-file-operations.c:4759
+#: src/nautilus-file-operations.c:5394
 #, c-format
 msgid "Failed to Move “%s”"
 msgstr "Ni mogoče premakniti »%s«"
 
-#: src/nautilus-file-operations.c:4188
+#: src/nautilus-file-operations.c:4208
 msgid "Could not remove the source folder."
 msgstr "Ni mogoče odstraniti izvorne mape."
 
-#: src/nautilus-file-operations.c:4466 src/nautilus-file-operations.c:5179
+#: src/nautilus-file-operations.c:4486 src/nautilus-file-operations.c:5200
 msgid "Folder Cannot Be Moved Into Itself"
 msgstr "Mape ni mogoče premakniti same vase"
 
-#: src/nautilus-file-operations.c:4467 src/nautilus-file-operations.c:5180
+#: src/nautilus-file-operations.c:4487 src/nautilus-file-operations.c:5201
 msgid "Folder Cannot Be Copied Into Itself"
 msgstr "Mape ni mogoče kopirati same vase"
 
-#: src/nautilus-file-operations.c:4468 src/nautilus-file-operations.c:5181
+#: src/nautilus-file-operations.c:4488 src/nautilus-file-operations.c:5202
 msgid "The destination folder is inside the source folder."
 msgstr "Ciljna mapa je znotraj izvorne mape."
 
-#: src/nautilus-file-operations.c:4490 src/nautilus-file-operations.c:5203
+#: src/nautilus-file-operations.c:4510 src/nautilus-file-operations.c:5224
 msgid "File Cannot Be Moved Over Itself"
 msgstr "Datoteke ni mogoče premakniti preko same sebe"
 
-#: src/nautilus-file-operations.c:4491 src/nautilus-file-operations.c:5204
+#: src/nautilus-file-operations.c:4511 src/nautilus-file-operations.c:5225
 msgid "File Cannot Be Copied Over Itself"
 msgstr "Datoteke ni mogoče kopirati preko same sebe"
 
-#: src/nautilus-file-operations.c:4492 src/nautilus-file-operations.c:5205
+#: src/nautilus-file-operations.c:4512 src/nautilus-file-operations.c:5226
 msgid "The source file would be overwritten by the destination."
 msgstr "Izvorna datoteka bo bila prepisana s ciljno datoteko."
 
-#: src/nautilus-file-operations.c:4743 src/nautilus-file-operations.c:4802
+#: src/nautilus-file-operations.c:4763 src/nautilus-file-operations.c:4822
 #, c-format
 msgid "Failed to Copy “%s”"
 msgstr "Ni mogoče kopirati »%s«"
 
-#: src/nautilus-file-operations.c:4746
+#: src/nautilus-file-operations.c:4766
 #, c-format
 msgid "Could not remove the already existing file with the same name in %s."
 msgstr "Ni mogoče odstraniti že obstoječe datoteke z enakim imenom v %s."
 
-#: src/nautilus-file-operations.c:4803
+#: src/nautilus-file-operations.c:4823
 #, c-format
 msgid "There was an error copying the file into %s."
 msgstr "Prišlo je do napake med kopiranjem datoteke v %s."
 
-#: src/nautilus-file-operations.c:4970
+#: src/nautilus-file-operations.c:4990
 msgid "Copying Files"
 msgstr "Kopiranje datotek"
 
-#: src/nautilus-file-operations.c:5063
+#: src/nautilus-file-operations.c:5084
 #, c-format
 msgid "Preparing to move to “%s”"
 msgstr "Priprava na premikanje v »%s«"
 
-#: src/nautilus-file-operations.c:5065
+#: src/nautilus-file-operations.c:5086
 msgid "Preparing to move"
 msgstr "Pripravljanje na premikanje"
 
-#: src/nautilus-file-operations.c:5068
+#: src/nautilus-file-operations.c:5089
 #, c-format
 msgid "Preparing to move %'d file"
 msgid_plural "Preparing to move %'d files"
@@ -2353,25 +2353,25 @@ msgstr[1] "Pripravljanje na premikanje %'d datoteke"
 msgstr[2] "Pripravljanje na premikanje %'d datotek"
 msgstr[3] "Pripravljanje na premikanje %'d datotek"
 
-#: src/nautilus-file-operations.c:5374
+#: src/nautilus-file-operations.c:5395
 #, c-format
 msgid "There was an error moving the file into %s."
 msgstr "Prišlo je do napake med premikanjem datoteke v %s."
 
-#: src/nautilus-file-operations.c:5584
+#: src/nautilus-file-operations.c:5605
 msgid "Moving Files"
 msgstr "Premikanje datotek"
 
-#: src/nautilus-file-operations.c:5697
+#: src/nautilus-file-operations.c:5718
 #, c-format
 msgid "Creating links in “%s”"
 msgstr "Poteka ustvarjanje povezav v »%s«"
 
-#: src/nautilus-file-operations.c:5699
+#: src/nautilus-file-operations.c:5720
 msgid "Creating links"
 msgstr "Poteka ustvarjanje povezav"
 
-#: src/nautilus-file-operations.c:5702
+#: src/nautilus-file-operations.c:5723
 #, c-format
 msgid "Making link to %'d file"
 msgid_plural "Making links to %'d files"
@@ -2380,124 +2380,129 @@ msgstr[1] "Ustvarjanje povezave na %'d datoteko"
 msgstr[2] "Ustvarjanje povezave na %'d datoteki"
 msgstr[3] "Ustvarjanje povezave na %'d datoteke"
 
-#: src/nautilus-file-operations.c:5842
+#: src/nautilus-file-operations.c:5863
 #, c-format
 msgid "Failed to Create Link to %s"
 msgstr "Ustvarjanje povezave na %s je spodletelo"
 
-#: src/nautilus-file-operations.c:5849
+#: src/nautilus-file-operations.c:5870
 msgid "Symbolic links only supported for local files"
 msgstr "Simbolne povezave so podprte le za krajevne datoteke"
 
-#: src/nautilus-file-operations.c:5853
+#: src/nautilus-file-operations.c:5874
 msgid "The target doesn’t support symbolic links."
 msgstr "Ciljno mesto ne podpira simbolnih povezav."
 
-#: src/nautilus-file-operations.c:5860
+#: src/nautilus-file-operations.c:5881
 #, c-format
 msgid "There was an error creating the symlink in %s."
 msgstr "Prišlo je do napake med ustvarjanjem simbolne povezave v %s."
 
-#: src/nautilus-file-operations.c:6120
+#: src/nautilus-file-operations.c:6141
 msgid "Setting permissions"
 msgstr "Nastavljanje dovoljenj"
 
 #. localizers: the initial name of a new folder
-#: src/nautilus-file-operations.c:6378
+#: src/nautilus-file-operations.c:6399
 msgid "Untitled Folder"
 msgstr "Neimenovana mapa"
 
 #. localizers: the initial name of a new empty document
-#: src/nautilus-file-operations.c:6393
+#: src/nautilus-file-operations.c:6414
 msgid "Untitled Document"
 msgstr "Neimenovan dokument"
 
-#: src/nautilus-file-operations.c:6622
+#: src/nautilus-file-operations.c:6643
 #, c-format
 msgid "Failed to Create Directory “%s”"
 msgstr "Prišlo je do napake pri ustvarjanju mape »%s«."
 
-#: src/nautilus-file-operations.c:6627
+#: src/nautilus-file-operations.c:6648
 #, c-format
 msgid "Failed to Create File “%s”"
 msgstr "Ni mogoče ustvariti datoteke »%s«"
 
-#: src/nautilus-file-operations.c:6631
+#: src/nautilus-file-operations.c:6652
 #, c-format
 msgid "There was an error creating the directory in %s."
 msgstr "Prišlo je do napake med ustvarjanjem mape v %s."
 
-#: src/nautilus-file-operations.c:6720
+#: src/nautilus-file-operations.c:6741
 msgid "Saving image"
 msgstr "Shranjevanje slike"
 
-#: src/nautilus-file-operations.c:6735
+#: src/nautilus-file-operations.c:6756
 msgid "Saved image"
 msgstr "Shranjena slika"
 
-#: src/nautilus-file-operations.c:6765
+#: src/nautilus-file-operations.c:6786
 msgid "Failed to save image"
 msgstr "Shranjevanje slike je spodletelo"
 
 #. Start the timed wait to cancel the rename.
-#: src/nautilus-file-operations.c:6918
+#: src/nautilus-file-operations.c:6939
 #, c-format
 msgid "Renaming “%s” to “%s”."
 msgstr "Preimenovanje »%s« v »%s«."
 
 #. Translators: This is used to auto-generate a file name for pasted images from
 #. * the clipboard i.e. "Pasted image.png", "Pasted image 1.png", ...
-#: src/nautilus-file-operations.c:6950
+#: src/nautilus-file-operations.c:6971
 msgid "Pasted image"
 msgstr "Prilepljena slika"
 
-#: src/nautilus-file-operations.c:6957
+#: src/nautilus-file-operations.c:6978
 msgid "Retrieving clipboard data"
 msgstr "Poteka pridobivanje podatkov odložišča"
 
-#: src/nautilus-file-operations.c:6989
+#: src/nautilus-file-operations.c:7010
 msgid "Retrieving image data"
 msgstr "Poteka pridobivanje podatkov slike"
 
-#: src/nautilus-file-operations.c:7188
+#: src/nautilus-file-operations.c:7209
 msgid "Emptying Trash"
 msgstr "Praznjenje smeti"
 
-#: src/nautilus-file-operations.c:7229
+#: src/nautilus-file-operations.c:7250
 msgid "Verifying destination"
 msgstr "Preverjanje ciljnega mesta"
 
-#: src/nautilus-file-operations.c:7284
+#: src/nautilus-file-operations.c:7305
 #, c-format
 msgid "Extracting “%s”"
 msgstr "Poteka razširjanje »%s«"
 
-#: src/nautilus-file-operations.c:7409 src/nautilus-file-operations.c:7497
+#: src/nautilus-file-operations.c:7318
+#, c-format
+msgid "%s extracted"
+msgstr "%s - razširjeno"
+
+#: src/nautilus-file-operations.c:7442 src/nautilus-file-operations.c:7530
 #, c-format
 msgid "Error extracting “%s”"
 msgstr "Prišlo je do napake med razširjanjem »%s«."
 
-#: src/nautilus-file-operations.c:7417
+#: src/nautilus-file-operations.c:7450
 #, c-format
 msgid "Failed to Extract “%s”"
 msgstr "Razširjanje »%s« je spodletelo"
 
-#: src/nautilus-file-operations.c:7492
+#: src/nautilus-file-operations.c:7525
 #, c-format
 msgid "Not Enough Free Space to Extract “%s”"
 msgstr "Ni dovolj prostora za razširjanje vsebine »%s«."
 
-#: src/nautilus-file-operations.c:7529
+#: src/nautilus-file-operations.c:7562
 #, c-format
 msgid "Extracted “%s”"
 msgstr "Poteka azširjanje »%s«"
 
-#: src/nautilus-file-operations.c:7531
+#: src/nautilus-file-operations.c:7564
 #, c-format
 msgid "Extracted “%s” to “%s”"
 msgstr "Predmet »%s« je razširjen v »%s«."
 
-#: src/nautilus-file-operations.c:7537
+#: src/nautilus-file-operations.c:7570
 #, c-format
 msgid "Extracted %'d file"
 msgid_plural "Extracted %'d files"
@@ -2506,7 +2511,7 @@ msgstr[1] "Poteka razširjanje %'d datoteke"
 msgstr[2] "Poteka razširjanje %'d datotek"
 msgstr[3] "Poteka razširjanje %'d datotek"
 
-#: src/nautilus-file-operations.c:7541
+#: src/nautilus-file-operations.c:7574
 #, c-format
 msgid "Extracted %'d file to “%s”"
 msgid_plural "Extracted %'d files to “%s”"
@@ -2515,25 +2520,25 @@ msgstr[1] "Razširjen je %'d predmet v »%s«."
 msgstr[2] "Razširjena sta %'d predmeta v »%s«."
 msgstr[3] "Razširjeni so %'d predmeti v »%s«."
 
-#: src/nautilus-file-operations.c:7575
+#: src/nautilus-file-operations.c:7608
 msgid "Preparing to extract"
 msgstr "Priprava na razširjanje"
 
-#: src/nautilus-file-operations.c:7703
+#: src/nautilus-file-operations.c:7736
 msgid "Extracting Files"
 msgstr "Razširjanje datotek"
 
-#: src/nautilus-file-operations.c:7769
+#: src/nautilus-file-operations.c:7802
 #, c-format
 msgid "Compressing “%s”"
 msgstr "Poteka stiskanje »%s«"
 
-#: src/nautilus-file-operations.c:7771
+#: src/nautilus-file-operations.c:7804
 #, c-format
 msgid "Compressing “%s” into “%s”"
 msgstr "Poteka stiskanje »%s« na nosilec »%s«."
 
-#: src/nautilus-file-operations.c:7777
+#: src/nautilus-file-operations.c:7810
 #, c-format
 msgid "Compressing %'d file"
 msgid_plural "Compressing %'d files"
@@ -2542,7 +2547,7 @@ msgstr[1] "Poteka stiskanje %'d datoteke"
 msgstr[2] "Poteka stiskanje %'d datotek"
 msgstr[3] "Poteka stiskanje %'d datotek"
 
-#: src/nautilus-file-operations.c:7781
+#: src/nautilus-file-operations.c:7814
 #, c-format
 msgid "Compressing %'d file into “%s”"
 msgid_plural "Compressing %'d files into “%s”"
@@ -2551,17 +2556,17 @@ msgstr[1] "Poteka stiskanje %'d datoteke na nosilec »%s«."
 msgstr[2] "Poteka stiskanje %'d datotek na nosilec »%s«."
 msgstr[3] "Poteka stiskanje %'d datotek na nosilec »%s«."
 
-#: src/nautilus-file-operations.c:7930
+#: src/nautilus-file-operations.c:7963
 #, c-format
 msgid "Error compressing “%s”"
 msgstr "Prišlo je do napake stiskanja »%s«"
 
-#: src/nautilus-file-operations.c:7932
+#: src/nautilus-file-operations.c:7965
 #, c-format
 msgid "Error compressing “%s” into “%s”"
 msgstr "Prišlo je do napake stiskanja »%s« na nosilec »%s«"
 
-#: src/nautilus-file-operations.c:7938
+#: src/nautilus-file-operations.c:7971
 #, c-format
 msgid "Error compressing %'d file"
 msgid_plural "Error compressing %'d files"
@@ -2570,7 +2575,7 @@ msgstr[1] "Prišlo je do napake stiskanja %'d datoteke"
 msgstr[2] "Prišlo je do napake stiskanja %'d datotek"
 msgstr[3] "Prišlo je do napake stiskanja %'d datotek"
 
-#: src/nautilus-file-operations.c:7942
+#: src/nautilus-file-operations.c:7975
 #, c-format
 msgid "Error compressing %'d file into “%s”"
 msgid_plural "Error compressing %'d files into “%s”"
@@ -2579,17 +2584,17 @@ msgstr[1] "Prišlo je do napake stiskanja %'d datoteke na nosilec »%s«."
 msgstr[2] "Prišlo je do napake stiskanja %'d datotek na nosilec »%s«."
 msgstr[3] "Prišlo je do napake stiskanja %'d datotek na nosilec »%s«."
 
-#: src/nautilus-file-operations.c:7977
+#: src/nautilus-file-operations.c:8010
 #, c-format
 msgid "Compressed “%s”"
 msgstr "Stisnjeno: »%s«"
 
-#: src/nautilus-file-operations.c:7979
+#: src/nautilus-file-operations.c:8012
 #, c-format
 msgid "Compressed “%s” into “%s”"
 msgstr "Predmet »%s« je stisnjen na »%s«."
 
-#: src/nautilus-file-operations.c:7985
+#: src/nautilus-file-operations.c:8018
 #, c-format
 msgid "Compressed %'d file"
 msgid_plural "Compressed %'d files"
@@ -2598,7 +2603,7 @@ msgstr[1] "Stisnjena je %'d datoteka"
 msgstr[2] "Stisnjeni sta %'d datoteki"
 msgstr[3] "Stisnjene so %'d datoteke"
 
-#: src/nautilus-file-operations.c:7989
+#: src/nautilus-file-operations.c:8022
 #, c-format
 msgid "Compressed %'d file into “%s”"
 msgid_plural "Compressed %'d files into “%s”"
@@ -2607,11 +2612,11 @@ msgstr[1] "Stisnjena je %d datoteka na nosilec »%s«"
 msgstr[2] "Stisnjeni sta %d datoteki na nosilec »%s«"
 msgstr[3] "Stisnjene so %d datoteke na nosilec »%s«"
 
-#: src/nautilus-file-operations.c:8106
+#: src/nautilus-file-operations.c:8139
 msgid "Compressing Files"
 msgstr "Stiskanje datotek"
 
-#: src/nautilus-file-undo-operations.c:169 src/nautilus-window.c:899
+#: src/nautilus-file-undo-operations.c:169 src/nautilus-window.c:917
 msgid "Undo"
 msgstr "Razveljavi"
 
@@ -3219,50 +3224,50 @@ msgstr "Mapa z enakim imenom že obstaja"
 msgid "A file with that name already exists"
 msgstr "Datoteka s tem imenom že obstaja"
 
-#: src/nautilus-files-view.c:346
+#: src/nautilus-files-view.c:347
 msgid "Searching…"
 msgstr "Poteka iskanje …"
 
-#: src/nautilus-files-view.c:346 src/nautilus-window-slot.c:861
+#: src/nautilus-files-view.c:347 src/nautilus-window-slot.c:862
 #: src/resources/ui/nautilus-properties-widget.blp:12
 msgid "Loading…"
 msgstr "Poteka nalaganje …"
 
-#: src/nautilus-files-view.c:935
+#: src/nautilus-files-view.c:936
 msgid "Empty Text File"
 msgstr "Prazna besedilna datoteka"
 
-#: src/nautilus-files-view.c:1774
+#: src/nautilus-files-view.c:1775
 msgid "Examples: "
 msgstr "Primeri: "
 
-#: src/nautilus-files-view.c:2812 src/nautilus-files-view.c:2818
-#: src/nautilus-files-view.c:2824 src/nautilus-files-view.c:2830
+#: src/nautilus-files-view.c:2813 src/nautilus-files-view.c:2819
+#: src/nautilus-files-view.c:2825 src/nautilus-files-view.c:2831
 msgid "Could not paste files"
 msgstr "Datotek ni mogoče prilepiti"
 
-#: src/nautilus-files-view.c:2813
+#: src/nautilus-files-view.c:2814
 msgid "Cannot paste files into Starred"
 msgstr "Datotek ni mogoče prilepiti med Z zvezdico"
 
-#: src/nautilus-files-view.c:2819
+#: src/nautilus-files-view.c:2820
 msgid "Cannot paste files into Recent"
 msgstr "Datotek ni mogoče prilepiti med Nedavne"
 
-#: src/nautilus-files-view.c:2825
+#: src/nautilus-files-view.c:2826
 msgid "Cannot paste files into Trash"
 msgstr "Datotek ni mogoče prilepiti v Koš"
 
-#: src/nautilus-files-view.c:2831
+#: src/nautilus-files-view.c:2832
 msgid "Permissions do not allow pasting files in this directory"
 msgstr "Nastavljena dovoljenja ne omogočajo prilepiti datotek v to mapo."
 
-#: src/nautilus-files-view.c:3364 src/nautilus-files-view.c:3411
+#: src/nautilus-files-view.c:3365 src/nautilus-files-view.c:3412
 #, c-format
 msgid "“%s” selected"
 msgstr "»%s« izbrano"
 
-#: src/nautilus-files-view.c:3368
+#: src/nautilus-files-view.c:3369
 #, c-format
 msgid "%'d folder selected"
 msgid_plural "%'d folders selected"
@@ -3271,7 +3276,7 @@ msgstr[1] "%'d izbrana mapa"
 msgstr[2] "%'d izbrani mapi"
 msgstr[3] "%'d izbrane mape"
 
-#: src/nautilus-files-view.c:3382
+#: src/nautilus-files-view.c:3383
 #, c-format
 msgid "(containing %'d item)"
 msgid_plural "(containing %'d items)"
@@ -3281,7 +3286,7 @@ msgstr[2] "(vsebuje %'d predmeta)"
 msgstr[3] "(vsebuje %'d predmete)"
 
 #. translators: this is preceded with a string of form 'N folders' (N more than 1)
-#: src/nautilus-files-view.c:3397
+#: src/nautilus-files-view.c:3398
 #, c-format
 msgid "(containing a total of %'d item)"
 msgid_plural "(containing a total of %'d items)"
@@ -3290,7 +3295,7 @@ msgstr[1] "(skupaj vsebuje %'d predmet)"
 msgstr[2] "(skupaj vsebuje %'d predmeta)"
 msgstr[3] "(skupaj vsebuje %'d predmete)"
 
-#: src/nautilus-files-view.c:3416
+#: src/nautilus-files-view.c:3417
 #, c-format
 msgid "%'d item selected"
 msgid_plural "%'d items selected"
@@ -3300,7 +3305,7 @@ msgstr[2] "%'d izbrana predmeta"
 msgstr[3] "%'d izbrani predmeti"
 
 #. Folders selected also, use "other" terminology
-#: src/nautilus-files-view.c:3425
+#: src/nautilus-files-view.c:3426
 #, c-format
 msgid "%'d other item selected"
 msgid_plural "%'d other items selected"
@@ -3313,7 +3318,7 @@ msgstr[3] "%'d drugi izbrani predmeti"
 #. * needs to use something other than parentheses. The
 #. * the message in parentheses is the size of the selected items.
 #.
-#: src/nautilus-files-view.c:3440
+#: src/nautilus-files-view.c:3441
 #, c-format
 msgid "(%s)"
 msgstr "(%s)"
@@ -3325,114 +3330,114 @@ msgstr "(%s)"
 #. * message about the number of other items and the
 #. * total size of those items.
 #.
-#: src/nautilus-files-view.c:3490
+#: src/nautilus-files-view.c:3491
 #, c-format
 msgid "%s, %s"
 msgstr "%s, %s"
 
-#: src/nautilus-files-view.c:3566
+#: src/nautilus-files-view.c:3567
 msgid "Search _Settings"
 msgstr "Nastavitve _iskanja"
 
-#: src/nautilus-files-view.c:3578
+#: src/nautilus-files-view.c:3579
 msgid "Search _Everywhere"
 msgstr "Poišči _povsod"
 
-#: src/nautilus-files-view.c:3608
+#: src/nautilus-files-view.c:3609
 msgid "More locations can be added to search in the settings"
 msgstr "Več mest za iskanje je mogoče dodati med nastavitvami."
 
 #. Translators: %s is the name of the search location formatted for display
-#: src/nautilus-files-view.c:3616
+#: src/nautilus-files-view.c:3617
 #, c-format
 msgid "No matches in “%s”"
 msgstr "Ni zadetkov v »%s«."
 
-#: src/nautilus-files-view.c:3624
+#: src/nautilus-files-view.c:3625
 #: src/resources/ui/nautilus-search-types-dialog.blp:67
 msgid "No Results Found"
 msgstr "Ni zadetkov"
 
-#: src/nautilus-files-view.c:3629
+#: src/nautilus-files-view.c:3630
 msgid "Trash is Empty"
 msgstr "Smeti so prazne"
 
-#: src/nautilus-files-view.c:3635
+#: src/nautilus-files-view.c:3636
 msgid "No Starred Files"
 msgstr "Ni datotek z zvezdico"
 
-#: src/nautilus-files-view.c:3641
+#: src/nautilus-files-view.c:3642
 msgid "No Recent Files"
 msgstr "Ni nedavnih datotek"
 
-#: src/nautilus-files-view.c:3647
+#: src/nautilus-files-view.c:3648
 msgid "No Known Connections"
 msgstr "Ni znanih povezav"
 
-#: src/nautilus-files-view.c:3648
+#: src/nautilus-files-view.c:3649
 msgid "Enter an address to connect to a network location."
 msgstr "Vnesite naslov, da vzpostavite povezavo z omrežnim mestom."
 
-#: src/nautilus-files-view.c:3653
+#: src/nautilus-files-view.c:3654
 msgid "Folder is Empty"
 msgstr "Mapa je prazna."
 
-#: src/nautilus-files-view.c:5594
+#: src/nautilus-files-view.c:5618
 msgid "Select Move Destination"
 msgstr "Izbor ciljnega mesta za premikanje"
 
-#: src/nautilus-files-view.c:5598
+#: src/nautilus-files-view.c:5622
 msgid "Select Copy Destination"
 msgstr "Izbor ciljnega mesta za kopiranje"
 
-#: src/nautilus-files-view.c:5617 src/nautilus-files-view.c:5970
+#: src/nautilus-files-view.c:5641 src/nautilus-files-view.c:5994
 #: src/nautilus-portal.c:480 src/nautilus-properties.c:3981
 #: src/resources/ui/nautilus-files-view-select-items.blp:24
 msgid "_Select"
 msgstr "_Izberi"
 
-#: src/nautilus-files-view.c:5969
+#: src/nautilus-files-view.c:5993
 msgid "Select Extract Destination"
 msgstr "Izbor ciljnega mesta za razširjanje"
 
-#: src/nautilus-files-view.c:6042
+#: src/nautilus-files-view.c:6066
 msgid "Error sending email."
 msgstr "Napaka med pošiljanjem sporočila."
 
-#: src/nautilus-files-view.c:6242
+#: src/nautilus-files-view.c:6266
 msgid "Could Not Set Background"
 msgstr "Ozadja ni bilo možno nastaviti"
 
 #. Translators: %s is a file name formatted for display
-#: src/nautilus-files-view.c:6318 src/nautilus-sidebar.c:1772
+#: src/nautilus-files-view.c:6342 src/nautilus-sidebar.c:1772
 #, c-format
 msgid "Unable to access “%s”"
 msgstr "Dostop do »%s« ni mogoč."
 
 #. Translators: %s is a file name formatted for display
-#: src/nautilus-files-view.c:6343
+#: src/nautilus-files-view.c:6367
 #, c-format
 msgid "Unable to remove “%s”"
 msgstr "Ni mogoče odstraniti »%s«"
 
 #. Translators: %s is a file name formatted for display
-#: src/nautilus-files-view.c:6365 src/nautilus-sidebar.c:2362
+#: src/nautilus-files-view.c:6389 src/nautilus-sidebar.c:2362
 #: src/nautilus-sidebar.c:2391
 #, c-format
 msgid "Unable to eject “%s”"
 msgstr "Ni mogoče izvreči »%s«"
 
-#: src/nautilus-files-view.c:6386
+#: src/nautilus-files-view.c:6410
 msgid "Unable to stop drive"
 msgstr "Ni mogoče zaustaviti pogona"
 
 #. Translators: %s is a file name formatted for display
-#: src/nautilus-files-view.c:6496 src/nautilus-sidebar.c:1723
+#: src/nautilus-files-view.c:6520 src/nautilus-sidebar.c:1723
 #, c-format
 msgid "Unable to start “%s”"
 msgstr "Ni mogoče začeti »%s«"
 
-#: src/nautilus-files-view.c:7488
+#: src/nautilus-files-view.c:7512
 #, c-format
 msgid "New Folder with Selection (%'d Item)"
 msgid_plural "New Folder with Selection (%'d Items)"
@@ -3441,71 +3446,71 @@ msgstr[1] "Nova mapa z izborom (%'d predmet)"
 msgstr[2] "Nova mapa z izborom (%'d predmeta)"
 msgstr[3] "Nova mapa z izborom (%'d predmeti)"
 
-#: src/nautilus-files-view.c:7544
+#: src/nautilus-files-view.c:7568
 #, c-format
 msgid "Open With %s"
 msgstr "Odpri s programom %s"
 
-#: src/nautilus-files-view.c:7549
+#: src/nautilus-files-view.c:7573
 msgid "Run"
 msgstr "Zaženi"
 
-#: src/nautilus-files-view.c:7554
+#: src/nautilus-files-view.c:7578
 #: src/resources/ui/nautilus-operations-ui-manager-request-passphrase.blp:17
 msgid "Extract"
 msgstr "Razširi"
 
-#: src/nautilus-files-view.c:7555
+#: src/nautilus-files-view.c:7579
 msgid "Extract to…"
 msgstr "Razširi v …"
 
-#: src/nautilus-files-view.c:7559
+#: src/nautilus-files-view.c:7583
 #: src/resources/menu/nautilus-files-view-context-menus.ui:88
 msgid "Open"
 msgstr "Odpri"
 
-#: src/nautilus-files-view.c:7627 src/nautilus-sidebar.c:3023
+#: src/nautilus-files-view.c:7651 src/nautilus-sidebar.c:3023
 #: src/resources/menu/nautilus-files-view-context-menus.ui:154
 msgid "_Start"
 msgstr "_Zaženi"
 
-#: src/nautilus-files-view.c:7633
+#: src/nautilus-files-view.c:7657
 msgid "_Connect"
 msgstr "_Poveži se"
 
-#: src/nautilus-files-view.c:7639
+#: src/nautilus-files-view.c:7663
 msgid "_Start Multi-disk Drive"
 msgstr "_Zaženi več-diskovni pogon"
 
-#: src/nautilus-files-view.c:7645
+#: src/nautilus-files-view.c:7669
 msgid "U_nlock Drive"
 msgstr "_Odkleni pogon"
 
-#: src/nautilus-files-view.c:7661
+#: src/nautilus-files-view.c:7685
 msgid "Stop Drive"
 msgstr "Zaustavi pogon"
 
-#: src/nautilus-files-view.c:7667 src/nautilus-sidebar.c:3054
+#: src/nautilus-files-view.c:7691 src/nautilus-sidebar.c:3054
 msgid "_Safely Remove Drive"
 msgstr "_Varno odstrani pogon"
 
-#: src/nautilus-files-view.c:7673
+#: src/nautilus-files-view.c:7697
 msgid "_Disconnect"
 msgstr "_Prekini povezavo"
 
-#: src/nautilus-files-view.c:7679
+#: src/nautilus-files-view.c:7703
 msgid "_Stop Multi-disk Drive"
 msgstr "_Zaustavi več-diskovni pogon"
 
-#: src/nautilus-files-view.c:7685
+#: src/nautilus-files-view.c:7709
 msgid "_Lock Drive"
 msgstr "_Zakleni pogon"
 
-#: src/nautilus-files-view.c:9327
+#: src/nautilus-files-view.c:9357
 msgid "View items as a grid of icons"
 msgstr "Prikaz elementov v mreži ikon"
 
-#: src/nautilus-files-view.c:9338
+#: src/nautilus-files-view.c:9368
 msgid "View items as a list"
 msgstr "Prikaz elementov v seznamu"
 
@@ -4141,7 +4146,7 @@ msgstr "Le dostop"
 msgid "Custom icon removed"
 msgstr "Ikona po meri je odstranjena"
 
-#: src/nautilus-properties.c:594 src/nautilus-window.c:817
+#: src/nautilus-properties.c:594 src/nautilus-window.c:835
 #: src/resources/ui/nautilus-window.blp:30
 msgid "_Undo"
 msgstr "_Razveljavi"
@@ -4526,14 +4531,14 @@ msgid "Close current view"
 msgstr "Zapri trenutni pogled"
 
 #. Translators: only one item has been moved to trash and %s is its name.
-#: src/nautilus-window.c:744
+#: src/nautilus-window.c:762
 #, c-format
 msgid "“%s” moved to trash"
 msgstr "Predmet »%s« je premaknjen smeti"
 
 #. Translators: one or more items might have been moved to trash, and %d
 #. * is the count.
-#: src/nautilus-window.c:750
+#: src/nautilus-window.c:768
 #, c-format
 msgid "%d file moved to trash"
 msgid_plural "%d files moved to trash"
@@ -4543,14 +4548,14 @@ msgstr[2] "%d datoteki sta premikani v smeti"
 msgstr[3] "%d datoteke so premikane v smeti"
 
 #. Translators: one item has been unstarred and %s is its name.
-#: src/nautilus-window.c:769
+#: src/nautilus-window.c:787
 #, c-format
 msgid "“%s” unstarred"
 msgstr "Datoteki »%s« je odstranjena oznaka z zvezdico"
 
 #. Translators: one or more items have been unstarred, and %d
 #. * is the count.
-#: src/nautilus-window.c:775
+#: src/nautilus-window.c:793
 #, c-format
 msgid "%d file unstarred"
 msgid_plural "%d files unstarred"
@@ -4559,30 +4564,30 @@ msgstr[1] "%d datoteki je odstranjena oznaka z zvezdico"
 msgstr[2] "%d datotekama je odstranjena oznaka z zvezdico"
 msgstr[3] "%d datotekam je odstranjena oznaka z zvezdico"
 
-#: src/nautilus-window.c:825 src/resources/ui/nautilus-window.blp:35
+#: src/nautilus-window.c:843 src/resources/ui/nautilus-window.blp:35
 msgid "_Redo"
 msgstr "_Ponovno uveljavi"
 
-#: src/nautilus-window.c:940
+#: src/nautilus-window.c:958
 msgctxt "toast button"
 msgid "Open Folder"
 msgstr "Odpri mapo"
 
-#: src/nautilus-window.c:1684
+#: src/nautilus-window.c:1702
 msgid "No plugins currently installed."
 msgstr "Trenutno še ni nameščenih vstavkov."
 
-#: src/nautilus-window.c:1688
+#: src/nautilus-window.c:1706
 msgid "Currently installed plugins:"
 msgstr "Trenutno nameščeni vstavki:"
 
-#: src/nautilus-window.c:1690
+#: src/nautilus-window.c:1708
 msgid "For bug testing only, the following command can be used:"
 msgstr "Le za preizkušanje hroščev, mogoče je uporabiti ukaz:"
 
 #. Translators should localize the following string which will be displayed at the bottom of
 #. * the about box to give credit to the translator(s).
-#: src/nautilus-window.c:1705
+#: src/nautilus-window.c:1723
 msgid "translator-credits"
 msgstr ""
 "Matej Urbančič <mateju@src.gnome.org>\n"
@@ -4590,66 +4595,66 @@ msgstr ""
 "Andraž Tori\n"
 "Martin Srebotnjak <miles@filmsi.net>"
 
-#: src/nautilus-window-slot.c:146
+#: src/nautilus-window-slot.c:147
 msgid "Parent folder"
 msgstr "Nadrejena mapa"
 
-#: src/nautilus-window-slot.c:147
+#: src/nautilus-window-slot.c:148
 #: src/resources/ui/nautilus-history-controls.blp:13
 msgid "Back"
 msgstr "Nazaj"
 
-#: src/nautilus-window-slot.c:148
+#: src/nautilus-window-slot.c:149
 #: src/resources/ui/nautilus-history-controls.blp:20
 msgid "Forward"
 msgstr "Naprej"
 
-#: src/nautilus-window-slot.c:847 src/resources/ui/nautilus-file-chooser.blp:23
+#: src/nautilus-window-slot.c:848 src/resources/ui/nautilus-file-chooser.blp:23
 #: src/resources/ui/nautilus-window.blp:154
 msgid "Search Everywhere"
 msgstr "Poišči povsod"
 
-#: src/nautilus-window-slot.c:848
+#: src/nautilus-window-slot.c:849
 msgid "Find files and folders in all search locations"
 msgstr "Poišči datoteke in mape na vseh iskalnih mestih"
 
-#: src/nautilus-window-slot.c:851
+#: src/nautilus-window-slot.c:852
 msgid "Search Settings"
 msgstr "Nastavitve iskanja"
 
-#: src/nautilus-window-slot.c:1688
+#: src/nautilus-window-slot.c:1689
 msgid "Unable to display the contents of this folder."
 msgstr "Vsebine te mape ni mogoče prikazati."
 
-#: src/nautilus-window-slot.c:1692
+#: src/nautilus-window-slot.c:1693
 msgid "This location doesn’t appear to be a folder."
 msgstr "To mesto ni videti kot mapa."
 
-#: src/nautilus-window-slot.c:1705
+#: src/nautilus-window-slot.c:1706
 #, c-format
 msgid "Unable to find “%s”. Please check the spelling and try again."
 msgstr "Datoteke »%s« ni mogoče najti. Preverite črkovanje in poskusite znova."
 
-#: src/nautilus-window-slot.c:1710
+#: src/nautilus-window-slot.c:1711
 msgid ""
 "Unable to find the requested file. Please check the spelling and try again."
 msgstr ""
 "Zahtevane datoteke ni mogoče najti. Preverite črkovanje in poskusite znova."
 
-#: src/nautilus-window-slot.c:1721
+#: src/nautilus-window-slot.c:1722
 #, c-format
 msgid "“%s” locations are not supported."
 msgstr "Mesta »%s« niso podprta."
 
-#: src/nautilus-window-slot.c:1726
+#: src/nautilus-window-slot.c:1727
 msgid "Unable to handle this kind of location."
 msgstr "S to vrsto mesta ni mogoče upravljati."
 
-#: src/nautilus-window-slot.c:1733
+#: src/nautilus-window-slot.c:1734
 msgid "Unable to access the requested location."
 msgstr "Dostop do zahtevanega mesta ni mogoč."
 
-#: src/nautilus-window-slot.c:1739
+#: src/nautilus-window-slot.c:1740
 msgid "Don’t have permission to access the requested location."
 msgstr "Za dostop do ciljnega mesta so zahtevana posebna dovoljenja."
 
@@ -4658,7 +4663,7 @@ msgstr "Za dostop do ciljnega mesta so zahtevana posebna dovoljenja."
 #. * But this case is also hit for legitimate web addresses when
 #. * the proxy is set up wrong.
 #.
-#: src/nautilus-window-slot.c:1750
+#: src/nautilus-window-slot.c:1751
 msgid ""
 "Unable to find the requested location. Please check the spelling or the "
 "network settings."
@@ -4668,7 +4673,7 @@ msgstr ""
 #. This case can be hit when server application is not installed
 #. * or is inactive in the system user is trying to connect to.
 #.
-#: src/nautilus-window-slot.c:1759
+#: src/nautilus-window-slot.c:1760
 msgid ""
 "The server has refused the connection. Typically this means that the "
 "firewall is blocking access or that the remote service is not running."
@@ -4676,7 +4681,7 @@ msgstr ""
 "Strežnik je zavrnil povezavo. Običajno to pomeni, da je požarni zid "
 "onemogočil dostop, ali pa oddaljena storitev ne deluje."
 
-#: src/nautilus-window-slot.c:1771 src/nautilus-window-slot.c:1779
+#: src/nautilus-window-slot.c:1772 src/nautilus-window-slot.c:1780
 #, c-format
 msgid "Unhandled error message: %s"
 msgstr "Neobravnavano sporočilo napake: %s"
