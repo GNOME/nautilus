@@ -685,18 +685,18 @@ thumbnail_generated_cb (GObject      *source_object,
 {
     GnomeDesktopThumbnailFactory *thumbnail_factory = GNOME_DESKTOP_THUMBNAIL_FACTORY (source_object);
     NautilusThumbnailInfo *info = data;
-    g_autoptr (GError) error = NULL;
     g_autoptr (GdkPixbuf) pixbuf = NULL;
 
+    g_clear_object (&info->texture);
+    g_clear_error (&info->error);
     pixbuf = gnome_desktop_thumbnail_factory_generate_thumbnail_finish (thumbnail_factory,
                                                                         result,
-                                                                        &error);
+                                                                        &info->error);
 
     if (pixbuf != NULL)
     {
         g_debug ("Saving thumbnail: %s", info->image_uri);
 
-        g_clear_object (&info->texture);
         info->texture = gdk_texture_new_for_pixbuf (pixbuf);
 
         gnome_desktop_thumbnail_factory_save_thumbnail_async (thumbnail_factory,
@@ -709,9 +709,8 @@ thumbnail_generated_cb (GObject      *source_object,
     }
     else
     {
-        info->error = g_error_copy (error);
         g_debug ("Thumbnail failed: %s (%s)",
-                 info->image_uri, error->message);
+                 info->image_uri, info->error->message);
 
         gnome_desktop_thumbnail_factory_create_failed_thumbnail_async (thumbnail_factory,
                                                                        info->image_uri,
