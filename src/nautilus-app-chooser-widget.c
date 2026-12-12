@@ -171,8 +171,6 @@ struct _NautilusAppChooserWidget
     GtkWidget *no_apps_label;
 
     GAppInfoMonitor *monitor;
-
-    GtkWidget *popup_menu;
 };
 
 enum

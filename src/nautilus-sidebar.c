@@ -134,8 +134,6 @@ struct _NautilusSidebar
     gboolean dragging_over;
     GtkWidget *drag_row;
     int drag_row_height;
-    int drag_row_x;
-    int drag_row_y;
     GtkWidget *row_placeholder;
     DropState drop_state;
     guint hover_timer_id;
@@ -527,13 +525,6 @@ get_desktop_directory_uri (void)
 
     return g_filename_to_uri (name, NULL, NULL);
 }
-
-typedef struct
-{
-    NautilusSidebar *sidebar;
-    int index;
-    gboolean is_native;
-} BookmarkQueryClosure;
 
 static void
 update_trash_icon (NautilusSidebar *sidebar)
@@ -3170,8 +3161,6 @@ on_row_pressed (GtkGestureClick    *gesture,
     if (section_type == NAUTILUS_SIDEBAR_SECTION_BOOKMARKS)
     {
         sidebar->drag_row = GTK_WIDGET (row);
-        sidebar->drag_row_x = (int) x;
-        sidebar->drag_row_y = (int) y;
     }
 
     g_object_unref (sidebar);
@@ -3193,11 +3182,9 @@ on_row_released (GtkGestureClick    *gesture,
     {
         if (button == 2)
         {
-            NautilusOpenFlags open_flags = NAUTILUS_OPEN_FLAG_NORMAL;
-
-            open_flags = (state & GDK_CONTROL_MASK) ?
-                         NAUTILUS_OPEN_FLAG_NEW_WINDOW :
-                         NAUTILUS_OPEN_FLAG_NEW_TAB;
+            NautilusOpenFlags open_flags = (state & GDK_CONTROL_MASK) ?
+                                           NAUTILUS_OPEN_FLAG_NEW_WINDOW :
+                                           NAUTILUS_OPEN_FLAG_NEW_TAB;
 
             open_row (NAUTILUS_SIDEBAR_ROW (row), open_flags);
             gtk_gesture_set_state (GTK_GESTURE (gesture),
@@ -4091,109 +4078,4 @@ nautilus_sidebar_get_location (NautilusSidebar *sidebar)
     }
 
     return file;
-}
-
-/*
- * nautilus_sidebar_get_nth_bookmark:
- * @sidebar: a places sidebar
- * @n: index of the bookmark to query
- *
- * This function queries the bookmarks added by the user to the places sidebar,
- * and returns one of them.  This function is used by GtkFileChooser to implement
- * the “Alt-1”, “Alt-2”, etc. shortcuts, which activate the corresponding bookmark.
- *
- * Returns: (nullable) (transfer full): The bookmark specified by the index @n, or
- * %NULL if no such index exist.  Note that the indices start at 0, even though
- * the file chooser starts them with the keyboard shortcut "Alt-1".
- */
-GFile *
-nautilus_sidebar_get_nth_bookmark (NautilusSidebar *sidebar,
-                                   int              n)
-{
-    GtkWidget *row;
-    int k;
-    GFile *file;
-
-    g_return_val_if_fail (NAUTILUS_IS_PLACES_SIDEBAR (sidebar), NULL);
-
-    file = NULL;
-    k = 0;
-    for (row = gtk_widget_get_first_child (GTK_WIDGET (sidebar->list_box));
-         row != NULL;
-         row = gtk_widget_get_next_sibling (row))
-    {
-        NautilusSidebarRowType place_type;
-        char *uri;
-
-        if (!GTK_IS_LIST_BOX_ROW (row))
-        {
-            continue;
-        }
-
-        g_object_get (row,
-                      "place-type", &place_type,
-                      "uri", &uri,
-                      NULL);
-        if (place_type == NAUTILUS_SIDEBAR_ROW_BOOKMARK)
-        {
-            if (k == n)
-            {
-                file = g_file_new_for_uri (uri);
-                g_free (uri);
-                break;
-            }
-            k++;
-        }
-        g_free (uri);
-    }
-
-    return file;
-}
-
-/*
- * nautilus_sidebar_set_drop_targets_visible:
- * @sidebar: a places sidebar.
- * @visible: whether to show the valid targets or not.
- *
- * Make the NautilusSidebar show drop targets, so it can show the available
- * drop targets and a "new bookmark" row. This improves the Drag-and-Drop
- * experience of the user and allows applications to show all available
- * drop targets at once.
- *
- * This needs to be called when the application is aware of an ongoing drag
- * that might target the sidebar. The drop-targets-visible state will be unset
- * automatically if the drag finishes in the NautilusSidebar. You only need
- * to unset the state when the drag ends on some other widget on your application.
- */
-void
-nautilus_sidebar_set_drop_targets_visible (NautilusSidebar *sidebar,
-                                           gboolean         visible)
-{
-    g_return_if_fail (NAUTILUS_IS_PLACES_SIDEBAR (sidebar));
-
-    if (visible)
-    {
-        sidebar->drop_state = DROP_STATE_NEW_BOOKMARK_ARMED_PERMANENT;
-        start_drop_feedback (sidebar, NULL);
-    }
-    else
-    {
-        if (sidebar->drop_state == DROP_STATE_NEW_BOOKMARK_ARMED_PERMANENT ||
-            sidebar->drop_state == DROP_STATE_NEW_BOOKMARK_ARMED)
-        {
-            if (!sidebar->dragging_over)
-            {
-                sidebar->drop_state = DROP_STATE_NORMAL;
-                stop_drop_feedback (sidebar);
-            }
-            else
-            {
-                /* In case this is called while we are dragging we need to mark the
-                 * drop state as no permanent so the leave timeout can do its job.
-                 * This will only happen in applications that call this in a wrong
-                 * time */
-                sidebar->drop_state = DROP_STATE_NEW_BOOKMARK_ARMED;
-            }
-        }
-    }
 }

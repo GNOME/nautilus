@@ -1993,7 +1993,6 @@ create_new_folder_callback (const char *folder_name,
     NautilusFilesView *view;
     NewFolderData *data;
     g_autofree gchar *parent_uri = NULL;
-    NautilusFile *parent;
 
     view = NAUTILUS_FILES_VIEW (user_data);
 
@@ -2007,7 +2006,6 @@ create_new_folder_callback (const char *folder_name,
                            G_CONNECT_AFTER);
 
     parent_uri = nautilus_files_view_get_backing_uri (view);
-    parent = nautilus_file_get_by_uri (parent_uri);
     nautilus_file_operations_new_folder (GTK_WIDGET (view),
                                          NULL,
                                          parent_uri, folder_name,
@@ -2018,8 +2016,6 @@ create_new_folder_callback (const char *folder_name,
      * folder.
      */
     gtk_widget_grab_focus (GTK_WIDGET (view));
-
-    g_object_unref (parent);
 }
 
 static void
@@ -5450,8 +5446,7 @@ update_directory_in_templates_menu (NautilusFilesView *view,
 
 
 static void
-update_templates_menu (NautilusFilesView *view,
-                       GtkBuilder        *builder)
+update_templates_menu (NautilusFilesView *view)
 {
     g_autolist (NautilusDirectory) sorted_copy = NULL;
     g_autoptr (NautilusDirectory) directory = NULL;
@@ -6919,13 +6914,11 @@ static gboolean
 can_restore_from_trash (NautilusFileList *files)
 {
     NautilusFile *original_file;
-    NautilusFile *original_dir;
     GHashTable *original_dirs_hash;
     GList *original_dirs;
     gboolean can_restore;
 
     original_file = NULL;
-    original_dir = NULL;
     original_dirs = NULL;
     original_dirs_hash = NULL;
 
@@ -6941,10 +6934,6 @@ can_restore_from_trash (NautilusFileList *files)
             if (original_dirs_hash != NULL)
             {
                 original_dirs = g_hash_table_get_keys (original_dirs_hash);
-                if (list_len_is_one (original_dirs))
-                {
-                    original_dir = nautilus_file_ref (NAUTILUS_FILE (original_dirs->data));
-                }
             }
         }
     }
@@ -6952,7 +6941,6 @@ can_restore_from_trash (NautilusFileList *files)
     can_restore = original_file != NULL || original_dirs != NULL;
 
     nautilus_file_unref (original_file);
-    nautilus_file_unref (original_dir);
     g_list_free (original_dirs);
 
     if (original_dirs_hash != NULL)
@@ -7758,7 +7746,7 @@ update_background_menu (NautilusFilesView *self,
     {
         if (!self->templates_menu_updated)
         {
-            update_templates_menu (self, builder);
+            update_templates_menu (self);
             self->templates_menu_updated = TRUE;
         }
 

@@ -80,11 +80,6 @@
 
 typedef enum
 {
-    SHOW_HIDDEN = 1 << 0,
-} FilterOptions;
-
-typedef enum
-{
     NAUTILUS_DATE_FORMAT_REGULAR = 0,
     NAUTILUS_DATE_FORMAT_FULL = 1,
 } NautilusDateFormat;
@@ -801,12 +796,6 @@ gboolean
 nautilus_file_is_self_owned (NautilusFile *file)
 {
     return file->details->directory->details->as_file == file;
-}
-
-static void
-nautilus_file_dispose (GObject *object)
-{
-    G_OBJECT_CLASS (nautilus_file_parent_class)->dispose (object);
 }
 
 static void
@@ -2248,43 +2237,6 @@ nautilus_file_cancel (NautilusFile                  *file,
             nautilus_file_operation_cancel (op);
         }
     }
-}
-
-gboolean
-nautilus_file_matches_uri (NautilusFile *file,
-                           const char   *match_uri)
-{
-    GFile *match_file, *location;
-    gboolean result;
-
-    g_return_val_if_fail (NAUTILUS_IS_FILE (file), FALSE);
-    g_return_val_if_fail (match_uri != NULL, FALSE);
-
-    location = nautilus_file_get_location (file);
-    match_file = g_file_new_for_uri (match_uri);
-    result = g_file_equal (location, match_file);
-    g_object_unref (location);
-    g_object_unref (match_file);
-
-    return result;
-}
-
-int
-nautilus_file_compare_location (NautilusFile *file_1,
-                                NautilusFile *file_2)
-{
-    GFile *loc_a, *loc_b;
-    gboolean res;
-
-    loc_a = nautilus_file_get_location (file_1);
-    loc_b = nautilus_file_get_location (file_2);
-
-    res = !g_file_equal (loc_a, loc_b);
-
-    g_object_unref (loc_a);
-    g_object_unref (loc_b);
-
-    return (gint) res;
 }
 
 /**
@@ -4607,10 +4559,9 @@ nautilus_file_has_thumbnail (NautilusFile *file)
 }
 
 static GdkPaintable *
-nautilus_file_get_thumbnail_icon (NautilusFile          *file,
-                                  int                    size,
-                                  int                    scale,
-                                  NautilusFileIconFlags  flags)
+nautilus_file_get_thumbnail_icon (NautilusFile *file,
+                                  int           size,
+                                  int           scale)
 {
     GdkPaintable *paintable = NULL;
 
@@ -4698,7 +4649,7 @@ nautilus_file_get_icon_paintable (NautilusFile          *file,
         size >= NAUTILUS_THUMBNAIL_MINIMUM_ICON_SIZE &&
         nautilus_file_should_show_thumbnail (file))
     {
-        paintable = nautilus_file_get_thumbnail_icon (file, size, scale, flags);
+        paintable = nautilus_file_get_thumbnail_icon (file, size, scale);
     }
 
     if (paintable == NULL)
@@ -5412,13 +5363,12 @@ get_group_id_from_group_name (const char *group_name,
 }
 
 static gboolean
-get_ids_from_user_name (const char *user_name,
-                        uid_t      *uid,
-                        uid_t      *gid)
+get_user_id_from_user_name (const char *user_name,
+                            uid_t      *id)
 {
     struct passwd *password_info;
 
-    g_assert (uid != NULL || gid != NULL);
+    g_assert (id != NULL);
 
     password_info = getpwnam (user_name);
 
@@ -5427,24 +5377,9 @@ get_ids_from_user_name (const char *user_name,
         return FALSE;
     }
 
-    if (uid != NULL)
-    {
-        *uid = password_info->pw_uid;
-    }
-
-    if (gid != NULL)
-    {
-        *gid = password_info->pw_gid;
-    }
+    *id = password_info->pw_uid;
 
     return TRUE;
-}
-
-static gboolean
-get_user_id_from_user_name (const char *user_name,
-                            uid_t      *id)
-{
-    return get_ids_from_user_name (user_name, id, NULL);
 }
 
 static gboolean
@@ -8374,7 +8309,6 @@ nautilus_file_class_init (NautilusFileClass *class)
     attribute_free_space_q = g_quark_from_static_string ("free_space");
     attribute_starred_q = g_quark_from_static_string ("starred");
 
-    G_OBJECT_CLASS (class)->dispose = nautilus_file_dispose;
     G_OBJECT_CLASS (class)->finalize = finalize;
     G_OBJECT_CLASS (class)->constructor = nautilus_file_constructor;
     G_OBJECT_CLASS (class)->get_property = nautilus_file_get_property;

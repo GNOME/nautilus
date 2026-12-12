@@ -545,7 +545,6 @@ static gboolean
 run_passphrase_dialog (gpointer user_data)
 {
     PassphraseRequestData *data = user_data;
-    g_autofree gchar *label_str = NULL;
     g_autoptr (GtkBuilder) builder = NULL;
     GObject *dialog;
 

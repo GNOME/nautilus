@@ -348,10 +348,6 @@ char *                  nautilus_file_get_string_attribute_with_default (Nautilu
 char *                  nautilus_file_get_string_attribute_with_default_q (NautilusFile                  *file,
 									 GQuark                          attribute_q);
 
-/* Matching with another URI. */
-gboolean                nautilus_file_matches_uri                       (NautilusFile                   *file,
-									 const char                     *uri);
-
 gboolean                nautilus_file_has_local_path                    (NautilusFile                   *file);
 
 /* Comparing two file objects for sorting */
@@ -376,8 +372,6 @@ int                     nautilus_file_compare_for_sort_by_attribute_q   (Nautilu
 									 gboolean                        reversed);
 gboolean                nautilus_file_is_date_sort_attribute_q          (GQuark                          attribute);
 gboolean                nautilus_file_attribute_slow_sort               (const gchar                    *sort_attribute);
-int                     nautilus_file_compare_location                  (NautilusFile                    *file_1,
-                                                                         NautilusFile                    *file_2);
 
 /* Compare display name of file with string for equality */
 int                     nautilus_file_compare_display_name              (NautilusFile                   *file,

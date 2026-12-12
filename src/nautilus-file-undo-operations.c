@@ -34,11 +34,6 @@ typedef struct
     guint count;                /* Number of items */
 
     GTask *apply_async_task;
-
-    gchar *undo_label;
-    gchar *redo_label;
-    gchar *undo_description;
-    gchar *redo_description;
 } NautilusFileUndoInfoPrivate;
 
 G_DEFINE_TYPE_WITH_PRIVATE (NautilusFileUndoInfo, nautilus_file_undo_info, G_TYPE_OBJECT)

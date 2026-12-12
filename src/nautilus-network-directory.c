@@ -260,8 +260,7 @@ on_computer_backend_directory_files_changed (NautilusNetworkDirectory *self,
 }
 
 static NautilusFile *
-get_recent_server_file (NautilusDirectory *directory,
-                        GFileInfo         *server_info)
+get_recent_server_file (GFileInfo *server_info)
 {
     g_autofree char *uri = g_strconcat (SCHEME_NETWORK_VIEW ":///",
                                         g_file_info_get_name (server_info),
@@ -283,7 +282,7 @@ on_recent_servers_added (NautilusNetworkDirectory *self,
     for (GList *l = servers; l != NULL; l = l->next)
     {
         GFileInfo *server_info = l->data;
-        g_autoptr (NautilusFile) file = get_recent_server_file (dir, server_info);
+        g_autoptr (NautilusFile) file = get_recent_server_file (server_info);
 
         self->recent_server_files = g_list_prepend (self->recent_server_files,
                                                     g_object_ref (file));

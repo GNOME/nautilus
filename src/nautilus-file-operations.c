@@ -80,7 +80,6 @@ typedef struct
     gboolean is_move;
     GList *files;
     GFile *destination;
-    GFile *fake_display_source;
     GHashTable *debuting_files;
     NautilusCopyCallback done_callback;
     gpointer done_callback_data;
@@ -3029,10 +3028,11 @@ report_copy_progress (CopyMoveJob  *copy_job,
         /* Ensure that it was always 1 file and that others weren't skipped */
         if (source_info->num_files == 1 && copy_job->files->next == NULL)
         {
-            g_autofree gchar *basename_dest = NULL;
-
             if (copy_job->destination != NULL)
             {
+                g_autofree gchar *basename_dest = NULL;
+                g_autofree gchar *basename_data = NULL;
+
                 if (is_move)
                 {
                     if (files_left > 0)
@@ -3061,28 +3061,11 @@ report_copy_progress (CopyMoveJob  *copy_job,
                 }
 
                 basename_dest = get_basename (G_FILE (copy_job->destination));
-
-                if (copy_job->fake_display_source != NULL)
-                {
-                    g_autofree gchar *basename_fake_display_source = NULL;
-
-                    basename_fake_display_source = get_basename (copy_job->fake_display_source);
-                    tmp = g_strdup_printf (status,
-                                           basename_fake_display_source,
-                                           basename_dest);
-                    tmp_short = g_strdup_printf (short_status,
-                                                 basename_fake_display_source);
-                }
-                else
-                {
-                    g_autofree gchar *basename_data = NULL;
-
-                    basename_data = get_basename (G_FILE (copy_job->files->data));
-                    tmp = g_strdup_printf (status,
-                                           basename_data,
-                                           basename_dest);
-                    tmp_short = g_strdup_printf (short_status, basename_data);
-                }
+                basename_data = get_basename (G_FILE (copy_job->files->data));
+                tmp = g_strdup_printf (status,
+                                       basename_data,
+                                       basename_dest);
+                tmp_short = g_strdup_printf (short_status, basename_data);
 
                 nautilus_progress_info_take_status (job->progress,
                                                     tmp, tmp_short);
@@ -3575,11 +3558,10 @@ get_target_file_for_link (GFile      *src,
 }
 
 static GFile *
-get_target_file_with_custom_name (GFile       *src,
-                                  GFile       *dest_dir,
-                                  const char  *dest_fs_type,
-                                  gboolean     same_fs,
-                                  const gchar *custom_name)
+get_target_file (GFile      *src,
+                 GFile      *dest_dir,
+                 const char *dest_fs_type,
+                 gboolean    same_fs)
 {
     char *basename;
     GFile *dest;
@@ -3588,16 +3570,7 @@ get_target_file_with_custom_name (GFile       *src,
 
     dest = NULL;
 
-    if (custom_name != NULL)
-    {
-        copyname = g_strdup (custom_name);
-        make_file_name_valid_for_dest_fs (copyname, dest_fs_type);
-        dest = g_file_get_child_for_display_name (dest_dir, copyname, NULL);
-
-        g_free (copyname);
-    }
-
-    if (dest == NULL && !same_fs)
+    if (!same_fs)
     {
         info = g_file_query_info (src,
                                   G_FILE_ATTRIBUTE_STANDARD_NAME ","
@@ -3641,15 +3614,6 @@ get_target_file_with_custom_name (GFile       *src,
     }
 
     return dest;
-}
-
-static GFile *
-get_target_file (GFile      *src,
-                 GFile      *dest_dir,
-                 const char *dest_fs_type,
-                 gboolean    same_fs)
-{
-    return get_target_file_with_custom_name (src, dest_dir, dest_fs_type, same_fs, NULL);
 }
 
 static gboolean
@@ -4354,7 +4318,6 @@ get_target_file_for_display_name (GFile       *dir,
 {
     GFile *dest;
 
-    dest = NULL;
     dest = g_file_get_child_for_display_name (dir, name, NULL);
 
     if (dest == NULL)
@@ -4940,8 +4903,6 @@ copy_task_done (GObject      *source_object,
         g_object_unref (job->destination);
     }
     g_hash_table_unref (job->debuting_files);
-
-    g_clear_object (&job->fake_display_source);
 
     finalize_common ((CommonJob *) job);
 
@@ -6417,7 +6378,6 @@ create_task_thread_func (GTask        *task,
         }
     }
 
-    make_file_name_valid_for_dest_fs (filename, dest_fs_type);
     if (filename_is_utf8)
     {
         dest = g_file_get_child_for_display_name (job->dest_dir, filename, NULL);
