@@ -693,6 +693,8 @@ thumbnail_generated_cb (GObject      *source_object,
     g_autoptr (GError) error = NULL;
     g_autoptr (GdkPixbuf) pixbuf = NULL;
 
+    g_clear_object (&info->texture);
+    g_clear_error (&info->error);
     pixbuf = gnome_desktop_thumbnail_factory_generate_thumbnail_finish (thumbnail_factory,
                                                                         result,
                                                                         &error);
@@ -701,7 +703,6 @@ thumbnail_generated_cb (GObject      *source_object,
     {
         g_debug ("Saving thumbnail: %s", info->image_uri);
 
-        g_clear_object (&info->texture);
         info->texture = gdk_texture_new_for_pixbuf (pixbuf);
 
         gnome_desktop_thumbnail_factory_save_thumbnail_async (thumbnail_factory,
@@ -714,7 +715,6 @@ thumbnail_generated_cb (GObject      *source_object,
     }
     else
     {
-        info->error = g_error_copy (error);
         g_debug ("Thumbnail failed: %s (%s)",
                  info->image_uri, error->message);
 
