@@ -32,8 +32,6 @@ void               nautilus_sidebar_set_location               (NautilusSidebar 
 
 GFile *            nautilus_sidebar_get_nth_bookmark           (NautilusSidebar   *sidebar,
                                                                   int                 n);
-void               nautilus_sidebar_set_drop_targets_visible   (NautilusSidebar   *sidebar,
-                                                                  gboolean            visible);
 
 void               nautilus_sidebar_set_show_trash             (NautilusSidebar   *sidebar,
                                                                            gboolean                    show_trash);

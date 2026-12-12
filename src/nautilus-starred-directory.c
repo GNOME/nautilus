@@ -33,8 +33,6 @@ typedef struct
 
 typedef struct
 {
-    NautilusFavoriteDirectory *starred_directory;
-
     NautilusDirectoryCallback callback;
     gpointer callback_data;
 

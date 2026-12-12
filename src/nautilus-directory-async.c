@@ -3098,8 +3098,7 @@ thumbnail_info_stop (NautilusDirectory *directory)
 
 static void
 thumbnail_info_done (NautilusDirectory *directory,
-                     NautilusFile      *file,
-                     GFileInfo         *info)
+                     NautilusFile      *file)
 {
     file->details->thumbnail_info_is_up_to_date = TRUE;
 
@@ -3134,7 +3133,7 @@ thumbnail_info_query_callback (GObject      *source_object,
     state->directory->details->thumbnail_info_state = NULL;
     async_job_end (state->directory, "thumbnail info");
 
-    thumbnail_info_done (directory, file, info);
+    thumbnail_info_done (directory, file);
 
     if (changed)
     {

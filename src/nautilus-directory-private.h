@@ -106,8 +106,6 @@ struct NautilusDirectoryPrivate
 	MountState *mount_state;
 
 	FilesystemInfoState *filesystem_info_state;
-
-	GList *file_operations_in_progress; /* list of FileOperation * */
 };
 
 NautilusDirectory *nautilus_directory_get_existing                    (GFile                     *location);

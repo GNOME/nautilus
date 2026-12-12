@@ -77,7 +77,6 @@ typedef struct
 
     GtkWidget *image;
     GtkWidget *label;
-    GtkWidget *separator;
     GtkWidget *container;
 
     NautilusPathBar *path_bar;

@@ -11,9 +11,6 @@
 
 #include <glib.h>
 
-/** Function to create a hashable key from an item. */
-typedef gpointer (* KeyCreateFunc) (gpointer item);
-
 typedef struct NautilusHashQueue NautilusHashQueue;
 
 NautilusHashQueue * nautilus_hash_queue_new     (GHashFunc      hash_func,

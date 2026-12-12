@@ -22,11 +22,6 @@ G_BEGIN_DECLS
 #define NAUTILUS_TYPE_WINDOW (nautilus_window_get_type ())
 G_DECLARE_FINAL_TYPE (NautilusWindow, nautilus_window, NAUTILUS, WINDOW, AdwApplicationWindow);
 
-typedef gboolean (* NautilusWindowGoToCallback) (NautilusWindow *window,
-                                                 GFile *location,
-                                                 GError *error,
-                                                 gpointer user_data);
-
 #define NAUTILUS_NAVIGATION_DIRECTION_BACK -1
 #define NAUTILUS_NAVIGATION_DIRECTION_FORWARD 1
 

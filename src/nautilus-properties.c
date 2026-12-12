@@ -1932,8 +1932,7 @@ update_group_row (AdwComboRow     *row,
 }
 
 static void
-setup_ownership_row (NautilusPropertiesWidget *self,
-                     AdwComboRow              *row)
+setup_ownership_row (AdwComboRow *row)
 {
     adw_combo_row_set_model (row, G_LIST_MODEL (gtk_string_list_new (NULL)));
 
@@ -2227,7 +2226,6 @@ is_single_file_type (NautilusPropertiesWidget *self)
         for (l = l->next; l != NULL; l = l->next)
         {
             NautilusFile *file = NAUTILUS_FILE (l->data);
-            g_autofree gchar *next_mime_type = NULL;
 
             if (nautilus_file_is_gone (file))
             {
@@ -3171,8 +3169,8 @@ create_simple_permissions (NautilusPropertiesWidget *self)
 
     g_assert (filter_type != NO_FILES_OR_FOLDERS);
 
-    setup_ownership_row (self, self->owner_row);
-    setup_ownership_row (self, self->group_row);
+    setup_ownership_row (self->owner_row);
+    setup_ownership_row (self->group_row);
 
     if (filter_type == FILES_AND_FOLDERS)
     {
