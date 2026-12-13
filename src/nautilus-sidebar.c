@@ -195,13 +195,8 @@ enum
 static guint places_sidebar_signals[LAST_SIGNAL] = { 0 };
 static GParamSpec *properties[NUM_PROPERTIES] = { NULL, };
 
-static gboolean eject_or_unmount_bookmark (NautilusSidebarRow *row);
+static gboolean eject_or_unmount_row (NautilusSidebarRow *row);
 static gboolean eject_or_unmount_selection (NautilusSidebar *sidebar);
-static void  check_unmount_and_eject (GMount   *mount,
-                                      GVolume  *volume,
-                                      GDrive   *drive,
-                                      gboolean *show_unmount,
-                                      gboolean *show_eject);
 static void on_row_pressed (GtkGestureClick    *gesture,
                             int                 n_press,
                             double              x,
@@ -423,7 +418,7 @@ add_place (NautilusSidebar           *sidebar,
     eject_button = nautilus_sidebar_row_get_eject_button (NAUTILUS_SIDEBAR_ROW (row));
 
     g_signal_connect_swapped (eject_button, "clicked",
-                              G_CALLBACK (eject_or_unmount_bookmark), row);
+                              G_CALLBACK (eject_or_unmount_row), row);
 
     gesture = gtk_gesture_click_new ();
     gtk_gesture_single_set_button (GTK_GESTURE_SINGLE (gesture), 0);
@@ -1603,33 +1598,6 @@ drag_leave_callback (GtkDropTarget *dest,
     sidebar->dragging_over = FALSE;
 }
 
-static void
-check_unmount_and_eject (GMount   *mount,
-                         GVolume  *volume,
-                         GDrive   *drive,
-                         gboolean *show_unmount,
-                         gboolean *show_eject)
-{
-    *show_unmount = FALSE;
-    *show_eject = FALSE;
-
-    if (drive != NULL)
-    {
-        *show_eject = g_drive_can_eject (drive);
-    }
-
-    if (volume != NULL)
-    {
-        *show_eject |= g_volume_can_eject (volume);
-    }
-
-    if (mount != NULL)
-    {
-        *show_eject |= g_mount_can_eject (mount);
-        *show_unmount = g_mount_can_unmount (mount) && !*show_eject;
-    }
-}
-
 typedef struct
 {
     NautilusSidebarRow *row;
@@ -1781,15 +1749,12 @@ open_row (NautilusSidebarRow *self,
           NautilusOpenFlags   open_flags)
 {
     g_autofree char *uri = NULL;
-    g_autoptr (GDrive) drive = NULL;
-    g_autoptr (GVolume) volume = NULL;
+    const NautilusDevice *device = nautilus_sidebar_row_get_device (self);
     g_autoptr (NautilusSidebar) sidebar = NULL;
 
     g_object_get (self,
                   "sidebar", &sidebar,
                   "uri", &uri,
-                  "drive", &drive,
-                  "volume", &volume,
                   NULL);
 
     if (uri != NULL)
@@ -1797,13 +1762,13 @@ open_row (NautilusSidebarRow *self,
         g_autoptr (GFile) location = g_file_new_for_uri (uri);
         call_open_location (sidebar, location, NULL, open_flags);
     }
-    else if (volume != NULL)
+    else if (device->volume != NULL)
     {
-        mount_volume (self, volume, open_flags);
+        mount_volume (self, device->volume, open_flags);
     }
-    else if (drive != NULL)
+    else if (device->drive != NULL)
     {
-        start_drive (self, sidebar, drive);
+        start_drive (self, sidebar, device->drive);
     }
 }
 
@@ -2184,11 +2149,7 @@ mount_shortcut_cb (GSimpleAction *action,
                    gpointer       data)
 {
     NautilusSidebar *sidebar = data;
-    g_autoptr (GVolume) volume = NULL;
-
-    g_object_get (sidebar->context_row,
-                  "volume", &volume,
-                  NULL);
+    GVolume *volume = nautilus_sidebar_row_get_device (sidebar->context_row)->volume;
 
     if (volume != NULL)
     {
@@ -2218,43 +2179,6 @@ get_unmount_operation (NautilusSidebar *sidebar)
     emit_unmount_operation (sidebar, mount_op);
 
     return mount_op;
-}
-
-static void
-do_unmount (GMount          *mount,
-            NautilusSidebar *sidebar)
-{
-    if (mount != NULL)
-    {
-        GMountOperation *mount_op;
-        GtkWindow *parent;
-
-        mount_op = get_unmount_operation (sidebar);
-        parent = gtk_mount_operation_get_parent (GTK_MOUNT_OPERATION (mount_op));
-        nautilus_file_operations_unmount_mount_full (parent, mount, mount_op,
-                                                     FALSE, NULL, NULL);
-        g_object_unref (mount_op);
-    }
-}
-
-static void
-unmount_shortcut_cb (GSimpleAction *action,
-                     GVariant      *parameter,
-                     gpointer       data)
-{
-    NautilusSidebar *sidebar = data;
-    GMount *mount;
-
-    g_object_get (sidebar->context_row,
-                  "mount", &mount,
-                  NULL);
-
-    do_unmount (mount, sidebar);
-
-    if (mount)
-    {
-        g_object_unref (mount);
-    }
 }
 
 static void
@@ -2345,49 +2269,54 @@ volume_eject_cb (GObject      *source_object,
 }
 
 static void
-do_eject (GMount          *mount,
-          GVolume         *volume,
-          GDrive          *drive,
-          NautilusSidebar *sidebar)
+remove_device (NautilusSidebar       *sidebar,
+               NautilusSidebarRow    *row,
+               NautilusDeviceActions  action)
 {
-    GMountOperation *mount_op;
-    GtkWindow *parent;
+    /* Keep the device alive while emitting the unmount-operation signal. */
+    g_autoptr (NautilusSidebarRow) target = g_object_ref (row);
+    const NautilusDevice *device = nautilus_sidebar_row_get_device (target);
+    g_autoptr (GMountOperation) mount_op = get_unmount_operation (sidebar);
 
-    mount_op = get_unmount_operation (sidebar);
+    if (device->mount != NULL)
+    {
+        GtkWindow *parent = gtk_mount_operation_get_parent (GTK_MOUNT_OPERATION (mount_op));
 
-    if (mount != NULL)
-    {
-        parent = gtk_mount_operation_get_parent (GTK_MOUNT_OPERATION (mount_op));
-        nautilus_file_operations_unmount_mount_full (parent, mount, mount_op,
-                                                     TRUE, NULL, NULL);
+        nautilus_file_operations_unmount_mount_full (parent, device->mount, mount_op,
+                                                     action == NAUTILUS_DEVICE_ACTION_EJECT,
+                                                     NULL, NULL);
     }
-    /* This code path is probably never reached since mount always exists,
-     * and if it doesn't exists we don't offer a way to eject a volume or
-     * drive in the UI. Do it for defensive programming
-     */
-    else if (volume != NULL)
+    else if (action == NAUTILUS_DEVICE_ACTION_EJECT)
     {
-        g_volume_eject_with_operation (volume, 0, mount_op, NULL, volume_eject_cb,
-                                       g_object_ref (sidebar));
-    }
-    /* This code path is probably never reached since mount always exists,
-     * and if it doesn't exists we don't offer a way to eject a volume or
-     * drive in the UI. Do it for defensive programming
-     */
-    else if (drive != NULL)
-    {
-        if (g_drive_can_stop (drive))
+        if (device->volume != NULL)
         {
-            g_drive_stop (drive, 0, mount_op, NULL, drive_stop_cb,
-                          g_object_ref (sidebar));
+            g_volume_eject_with_operation (device->volume, 0, mount_op, NULL, volume_eject_cb,
+                                           g_object_ref (sidebar));
         }
-        else
+        else if (device->drive != NULL)
         {
-            g_drive_eject_with_operation (drive, 0, mount_op, NULL, drive_eject_cb,
-                                          g_object_ref (sidebar));
+            if (g_drive_can_stop (device->drive))
+            {
+                g_drive_stop (device->drive, 0, mount_op, NULL, drive_stop_cb,
+                              g_object_ref (sidebar));
+            }
+            else
+            {
+                g_drive_eject_with_operation (device->drive, 0, mount_op, NULL, drive_eject_cb,
+                                              g_object_ref (sidebar));
+            }
         }
     }
-    g_object_unref (mount_op);
+}
+
+static void
+unmount_shortcut_cb (GSimpleAction *action,
+                     GVariant      *parameter,
+                     gpointer       data)
+{
+    NautilusSidebar *sidebar = data;
+
+    remove_device (sidebar, sidebar->context_row, NAUTILUS_DEVICE_ACTION_UNMOUNT);
 }
 
 static void
@@ -2396,90 +2325,34 @@ eject_shortcut_cb (GSimpleAction *action,
                    gpointer       data)
 {
     NautilusSidebar *sidebar = data;
-    GMount *mount;
-    GVolume *volume;
-    GDrive *drive;
 
-    g_object_get (sidebar->context_row,
-                  "mount", &mount,
-                  "volume", &volume,
-                  "drive", &drive,
-                  NULL);
-
-    do_eject (mount, volume, drive, sidebar);
-
-    if (mount)
-    {
-        g_object_unref (mount);
-    }
-    if (volume)
-    {
-        g_object_unref (volume);
-    }
-    if (drive)
-    {
-        g_object_unref (drive);
-    }
+    remove_device (sidebar, sidebar->context_row, NAUTILUS_DEVICE_ACTION_EJECT);
 }
 
 static gboolean
-eject_or_unmount_bookmark (NautilusSidebarRow *row)
+eject_or_unmount_row (NautilusSidebarRow *row)
 {
-    gboolean can_unmount, can_eject;
-    GMount *mount;
-    GVolume *volume;
-    GDrive *drive;
-    gboolean ret;
-    NautilusSidebar *sidebar;
+    const NautilusDevice *device = nautilus_sidebar_row_get_device (row);
+    NautilusDeviceCapabilities caps = nautilus_device_get_capabilities (device);
+    NautilusDeviceActions action = nautilus_device_get_removal_action (&caps);
+    g_autoptr (NautilusSidebar) sidebar = NULL;
 
-    g_object_get (row,
-                  "sidebar", &sidebar,
-                  "mount", &mount,
-                  "volume", &volume,
-                  "drive", &drive,
-                  NULL);
-    ret = FALSE;
-
-    check_unmount_and_eject (mount, volume, drive, &can_unmount, &can_eject);
-    /* if we can eject, it has priority over unmount */
-    if (can_eject)
+    if (action == NAUTILUS_DEVICE_ACTION_NONE)
     {
-        do_eject (mount, volume, drive, sidebar);
-        ret = TRUE;
-    }
-    else if (can_unmount)
-    {
-        do_unmount (mount, sidebar);
-        ret = TRUE;
+        return FALSE;
     }
 
-    g_object_unref (sidebar);
-    if (mount)
-    {
-        g_object_unref (mount);
-    }
-    if (volume)
-    {
-        g_object_unref (volume);
-    }
-    if (drive)
-    {
-        g_object_unref (drive);
-    }
-
-    return ret;
+    g_object_get (row, "sidebar", &sidebar, NULL);
+    remove_device (sidebar, row, action);
+    return TRUE;
 }
 
 static gboolean
 eject_or_unmount_selection (NautilusSidebar *sidebar)
 {
-    gboolean ret;
-    GtkListBoxRow *row;
+    GtkListBoxRow *row = gtk_list_box_get_selected_row (GTK_LIST_BOX (sidebar->list_box));
 
-    row = gtk_list_box_get_selected_row (GTK_LIST_BOX (sidebar->list_box));
-    ret = eject_or_unmount_bookmark (NAUTILUS_SIDEBAR_ROW (row));
-
-    return ret;
+    return row != NULL && eject_or_unmount_row (NAUTILUS_SIDEBAR_ROW (row));
 }
 
 static void
@@ -2517,16 +2390,11 @@ rescan_shortcut_cb (GSimpleAction *action,
                     gpointer       data)
 {
     NautilusSidebar *sidebar = data;
-    GDrive *drive;
-
-    g_object_get (sidebar->context_row,
-                  "drive", &drive,
-                  NULL);
+    GDrive *drive = nautilus_sidebar_row_get_device (sidebar->context_row)->drive;
 
     if (drive != NULL)
     {
         g_drive_poll_for_media (drive, NULL, drive_poll_for_media_cb, g_object_ref (sidebar));
-        g_object_unref (drive);
     }
 }
 
@@ -2536,11 +2404,7 @@ start_shortcut_cb (GSimpleAction *action,
                    gpointer       data)
 {
     NautilusSidebar *sidebar = data;
-    g_autoptr (GDrive) drive = NULL;
-
-    g_object_get (sidebar->context_row,
-                  "drive", &drive,
-                  NULL);
+    GDrive *drive = nautilus_sidebar_row_get_device (sidebar->context_row)->drive;
 
     if (drive != NULL)
     {
@@ -2554,11 +2418,8 @@ stop_shortcut_cb (GSimpleAction *action,
                   gpointer       data)
 {
     NautilusSidebar *sidebar = data;
-    GDrive *drive;
-
-    g_object_get (sidebar->context_row,
-                  "drive", &drive,
-                  NULL);
+    g_autoptr (NautilusSidebarRow) row = g_object_ref (sidebar->context_row);
+    GDrive *drive = nautilus_sidebar_row_get_device (row)->drive;
 
     if (drive != NULL)
     {
@@ -2569,7 +2430,6 @@ stop_shortcut_cb (GSimpleAction *action,
                       g_object_ref (sidebar));
 
         g_object_unref (mount_op);
-        g_object_unref (drive);
     }
 }
 
@@ -2648,11 +2508,10 @@ format_cb (GSimpleAction *action,
            gpointer       data)
 {
     NautilusSidebar *sidebar = data;
-    g_autoptr (GVolume) volume = NULL;
+    GVolume *volume = nautilus_sidebar_row_get_device (sidebar->context_row)->volume;
     g_autofree gchar *device_identifier = NULL;
     GVariant *parameters;
 
-    g_object_get (sidebar->context_row, "volume", &volume, NULL);
     device_identifier = g_volume_get_identifier (volume,
                                                  G_VOLUME_IDENTIFIER_KIND_UNIX_DEVICE);
 
@@ -2791,6 +2650,47 @@ build_popup_menu_using_gmenu (NautilusSidebarRow *row)
 }
 #endif
 
+static void
+append_device_section (GMenu                *menu,
+                       const NautilusDevice *device)
+{
+    NautilusDeviceCapabilities caps = nautilus_device_get_capabilities (device);
+    NautilusDeviceActions actions = nautilus_device_get_menu_actions (&caps);
+    NautilusDeviceLabels labels = nautilus_device_get_labels (caps.start_stop_type, TRUE);
+    g_autoptr (GMenu) section = g_menu_new ();
+
+    if (actions & NAUTILUS_DEVICE_ACTION_MOUNT)
+    {
+        g_menu_append (section, _("_Mount"), "row.mount");
+    }
+    if (actions & NAUTILUS_DEVICE_ACTION_UNMOUNT)
+    {
+        g_menu_append (section, _("_Unmount"), "row.unmount");
+    }
+    if (actions & NAUTILUS_DEVICE_ACTION_EJECT)
+    {
+        g_menu_append (section, _("_Eject"), "row.eject");
+    }
+    if (actions & NAUTILUS_DEVICE_ACTION_DETECT_MEDIA)
+    {
+        g_menu_append (section, _("_Detect Media"), "row.rescan");
+    }
+    if (actions & NAUTILUS_DEVICE_ACTION_START)
+    {
+        g_menu_append (section, labels.start, "row.start");
+    }
+    if (actions & NAUTILUS_DEVICE_ACTION_STOP)
+    {
+        g_menu_append (section, labels.stop, "row.stop");
+    }
+    if (should_show_format_command (device->volume))
+    {
+        g_menu_append (section, _("Format…"), "row.format");
+    }
+
+    g_menu_append_section (menu, NULL, G_MENU_MODEL (section));
+}
+
 /* Constructs the popover for the sidebar row if needed */
 static void
 create_row_popover (NautilusSidebar    *sidebar,
@@ -2799,12 +2699,8 @@ create_row_popover (NautilusSidebar    *sidebar,
     NautilusSidebarRowType type;
     GMenu *menu, *section;
     GMenuItem *item;
-    g_autoptr (GMount) mount = NULL;
-    g_autoptr (GVolume) volume = NULL;
-    g_autoptr (GDrive) drive = NULL;
+    const NautilusDevice *device = nautilus_sidebar_row_get_device (row);
     GAction *action;
-    gboolean show_unmount, show_eject;
-    gboolean show_stop;
     g_autofree gchar *uri = NULL;
     g_autoptr (GFile) file = NULL;
     g_autoptr (GFile) trash = NULL;
@@ -2815,20 +2711,16 @@ create_row_popover (NautilusSidebar    *sidebar,
 
     g_object_get (row,
                   "place-type", &type,
-                  "drive", &drive,
-                  "volume", &volume,
-                  "mount", &mount,
                   "uri", &uri,
                   NULL);
 
-    check_unmount_and_eject (mount, volume, drive, &show_unmount, &show_eject);
     if (uri != NULL)
     {
         file = g_file_new_for_uri (uri);
         trash = g_file_new_for_uri (SCHEME_TRASH ":///");
         is_trash = g_file_equal (trash, file);
         is_recent = g_file_has_uri_scheme (file, SCHEME_RECENT);
-        show_properties = (g_file_is_native (file) || is_trash || mount != NULL);
+        show_properties = (g_file_is_native (file) || is_trash || device->mount != NULL);
     }
 
 #ifdef HAVE_CLOUDPROVIDERS
@@ -2918,106 +2810,7 @@ create_row_popover (NautilusSidebar    *sidebar,
         g_menu_append_section (menu, NULL, G_MENU_MODEL (empty_section));
     }
 
-    section = g_menu_new ();
-
-    if (volume != NULL && mount == NULL &&
-        g_volume_can_mount (volume))
-    {
-        item = g_menu_item_new (_("_Mount"), "row.mount");
-        g_menu_append_item (section, item);
-        g_object_unref (item);
-    }
-
-    show_stop = (drive != NULL && g_drive_can_stop (drive));
-
-    if (show_unmount && !show_stop)
-    {
-        item = g_menu_item_new (_("_Unmount"), "row.unmount");
-        g_menu_append_item (section, item);
-        g_object_unref (item);
-    }
-
-    if (show_eject)
-    {
-        item = g_menu_item_new (_("_Eject"), "row.eject");
-        g_menu_append_item (section, item);
-        g_object_unref (item);
-    }
-
-    if (drive != NULL &&
-        g_drive_is_media_removable (drive) &&
-        !g_drive_is_media_check_automatic (drive) &&
-        g_drive_can_poll_for_media (drive))
-    {
-        item = g_menu_item_new (_("_Detect Media"), "row.rescan");
-        g_menu_append_item (section, item);
-        g_object_unref (item);
-    }
-
-    if (drive != NULL &&
-        (g_drive_can_start (drive) || g_drive_can_start_degraded (drive)))
-    {
-        const guint ss_type = g_drive_get_start_stop_type (drive);
-        const char *start_label = _("_Start");
-
-        if (ss_type == G_DRIVE_START_STOP_TYPE_SHUTDOWN)
-        {
-            start_label = _("_Power On");
-        }
-        else if (ss_type == G_DRIVE_START_STOP_TYPE_NETWORK)
-        {
-            start_label = _("_Connect Drive");
-        }
-        else if (ss_type == G_DRIVE_START_STOP_TYPE_MULTIDISK)
-        {
-            start_label = _("_Start Multi-disk Device");
-        }
-        else if (ss_type == G_DRIVE_START_STOP_TYPE_PASSWORD)
-        {
-            start_label = _("_Unlock Device");
-        }
-
-        item = g_menu_item_new (start_label, "row.start");
-        g_menu_append_item (section, item);
-        g_object_unref (item);
-    }
-
-    if (show_stop)
-    {
-        const guint ss_type = g_drive_get_start_stop_type (drive);
-        const char *stop_label = _("_Stop");
-
-        if (ss_type == G_DRIVE_START_STOP_TYPE_SHUTDOWN)
-        {
-            stop_label = _("_Safely Remove Drive");
-        }
-        else if (ss_type == G_DRIVE_START_STOP_TYPE_NETWORK)
-        {
-            stop_label = _("_Disconnect Drive");
-        }
-        else if (ss_type == G_DRIVE_START_STOP_TYPE_MULTIDISK)
-        {
-            stop_label = _("_Stop Multi-disk Device");
-        }
-        else if (ss_type == G_DRIVE_START_STOP_TYPE_PASSWORD)
-        {
-            stop_label = _("_Lock Device");
-        }
-
-        item = g_menu_item_new (stop_label, "row.stop");
-        g_menu_append_item (section, item);
-        g_object_unref (item);
-    }
-
-    if (should_show_format_command (volume))
-    {
-        item = g_menu_item_new (_("Format…"), "row.format");
-        g_menu_append_item (section, item);
-        g_object_unref (item);
-    }
-
-    g_menu_append_section (menu, NULL, G_MENU_MODEL (section));
-    g_object_unref (section);
+    append_device_section (menu, device);
 
     if (show_properties)
     {
@@ -3317,12 +3110,9 @@ list_box_sort_func (GtkListBoxRow *row1,
 
     if (section_type_1 == NAUTILUS_SIDEBAR_SECTION_MOUNTS)
     {
-        g_autoptr (GVolume) volume_1 = NULL, volume_2 = NULL;
-
-        g_object_get (row1, "volume", &volume_1, NULL);
-        g_object_get (row2, "volume", &volume_2, NULL);
-
-        int retval = compare_volume (volume_1, volume_2);
+        const NautilusDevice *a = nautilus_sidebar_row_get_device (NAUTILUS_SIDEBAR_ROW (row1));
+        const NautilusDevice *b = nautilus_sidebar_row_get_device (NAUTILUS_SIDEBAR_ROW (row2));
+        int retval = compare_volume (a->volume, b->volume);
 
         if (retval != 0)
         {
