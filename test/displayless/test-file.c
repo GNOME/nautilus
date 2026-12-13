@@ -448,6 +448,67 @@ test_directory_counts (void)
 }
 
 static void
+test_mountable_capabilities (void)
+{
+    g_autoptr (NautilusFile) file = nautilus_file_get_by_uri ("computer:///test-device");
+    g_autoptr (GIcon) icon = g_themed_icon_new ("drive-harddisk");
+    g_autoptr (GFileInfo) info = g_file_info_new ();
+
+    g_file_info_set_name (info, "test-device");
+    g_file_info_set_icon (info, icon);
+    g_file_info_set_symbolic_icon (info, icon);
+    g_file_info_set_display_name (info, "Test Device");
+    g_file_info_set_edit_name (info, "Test Device");
+    g_file_info_set_content_type (info, "inode/directory");
+    g_file_info_set_file_type (info, G_FILE_TYPE_MOUNTABLE);
+    g_file_info_set_attribute_boolean (info, G_FILE_ATTRIBUTE_MOUNTABLE_CAN_MOUNT, TRUE);
+    g_file_info_set_attribute_boolean (info, G_FILE_ATTRIBUTE_MOUNTABLE_CAN_START_DEGRADED, TRUE);
+    g_file_info_set_attribute_boolean (info, G_FILE_ATTRIBUTE_MOUNTABLE_CAN_POLL, TRUE);
+    g_file_info_set_attribute_uint32 (info,
+                                      G_FILE_ATTRIBUTE_MOUNTABLE_START_STOP_TYPE,
+                                      G_DRIVE_START_STOP_TYPE_MULTIDISK);
+    nautilus_file_update_info (file, info);
+
+    NautilusDeviceCapabilities caps = nautilus_file_get_device_capabilities (file);
+    g_assert_false (nautilus_file_can_start (file));
+    g_assert_true (caps.can_start_degraded);
+    g_assert_cmpint (caps.start_stop_type, ==, G_DRIVE_START_STOP_TYPE_MULTIDISK);
+    g_assert_cmpuint (nautilus_device_get_menu_actions (&caps), ==,
+                      NAUTILUS_DEVICE_ACTION_MOUNT |
+                      NAUTILUS_DEVICE_ACTION_START |
+                      NAUTILUS_DEVICE_ACTION_DETECT_MEDIA);
+
+    g_file_info_set_attribute_boolean (info,
+                                       G_FILE_ATTRIBUTE_MOUNTABLE_IS_MEDIA_CHECK_AUTOMATIC,
+                                       TRUE);
+    nautilus_file_update_info (file, info);
+    caps = nautilus_file_get_device_capabilities (file);
+    g_assert_cmpuint (nautilus_device_get_menu_actions (&caps), ==,
+                      NAUTILUS_DEVICE_ACTION_MOUNT | NAUTILUS_DEVICE_ACTION_START);
+}
+
+static void
+test_device_removal_actions (void)
+{
+    NautilusDeviceCapabilities caps = { 0 };
+
+    g_assert_cmpuint (nautilus_device_get_removal_action (&caps), ==, NAUTILUS_DEVICE_ACTION_NONE);
+    caps.can_unmount = TRUE;
+    g_assert_cmpuint (nautilus_device_get_menu_actions (&caps), ==, NAUTILUS_DEVICE_ACTION_UNMOUNT);
+    caps.can_stop = TRUE;
+    g_assert_cmpuint (nautilus_device_get_menu_actions (&caps), ==, NAUTILUS_DEVICE_ACTION_STOP);
+    g_assert_cmpuint (nautilus_device_get_removal_action (&caps),
+                      ==,
+                      NAUTILUS_DEVICE_ACTION_UNMOUNT);
+    caps.can_eject = TRUE;
+    g_assert_cmpuint (nautilus_device_get_menu_actions (&caps), ==,
+                      NAUTILUS_DEVICE_ACTION_EJECT | NAUTILUS_DEVICE_ACTION_STOP);
+    g_assert_cmpuint (nautilus_device_get_removal_action (&caps), ==, NAUTILUS_DEVICE_ACTION_EJECT);
+    caps.can_stop = FALSE;
+    g_assert_cmpuint (nautilus_device_get_menu_actions (&caps), ==, NAUTILUS_DEVICE_ACTION_EJECT);
+}
+
+static void
 test_device_network_icons (void)
 {
     g_autoptr (GIcon) network = g_themed_icon_new ("network-server");
@@ -500,6 +561,8 @@ main (int   argc,
     g_test_add_func ("/file/deep-counts/basic",
                      test_directory_counts);
 
+    g_test_add_func ("/file/device/mountable-capabilities", test_mountable_capabilities);
+    g_test_add_func ("/file/device/removal-actions", test_device_removal_actions);
     g_test_add_func ("/file/device/network-icons", test_device_network_icons);
 
     return g_test_run ();
