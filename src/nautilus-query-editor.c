@@ -16,6 +16,7 @@
 #include <gtk/gtk.h>
 #include <string.h>
 
+#include "nautilus-device.h"
 #include "nautilus-file-utilities.h"
 #include "nautilus-global-preferences.h"
 #include "nautilus-query.h"
@@ -249,7 +250,7 @@ find_enclosing_mount_cb (GObject      *source_object,
     {
         g_autoptr (GVolume) volume = g_mount_get_volume (mount);
 
-        search_info_data->is_external = volume != NULL && is_external_volume (volume);
+        search_info_data->is_external = volume != NULL && nautilus_volume_is_external (volume);
     }
 
     search_info_data->is_external_ready = TRUE;

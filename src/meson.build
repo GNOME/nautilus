@@ -92,6 +92,8 @@ libnautilus_sources = [
   'nautilus-dbus-manager.h',
   'nautilus-dialog-utilities.c',
   'nautilus-dialog-utilities.h',
+  'nautilus-device.c',
+  'nautilus-device.h',
   'nautilus-directory.c',
   'nautilus-directory.h',
   'nautilus-directory-async.c',

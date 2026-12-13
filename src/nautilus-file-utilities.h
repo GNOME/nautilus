@@ -120,7 +120,6 @@ void nautilus_ensure_extension_builtins (void);
 gboolean nautilus_file_can_rename_files (GList *files);
 
 gboolean check_schema_available (const gchar *schema_id);
-gboolean is_external_volume (GVolume *volume);
 
 GList *
 nautilus_location_list_from_file_list (GList *files);

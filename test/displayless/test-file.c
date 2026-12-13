@@ -1,5 +1,6 @@
 #include <glib.h>
 
+#include <nautilus-device.h>
 #include <nautilus-directory-private.h>
 #include <nautilus-file.h>
 #include <nautilus-file-private.h>
@@ -446,6 +447,18 @@ test_directory_counts (void)
     test_clear_tmp_dir ();
 }
 
+static void
+test_device_network_icons (void)
+{
+    g_autoptr (GIcon) network = g_themed_icon_new ("network-server");
+    g_autoptr (GIcon) remote = g_themed_icon_new ("folder-remote");
+    g_autoptr (GIcon) local = g_themed_icon_new ("drive-harddisk");
+
+    g_assert_true (nautilus_device_icon_is_network (network));
+    g_assert_true (nautilus_device_icon_is_network (remote));
+    g_assert_false (nautilus_device_icon_is_network (local));
+}
+
 int
 main (int   argc,
       char *argv[])
@@ -486,6 +499,8 @@ main (int   argc,
                      test_file_permissions_set_same);
     g_test_add_func ("/file/deep-counts/basic",
                      test_directory_counts);
+
+    g_test_add_func ("/file/device/network-icons", test_device_network_icons);
 
     return g_test_run ();
 }
