@@ -1163,6 +1163,23 @@ unmount_done (void *callback_data)
     g_free (data);
 }
 
+static void
+unmount_file_mount (NautilusFile                  *file,
+                    GMountOperation               *mount_op,
+                    gboolean                       eject,
+                    NautilusFileOperationCallback  callback,
+                    gpointer                       callback_data)
+{
+    GtkWindow *parent = gtk_mount_operation_get_parent (GTK_MOUNT_OPERATION (mount_op));
+    UnmountData *data = g_new0 (UnmountData, 1);
+
+    data->file = nautilus_file_ref (file);
+    data->callback = callback;
+    data->callback_data = callback_data;
+    nautilus_file_operations_unmount_mount_full (parent, file->details->mount, mount_op,
+                                                 eject, unmount_done, data);
+}
+
 void
 nautilus_file_unmount (NautilusFile                  *file,
                        GMountOperation               *mount_op,
@@ -1171,7 +1188,6 @@ nautilus_file_unmount (NautilusFile                  *file,
                        gpointer                       callback_data)
 {
     GError *error;
-    UnmountData *data;
 
     if (file->details->can_unmount)
     {
@@ -1194,15 +1210,7 @@ nautilus_file_unmount (NautilusFile                  *file,
     else if (file->details->mount != NULL &&
              g_mount_can_unmount (file->details->mount))
     {
-        GtkWindow *parent;
-
-        parent = gtk_mount_operation_get_parent (GTK_MOUNT_OPERATION (mount_op));
-
-        data = g_new0 (UnmountData, 1);
-        data->file = nautilus_file_ref (file);
-        data->callback = callback;
-        data->callback_data = callback_data;
-        nautilus_file_operations_unmount_mount_full (parent, file->details->mount, mount_op, FALSE, unmount_done, data);
+        unmount_file_mount (file, mount_op, FALSE, callback, callback_data);
     }
     else if (callback)
     {
@@ -1218,7 +1226,6 @@ nautilus_file_eject (NautilusFile                  *file,
                      gpointer                       callback_data)
 {
     GError *error;
-    UnmountData *data;
 
     if (file->details->can_eject)
     {
@@ -1241,15 +1248,7 @@ nautilus_file_eject (NautilusFile                  *file,
     else if (file->details->mount != NULL &&
              g_mount_can_eject (file->details->mount))
     {
-        GtkWindow *parent;
-
-        parent = gtk_mount_operation_get_parent (GTK_MOUNT_OPERATION (mount_op));
-
-        data = g_new0 (UnmountData, 1);
-        data->file = nautilus_file_ref (file);
-        data->callback = callback;
-        data->callback_data = callback_data;
-        nautilus_file_operations_unmount_mount_full (parent, file->details->mount, mount_op, TRUE, unmount_done, data);
+        unmount_file_mount (file, mount_op, TRUE, callback, callback_data);
     }
     else if (callback)
     {
