@@ -8,6 +8,8 @@
 #include <glib.h>
 #include <gtk/gtk.h>
 
+#include "nautilus-device.h"
+
 G_BEGIN_DECLS
 
 #define NAUTILUS_TYPE_SIDEBAR_ROW (nautilus_sidebar_row_get_type ())
@@ -30,5 +32,7 @@ void           nautilus_sidebar_row_set_start_icon   (NautilusSidebarRow *self,
                                                  GIcon         *icon);
 void           nautilus_sidebar_row_set_busy         (NautilusSidebarRow *row,
                                                  gboolean       is_busy);
+
+const NautilusDevice *nautilus_sidebar_row_get_device (NautilusSidebarRow *self);
 
 G_END_DECLS

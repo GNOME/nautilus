@@ -355,9 +355,7 @@ add_place (NautilusSidebar           *sidebar,
            GIcon                     *start_icon,
            GIcon                     *end_icon,
            const char                *uri,
-           GDrive                    *drive,
-           GVolume                   *volume,
-           GMount                    *mount,
+           const NautilusDevice      *device,
 #ifdef HAVE_CLOUDPROVIDERS
            CloudProvidersAccount     *cloud_provider_account,
 #else
@@ -366,27 +364,34 @@ add_place (NautilusSidebar           *sidebar,
            const int                  index,
            const char                *tooltip)
 {
-    gboolean show_eject, show_unmount;
+    static const NautilusDevice empty = { 0 };
+    NautilusDeviceCapabilities caps;
+    NautilusDeviceActions removal;
     gboolean show_eject_button;
     GtkWidget *row;
     GtkWidget *eject_button;
     GtkGesture *gesture;
     char *eject_tooltip;
 
-    check_unmount_and_eject (mount, volume, drive,
-                             &show_unmount, &show_eject);
+    if (device == NULL)
+    {
+        device = &empty;
+    }
 
-    if (show_unmount || show_eject)
+    caps = nautilus_device_get_capabilities (device);
+    removal = nautilus_device_get_removal_action (&caps);
+    show_eject_button = removal != NAUTILUS_DEVICE_ACTION_NONE;
+
+    if (show_eject_button)
     {
         g_assert (place_type != NAUTILUS_SIDEBAR_ROW_BOOKMARK);
     }
 
-    show_eject_button = (show_unmount || show_eject);
-    if (mount != NULL && volume == NULL && drive == NULL)
+    if (device->mount != NULL && device->volume == NULL && device->drive == NULL)
     {
         eject_tooltip = _("Disconnect");
     }
-    else if (show_eject)
+    else if (removal == NAUTILUS_DEVICE_ACTION_EJECT)
     {
         eject_tooltip = _("Eject");
     }
@@ -407,9 +412,9 @@ add_place (NautilusSidebar           *sidebar,
                         "section-type", section_type,
                         "place-type", place_type,
                         "uri", uri,
-                        "drive", drive,
-                        "volume", volume,
-                        "mount", mount,
+                        "drive", device->drive,
+                        "volume", device->volume,
+                        "mount", device->mount,
 #ifdef HAVE_CLOUDPROVIDERS
                         "cloud-provider-account", cloud_provider_account,
 #endif
@@ -597,7 +602,7 @@ create_cloud_provider_account_row (NautilusSidebar       *sidebar,
         add_place (sidebar, NAUTILUS_SIDEBAR_ROW_BUILT_IN,
                    NAUTILUS_SIDEBAR_SECTION_CLOUD,
                    name, start_icon, end_icon, mount_uri,
-                   NULL, NULL, NULL, account, 0,
+                   NULL, account, 0,
                    tooltip);
 
         g_free (tooltip);
@@ -628,6 +633,52 @@ on_account_updated (GObject    *object,
 }
 
 #endif
+
+static void
+add_mounted_device (NautilusSidebar        *sidebar,
+                    NautilusSidebarRowType  type,
+                    NautilusDevice          device,
+                    GFile                  *location)
+{
+    g_autoptr (GIcon) icon = g_mount_get_symbolic_icon (device.mount);
+    g_autofree char *uri = g_file_get_uri (location);
+    g_autofree char *name = g_mount_get_name (device.mount);
+    g_autofree char *tooltip = g_file_get_parse_name (location);
+
+    add_place (sidebar, type, NAUTILUS_SIDEBAR_SECTION_MOUNTS,
+               name, icon, NULL, uri, &device, NULL, 0, tooltip);
+}
+
+static void
+add_local_volume (NautilusSidebar *sidebar,
+                  GDrive          *drive,
+                  GVolume         *volume)
+{
+    g_autoptr (GMount) mount = g_volume_get_mount (volume);
+    NautilusDevice device = { .drive = drive, .volume = volume, .mount = mount };
+    NautilusSidebarRowType type = nautilus_volume_is_external (volume) ?
+                                  NAUTILUS_SIDEBAR_ROW_EXTERNAL_MOUNT :
+                                  NAUTILUS_SIDEBAR_ROW_INTERNAL_MOUNT;
+
+    if (mount != NULL)
+    {
+        g_autoptr (GFile) location = g_mount_get_default_location (mount);
+
+        add_mounted_device (sidebar, type, device, location);
+
+        return;
+    }
+
+    /* Show unmounted volumes too, so users can mount them when automount is off. */
+    g_autoptr (GIcon) icon = g_volume_get_symbolic_icon (volume);
+    g_autofree char *name = g_volume_get_name (volume);
+    g_autofree char *tooltip = drive != NULL
+                               ? g_strdup_printf (_("Mount and Open “%s”"), name)
+                               : NULL;
+
+    add_place (sidebar, type, NAUTILUS_SIDEBAR_SECTION_MOUNTS,
+               name, icon, NULL, NULL, &device, NULL, 0, tooltip != NULL ? tooltip : name);
+}
 
 static void
 update_places (NautilusSidebar *sidebar)
@@ -685,7 +736,7 @@ update_places (NautilusSidebar *sidebar)
     add_place (sidebar, NAUTILUS_SIDEBAR_ROW_BUILT_IN,
                NAUTILUS_SIDEBAR_SECTION_DEFAULT_LOCATIONS,
                _("Home"), start_icon, NULL, home_uri,
-               NULL, NULL, NULL, NULL, 0,
+               NULL, NULL, 0,
                _("Open Personal Folder"));
     g_object_unref (start_icon);
     g_free (home_uri);
@@ -696,7 +747,7 @@ update_places (NautilusSidebar *sidebar)
         add_place (sidebar, NAUTILUS_SIDEBAR_ROW_BUILT_IN,
                    NAUTILUS_SIDEBAR_SECTION_DEFAULT_LOCATIONS,
                    _("Recent"), start_icon, NULL, SCHEME_RECENT ":///",
-                   NULL, NULL, NULL, NULL, 0,
+                   NULL, NULL, 0,
                    _("Recent Files"));
         g_object_unref (start_icon);
     }
@@ -705,7 +756,7 @@ update_places (NautilusSidebar *sidebar)
     add_place (sidebar, NAUTILUS_SIDEBAR_ROW_BUILT_IN,
                NAUTILUS_SIDEBAR_SECTION_DEFAULT_LOCATIONS,
                _("Starred"), start_icon, NULL, SCHEME_STARRED ":///",
-               NULL, NULL, NULL, NULL, 0,
+               NULL, NULL, 0,
                _("Starred Files"));
     g_object_unref (start_icon);
 
@@ -719,7 +770,7 @@ update_places (NautilusSidebar *sidebar)
             add_place (sidebar, NAUTILUS_SIDEBAR_ROW_BUILT_IN,
                        NAUTILUS_SIDEBAR_SECTION_DEFAULT_LOCATIONS,
                        _("Desktop"), start_icon, NULL, mount_uri,
-                       NULL, NULL, NULL, NULL, 0,
+                       NULL, NULL, 0,
                        _("Open the contents of your desktop in a folder"));
             g_object_unref (start_icon);
             g_free (mount_uri);
@@ -731,7 +782,7 @@ update_places (NautilusSidebar *sidebar)
     add_place (sidebar, NAUTILUS_SIDEBAR_ROW_BUILT_IN,
                NAUTILUS_SIDEBAR_SECTION_DEFAULT_LOCATIONS,
                _("Network"), start_icon, NULL, SCHEME_NETWORK_VIEW ":///",
-               NULL, NULL, NULL, NULL, 0,
+               NULL, NULL, 0,
                _("Open Network Locations"));
     g_object_unref (start_icon);
 
@@ -742,7 +793,7 @@ update_places (NautilusSidebar *sidebar)
         sidebar->trash_row = add_place (sidebar, NAUTILUS_SIDEBAR_ROW_BUILT_IN,
                                         NAUTILUS_SIDEBAR_SECTION_DEFAULT_LOCATIONS,
                                         _("Trash"), start_icon, NULL, SCHEME_TRASH ":///",
-                                        NULL, NULL, NULL, NULL, 0,
+                                        NULL, NULL, 0,
                                         _("Open Trash"));
         g_object_add_weak_pointer (G_OBJECT (sidebar->trash_row),
                                    (gpointer *) &sidebar->trash_row);
@@ -804,55 +855,7 @@ update_places (NautilusSidebar *sidebar)
                     continue;
                 }
 
-                mount = g_volume_get_mount (volume);
-                if (mount != NULL)
-                {
-                    char *mount_uri;
-
-                    /* Show mounted volume in the sidebar */
-                    start_icon = g_mount_get_symbolic_icon (mount);
-                    root = g_mount_get_default_location (mount);
-                    mount_uri = g_file_get_uri (root);
-                    name = g_mount_get_name (mount);
-                    tooltip = g_file_get_parse_name (root);
-
-                    add_place (sidebar, (nautilus_volume_is_external (volume) ?
-                                         NAUTILUS_SIDEBAR_ROW_EXTERNAL_MOUNT :
-                                         NAUTILUS_SIDEBAR_ROW_INTERNAL_MOUNT),
-                               NAUTILUS_SIDEBAR_SECTION_MOUNTS,
-                               name, start_icon, NULL, mount_uri,
-                               drive, volume, mount, NULL, 0, tooltip);
-                    g_object_unref (root);
-                    g_object_unref (mount);
-                    g_object_unref (start_icon);
-                    g_free (tooltip);
-                    g_free (name);
-                    g_free (mount_uri);
-                }
-                else
-                {
-                    /* Do show the unmounted volumes in the sidebar;
-                     * this is so the user can mount it (in case automounting
-                     * is off).
-                     *
-                     * Also, even if automounting is enabled, this gives a visual
-                     * cue that the user should remember to yank out the media if
-                     * he just unmounted it.
-                     */
-                    start_icon = g_volume_get_symbolic_icon (volume);
-                    name = g_volume_get_name (volume);
-                    tooltip = g_strdup_printf (_("Mount and Open “%s”"), name);
-
-                    add_place (sidebar, (nautilus_volume_is_external (volume) ?
-                                         NAUTILUS_SIDEBAR_ROW_EXTERNAL_MOUNT :
-                                         NAUTILUS_SIDEBAR_ROW_INTERNAL_MOUNT),
-                               NAUTILUS_SIDEBAR_SECTION_MOUNTS,
-                               name, start_icon, NULL, NULL,
-                               drive, volume, NULL, NULL, 0, tooltip);
-                    g_object_unref (start_icon);
-                    g_free (name);
-                    g_free (tooltip);
-                }
+                add_local_volume (sidebar, drive, volume);
                 g_object_unref (volume);
             }
             g_list_free (volumes);
@@ -876,7 +879,7 @@ update_places (NautilusSidebar *sidebar)
                 add_place (sidebar, NAUTILUS_SIDEBAR_ROW_BUILT_IN,
                            NAUTILUS_SIDEBAR_SECTION_MOUNTS,
                            name, start_icon, NULL, NULL,
-                           drive, NULL, NULL, NULL, 0, tooltip);
+                           &(NautilusDevice) { .drive = drive }, NULL, 0, tooltip);
                 g_object_unref (start_icon);
                 g_free (tooltip);
                 g_free (name);
@@ -906,43 +909,7 @@ update_places (NautilusSidebar *sidebar)
             continue;
         }
 
-        mount = g_volume_get_mount (volume);
-        if (mount != NULL)
-        {
-            char *mount_uri;
-
-            start_icon = g_mount_get_symbolic_icon (mount);
-            root = g_mount_get_default_location (mount);
-            mount_uri = g_file_get_uri (root);
-            tooltip = g_file_get_parse_name (root);
-            name = g_mount_get_name (mount);
-            add_place (sidebar, (nautilus_volume_is_external (volume) ?
-                                 NAUTILUS_SIDEBAR_ROW_EXTERNAL_MOUNT :
-                                 NAUTILUS_SIDEBAR_ROW_INTERNAL_MOUNT),
-                       NAUTILUS_SIDEBAR_SECTION_MOUNTS,
-                       name, start_icon, NULL, mount_uri,
-                       NULL, volume, mount, NULL, 0, tooltip);
-            g_object_unref (mount);
-            g_object_unref (root);
-            g_object_unref (start_icon);
-            g_free (name);
-            g_free (tooltip);
-            g_free (mount_uri);
-        }
-        else
-        {
-            /* see comment above in why we add an icon for an unmounted mountable volume */
-            start_icon = g_volume_get_symbolic_icon (volume);
-            name = g_volume_get_name (volume);
-            add_place (sidebar, (nautilus_volume_is_external (volume) ?
-                                 NAUTILUS_SIDEBAR_ROW_EXTERNAL_MOUNT :
-                                 NAUTILUS_SIDEBAR_ROW_INTERNAL_MOUNT),
-                       NAUTILUS_SIDEBAR_SECTION_MOUNTS,
-                       name, start_icon, NULL, NULL,
-                       NULL, volume, NULL, NULL, 0, name);
-            g_object_unref (start_icon);
-            g_free (name);
-        }
+        add_local_volume (sidebar, NULL, volume);
         g_object_unref (volume);
     }
     g_list_free (volumes);
@@ -952,8 +919,6 @@ update_places (NautilusSidebar *sidebar)
 
     for (l = mounts; l != NULL; l = l->next)
     {
-        char *mount_uri;
-
         mount = l->data;
         if (g_mount_is_shadowed (mount))
         {
@@ -976,20 +941,10 @@ update_places (NautilusSidebar *sidebar)
             continue;
         }
 
-        start_icon = g_mount_get_symbolic_icon (mount);
-        mount_uri = g_file_get_uri (root);
-        name = g_mount_get_name (mount);
-        tooltip = g_file_get_parse_name (root);
-        add_place (sidebar, NAUTILUS_SIDEBAR_ROW_EXTERNAL_MOUNT,
-                   NAUTILUS_SIDEBAR_SECTION_MOUNTS,
-                   name, start_icon, NULL, mount_uri,
-                   NULL, NULL, mount, NULL, 0, tooltip);
+        add_mounted_device (sidebar, NAUTILUS_SIDEBAR_ROW_EXTERNAL_MOUNT,
+                            (NautilusDevice) { .mount = mount }, root);
         g_object_unref (root);
         g_object_unref (mount);
-        g_object_unref (start_icon);
-        g_free (name);
-        g_free (mount_uri);
-        g_free (tooltip);
     }
     g_list_free (mounts);
 
@@ -1012,7 +967,7 @@ update_places (NautilusSidebar *sidebar)
                          NAUTILUS_SIDEBAR_SECTION_BOOKMARKS,
                          nautilus_bookmark_get_name (l->data),
                          NULL,
-                         NULL, mount_uri, NULL, NULL, NULL, NULL, index, tooltip);
+                         NULL, mount_uri, NULL, NULL, index, tooltip);
         g_object_bind_property (l->data, "symbolic-icon", row, "start-icon", G_BINDING_SYNC_CREATE);
         index++;
 
@@ -1024,7 +979,7 @@ update_places (NautilusSidebar *sidebar)
     sidebar->new_bookmark_row = add_place (sidebar, NAUTILUS_SIDEBAR_ROW_NEW_BOOKMARK,
                                            NAUTILUS_SIDEBAR_SECTION_BOOKMARKS,
                                            _("New bookmark"), new_bookmark_icon, NULL, NULL,
-                                           NULL, NULL, NULL, NULL, 0,
+                                           NULL, NULL, 0,
                                            _("Add a new bookmark"));
     gtk_widget_add_css_class (sidebar->new_bookmark_row, "sidebar-new-bookmark-row");
     g_object_unref (new_bookmark_icon);
@@ -1050,7 +1005,7 @@ update_places (NautilusSidebar *sidebar)
             add_place (sidebar, NAUTILUS_SIDEBAR_ROW_EXTERNAL_MOUNT,
                        NAUTILUS_SIDEBAR_SECTION_MOUNTS,
                        name, start_icon, NULL, NULL,
-                       NULL, volume, NULL, NULL, 0, tooltip);
+                       &(NautilusDevice) { .volume = volume }, NULL, 0, tooltip);
             g_object_unref (start_icon);
             g_free (name);
             g_free (tooltip);
@@ -1060,25 +1015,12 @@ update_places (NautilusSidebar *sidebar)
     network_mounts = g_list_reverse (network_mounts);
     for (l = network_mounts; l != NULL; l = l->next)
     {
-        char *mount_uri;
+        GMount *network_mount = l->data;
+        g_autoptr (GFile) location = g_mount_get_default_location (network_mount);
 
-        mount = l->data;
-        root = g_mount_get_default_location (mount);
-        start_icon = g_mount_get_symbolic_icon (mount);
-        mount_uri = g_file_get_uri (root);
-        name = g_mount_get_name (mount);
-        tooltip = g_file_get_parse_name (root);
-        add_place (sidebar, NAUTILUS_SIDEBAR_ROW_EXTERNAL_MOUNT,
-                   NAUTILUS_SIDEBAR_SECTION_MOUNTS,
-                   name, start_icon, NULL, mount_uri,
-                   NULL, NULL, mount, NULL, 0, tooltip);
-        g_object_unref (root);
-        g_object_unref (start_icon);
-        g_free (name);
-        g_free (mount_uri);
-        g_free (tooltip);
+        add_mounted_device (sidebar, NAUTILUS_SIDEBAR_ROW_EXTERNAL_MOUNT,
+                            (NautilusDevice) { .mount = network_mount }, location);
     }
-
 
     g_list_free_full (network_volumes, g_object_unref);
     g_list_free_full (network_mounts, g_object_unref);

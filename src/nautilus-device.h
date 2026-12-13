@@ -10,6 +10,14 @@
 
 G_BEGIN_DECLS
 
+/* The objects represented by a row. Any of them may be absent. */
+typedef struct
+{
+    GDrive *drive;
+    GVolume *volume;
+    GMount *mount;
+} NautilusDevice;
+
 typedef struct
 {
     gboolean can_mount;
@@ -36,6 +44,7 @@ typedef enum
 
 void nautilus_device_add_drive_capabilities (NautilusDeviceCapabilities *caps,
                                              GDrive                     *drive);
+NautilusDeviceCapabilities nautilus_device_get_capabilities (const NautilusDevice *device);
 NautilusDeviceActions nautilus_device_get_menu_actions (const NautilusDeviceCapabilities *caps);
 NautilusDeviceActions nautilus_device_get_removal_action (const NautilusDeviceCapabilities *caps);
 
