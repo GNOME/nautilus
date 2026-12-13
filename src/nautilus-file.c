@@ -1028,92 +1028,50 @@ nautilus_file_can_eject (NautilusFile *file)
             g_mount_can_eject (file->details->mount));
 }
 
-typedef gboolean (*DriveCheckFunc) (GDrive *);
-
-static gboolean
-can_mount_do (NautilusFile   *file,
-              DriveCheckFunc  drive_check_func)
-{
-    if (file->details->mount != NULL)
-    {
-        g_autoptr (GDrive) drive = g_mount_get_drive (file->details->mount);
-
-        if (drive != NULL)
-        {
-            return drive_check_func (drive);
-        }
-    }
-
-    return FALSE;
-}
-
 gboolean
 nautilus_file_can_start (NautilusFile *file)
 {
     g_return_val_if_fail (NAUTILUS_IS_FILE (file), FALSE);
 
-    return file->details->can_start ||
-           can_mount_do (file, g_drive_can_start);
-}
-
-gboolean
-nautilus_file_can_start_degraded (NautilusFile *file)
-{
-    g_return_val_if_fail (NAUTILUS_IS_FILE (file), FALSE);
-
-    return file->details->can_start_degraded ||
-           can_mount_do (file, g_drive_can_start_degraded);
-}
-
-gboolean
-nautilus_file_can_poll_for_media (NautilusFile *file)
-{
-    g_return_val_if_fail (NAUTILUS_IS_FILE (file), FALSE);
-
-    return file->details->can_poll_for_media ||
-           can_mount_do (file, g_drive_can_poll_for_media);
-}
-
-gboolean
-nautilus_file_is_media_check_automatic (NautilusFile *file)
-{
-    g_return_val_if_fail (NAUTILUS_IS_FILE (file), FALSE);
-
-    return file->details->is_media_check_automatic ||
-           can_mount_do (file, g_drive_is_media_check_automatic);
-}
-
-
-gboolean
-nautilus_file_can_stop (NautilusFile *file)
-{
-    g_return_val_if_fail (NAUTILUS_IS_FILE (file), FALSE);
-
-    return file->details->can_stop ||
-           can_mount_do (file, g_drive_can_stop);
-}
-
-GDriveStartStopType
-nautilus_file_get_start_stop_type (NautilusFile *file)
-{
-    g_return_val_if_fail (NAUTILUS_IS_FILE (file), G_DRIVE_START_STOP_TYPE_UNKNOWN);
-
-    if (file->details->start_stop_type != G_DRIVE_START_STOP_TYPE_UNKNOWN)
+    if (file->details->can_start || file->details->mount == NULL)
     {
-        return file->details->start_stop_type;
+        return file->details->can_start;
     }
 
+    g_autoptr (GDrive) drive = g_mount_get_drive (file->details->mount);
+
+    return drive != NULL && g_drive_can_start (drive);
+}
+
+NautilusDeviceCapabilities
+nautilus_file_get_device_capabilities (NautilusFile *file)
+{
+    NautilusDeviceCapabilities caps =
+    {
+        .can_mount = nautilus_file_can_mount (file),
+        .can_unmount = nautilus_file_can_unmount (file),
+        .can_eject = nautilus_file_can_eject (file),
+        .can_start = file->details->can_start,
+        .can_start_degraded = file->details->can_start_degraded,
+        .can_stop = file->details->can_stop,
+        .can_poll_for_media = file->details->can_poll_for_media,
+        .is_media_check_automatic = file->details->is_media_check_automatic,
+        .start_stop_type = file->details->start_stop_type,
+    };
+
+    /* A mountable can provide its own operations without a corresponding
+     * GMount. Only use the drive for operations the file can delegate to it. */
     if (file->details->mount != NULL)
     {
         g_autoptr (GDrive) drive = g_mount_get_drive (file->details->mount);
 
         if (drive != NULL)
         {
-            return g_drive_get_start_stop_type (drive);
+            nautilus_device_add_drive_capabilities (&caps, drive);
         }
     }
 
-    return G_DRIVE_START_STOP_TYPE_UNKNOWN;
+    return caps;
 }
 
 void

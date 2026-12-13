@@ -11,6 +11,7 @@
 #include <gtk/gtk.h>
 #include <gio/gio.h>
 
+#include "nautilus-device.h"
 #include "nautilus-types.h"
 
 /* NautilusFile is an object used to represent a single element of a
@@ -241,15 +242,11 @@ gboolean                nautilus_file_can_rename                        (Nautilu
 gboolean                nautilus_file_can_delete                        (NautilusFile                   *file);
 gboolean                nautilus_file_can_trash                         (NautilusFile                   *file);
 
+NautilusDeviceCapabilities nautilus_file_get_device_capabilities        (NautilusFile                   *file);
 gboolean                nautilus_file_can_mount                         (NautilusFile                   *file);
 gboolean                nautilus_file_can_unmount                       (NautilusFile                   *file);
 gboolean                nautilus_file_can_eject                         (NautilusFile                   *file);
 gboolean                nautilus_file_can_start                         (NautilusFile                   *file);
-gboolean                nautilus_file_can_start_degraded                (NautilusFile                   *file);
-gboolean                nautilus_file_can_stop                          (NautilusFile                   *file);
-GDriveStartStopType     nautilus_file_get_start_stop_type               (NautilusFile                   *file);
-gboolean                nautilus_file_can_poll_for_media                (NautilusFile                   *file);
-gboolean                nautilus_file_is_media_check_automatic          (NautilusFile                   *file);
 
 void                    nautilus_file_mount                             (NautilusFile                   *file,
 									 GMountOperation                *mount_op,

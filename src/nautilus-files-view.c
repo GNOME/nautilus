@@ -6524,7 +6524,6 @@ action_start_volume (GSimpleAction *action,
                      GVariant      *state,
                      gpointer       user_data)
 {
-    NautilusFile *file;
     g_autolist (NautilusFile) selection = NULL;
     GList *l;
     NautilusFilesView *view;
@@ -6535,9 +6534,10 @@ action_start_volume (GSimpleAction *action,
     selection = nautilus_files_view_get_selection (view);
     for (l = selection; l != NULL; l = l->next)
     {
-        file = NAUTILUS_FILE (l->data);
+        NautilusFile *file = NAUTILUS_FILE (l->data);
+        NautilusDeviceCapabilities caps = nautilus_file_get_device_capabilities (file);
 
-        if (nautilus_file_can_start (file) || nautilus_file_can_start_degraded (file))
+        if (nautilus_device_get_menu_actions (&caps) & NAUTILUS_DEVICE_ACTION_START)
         {
             mount_op = gtk_mount_operation_new (nautilus_files_view_get_containing_window (view));
             nautilus_file_start (file, mount_op, NULL,
@@ -6552,7 +6552,6 @@ action_stop_volume (GSimpleAction *action,
                     GVariant      *state,
                     gpointer       user_data)
 {
-    NautilusFile *file;
     g_autolist (NautilusFile) selection = NULL;
     GList *l;
     NautilusFilesView *view;
@@ -6562,9 +6561,10 @@ action_stop_volume (GSimpleAction *action,
     selection = nautilus_files_view_get_selection (view);
     for (l = selection; l != NULL; l = l->next)
     {
-        file = NAUTILUS_FILE (l->data);
+        NautilusFile *file = NAUTILUS_FILE (l->data);
+        NautilusDeviceCapabilities caps = nautilus_file_get_device_capabilities (file);
 
-        if (nautilus_file_can_stop (file))
+        if (nautilus_device_get_menu_actions (&caps) & NAUTILUS_DEVICE_ACTION_STOP)
         {
             GMountOperation *mount_op;
             mount_op = gtk_mount_operation_new (nautilus_files_view_get_containing_window (view));
@@ -6580,7 +6580,6 @@ action_detect_media (GSimpleAction *action,
                      GVariant      *state,
                      gpointer       user_data)
 {
-    NautilusFile *file;
     g_autolist (NautilusFile) selection = NULL;
     GList *l;
     NautilusFilesView *self = user_data;
@@ -6588,9 +6587,10 @@ action_detect_media (GSimpleAction *action,
     selection = nautilus_files_view_get_selection (self);
     for (l = selection; l != NULL; l = l->next)
     {
-        file = NAUTILUS_FILE (l->data);
+        NautilusFile *file = NAUTILUS_FILE (l->data);
+        NautilusDeviceCapabilities caps = nautilus_file_get_device_capabilities (file);
 
-        if (nautilus_file_can_poll_for_media (file) && !nautilus_file_is_media_check_automatic (file))
+        if (nautilus_device_get_menu_actions (&caps) & NAUTILUS_DEVICE_ACTION_DETECT_MEDIA)
         {
             nautilus_file_poll_for_media (file);
         }
@@ -6858,56 +6858,31 @@ update_actions_state_for_clipboard_targets (NautilusFilesView *self)
     }
 }
 
-static void
-file_should_show_foreach (NautilusFile        *file,
-                          gboolean            *show_mount,
-                          gboolean            *show_unmount,
-                          gboolean            *show_eject,
-                          gboolean            *show_start,
-                          gboolean            *show_stop,
-                          gboolean            *show_poll,
-                          GDriveStartStopType *start_stop_type)
+static NautilusDeviceActions
+get_selection_device_actions (GList *selection)
 {
-    *show_mount = FALSE;
-    *show_unmount = FALSE;
-    *show_eject = FALSE;
-    *show_start = FALSE;
-    *show_stop = FALSE;
-    *show_poll = FALSE;
-
-    if (nautilus_file_can_eject (file))
+    if (selection == NULL)
     {
-        *show_eject = TRUE;
+        return NAUTILUS_DEVICE_ACTION_NONE;
     }
 
-    if (nautilus_file_can_mount (file))
+    NautilusDeviceCapabilities caps = nautilus_file_get_device_capabilities (selection->data);
+    NautilusDeviceActions actions = nautilus_device_get_menu_actions (&caps);
+
+    if (selection->next != NULL)
     {
-        *show_mount = TRUE;
+        actions &= NAUTILUS_DEVICE_ACTION_MOUNT |
+                   NAUTILUS_DEVICE_ACTION_UNMOUNT |
+                   NAUTILUS_DEVICE_ACTION_EJECT;
+
+        for (GList *l = selection->next; l != NULL && actions != 0; l = l->next)
+        {
+            caps = nautilus_file_get_device_capabilities (l->data);
+            actions &= nautilus_device_get_menu_actions (&caps);
+        }
     }
 
-    if (nautilus_file_can_start (file) || nautilus_file_can_start_degraded (file))
-    {
-        *show_start = TRUE;
-    }
-
-    if (nautilus_file_can_stop (file))
-    {
-        *show_stop = TRUE;
-    }
-
-    /* Dot not show both Unmount and Eject/Safe Removal; too confusing to
-     * have too many menu entries */
-    if (nautilus_file_can_unmount (file) && !*show_eject && !*show_stop)
-    {
-        *show_unmount = TRUE;
-    }
-
-    if (nautilus_file_can_poll_for_media (file) && !nautilus_file_is_media_check_automatic (file))
-    {
-        *show_poll = TRUE;
-    }
-
-    *start_stop_type = nautilus_file_get_start_stop_type (file);
+    return actions;
 }
 
 static gboolean
@@ -7072,20 +7047,14 @@ nautilus_files_view_update_actions_state (NautilusFilesView *self)
     gboolean is_read_only;
     gboolean is_in_trash;
     GActionGroup *view_action_group;
-    gboolean show_mount;
-    gboolean show_unmount;
-    gboolean show_eject;
-    gboolean show_start;
-    gboolean show_stop;
-    gboolean show_detect_media;
     gboolean settings_show_delete_permanently;
     gboolean settings_show_create_link;
-    GDriveStartStopType start_stop_type;
     g_autoptr (GFile) current_location = NULL;
     gboolean can_star_current_directory;
     gboolean show_star;
     gboolean show_unstar;
     g_autoptr (GAppInfo) app_info_mailto = NULL;
+    NautilusDeviceActions actions;
 
     view_action_group = self->view_action_group;
 
@@ -7270,50 +7239,13 @@ nautilus_files_view_update_actions_state (NautilusFilesView *self)
                               !is_network_view);
 
     /* Drive menu */
-    show_mount = (selection != NULL);
-    show_unmount = (selection != NULL);
-    show_eject = (selection != NULL);
-    show_start = list_len_is_one (selection);
-    show_stop = list_len_is_one (selection);
-    show_detect_media = list_len_is_one (selection);
-    for (l = selection; l != NULL && (show_mount || show_unmount
-                                      || show_eject
-                                      || show_start || show_stop
-                                      || show_detect_media);
-         l = l->next)
-    {
-        NautilusFile *file;
-        gboolean show_mount_one;
-        gboolean show_unmount_one;
-        gboolean show_eject_one;
-        gboolean show_start_one;
-        gboolean show_stop_one;
-        gboolean show_detect_media_one;
-
-        file = NAUTILUS_FILE (l->data);
-        file_should_show_foreach (file,
-                                  &show_mount_one,
-                                  &show_unmount_one,
-                                  &show_eject_one,
-                                  &show_start_one,
-                                  &show_stop_one,
-                                  &show_detect_media_one,
-                                  &start_stop_type);
-
-        show_mount &= show_mount_one;
-        show_unmount &= show_unmount_one;
-        show_eject &= show_eject_one;
-        show_start &= show_start_one;
-        show_stop &= show_stop_one;
-        show_detect_media &= show_detect_media_one;
-    }
-
-    files_action_set_enabled (self, "mount-volume", show_mount);
-    files_action_set_enabled (self, "unmount-volume", show_unmount);
-    files_action_set_enabled (self, "eject-volume", show_eject);
-    files_action_set_enabled (self, "start-volume", show_start);
-    files_action_set_enabled (self, "stop-volume", show_stop);
-    files_action_set_enabled (self, "detect-media", show_detect_media);
+    actions = get_selection_device_actions (selection);
+    files_action_set_enabled (self, "mount-volume", (actions & NAUTILUS_DEVICE_ACTION_MOUNT) != 0);
+    files_action_set_enabled (self, "unmount-volume", (actions & NAUTILUS_DEVICE_ACTION_UNMOUNT) != 0);
+    files_action_set_enabled (self, "eject-volume", (actions & NAUTILUS_DEVICE_ACTION_EJECT) != 0);
+    files_action_set_enabled (self, "start-volume", (actions & NAUTILUS_DEVICE_ACTION_START) != 0);
+    files_action_set_enabled (self, "stop-volume", (actions & NAUTILUS_DEVICE_ACTION_STOP) != 0);
+    files_action_set_enabled (self, "detect-media", (actions & NAUTILUS_DEVICE_ACTION_DETECT_MEDIA) != 0);
 
     /* Background menu actions */
     files_action_set_enabled (self, "open-current-directory-with-other-application",
@@ -7474,25 +7406,11 @@ update_selection_menu (NautilusFilesView *self,
     GAppInfo *app;
     GMenuItem *menu_item;
     GObject *object;
-    gboolean show_mount;
-    gboolean show_unmount;
-    gboolean show_eject;
-    gboolean show_start;
-    gboolean show_stop;
-    gboolean show_detect_media;
     gboolean show_scripts = FALSE;
-    GDriveStartStopType start_stop_type;
 
     selection = nautilus_files_view_get_selection (self);
 
-    show_mount = (selection != NULL);
-    show_unmount = (selection != NULL);
-    show_eject = (selection != NULL);
-    show_start = list_len_is_one (selection);
-    show_stop = list_len_is_one (selection);
-    show_detect_media = list_len_is_one (selection);
     item_opens_in_view = (selection != NULL);
-    start_stop_type = G_DRIVE_START_STOP_TYPE_UNKNOWN;
 
     if (mode == NAUTILUS_MODE_BROWSE)
     {
@@ -7595,112 +7513,22 @@ update_selection_menu (NautilusFilesView *self,
                                          "hidden-when",
                                          !item_opens_in_view ? "action-missing" : NULL);
 
-    /* Drives */
-    for (l = selection; l != NULL && (show_mount || show_unmount
-                                      || show_eject
-                                      || show_start || show_stop
-                                      || show_detect_media);
-         l = l->next)
+    /* Start and Stop are only available for a single device. */
+    if (list_len_is_one (selection))
     {
-        NautilusFile *file;
-        gboolean show_mount_one;
-        gboolean show_unmount_one;
-        gboolean show_eject_one;
-        gboolean show_start_one;
-        gboolean show_stop_one;
-        gboolean show_detect_media_one;
-
-        file = NAUTILUS_FILE (l->data);
-        file_should_show_foreach (file,
-                                  &show_mount_one,
-                                  &show_unmount_one,
-                                  &show_eject_one,
-                                  &show_start_one,
-                                  &show_stop_one,
-                                  &show_detect_media_one,
-                                  &start_stop_type);
-
-        show_mount &= show_mount_one;
-        show_unmount &= show_unmount_one;
-        show_eject &= show_eject_one;
-        show_start &= show_start_one;
-        show_stop &= show_stop_one;
-        show_detect_media &= show_detect_media_one;
-    }
-
-    if (show_start)
-    {
-        switch (start_stop_type)
-        {
-            default:
-            case G_DRIVE_START_STOP_TYPE_UNKNOWN:
-            case G_DRIVE_START_STOP_TYPE_SHUTDOWN:
-            {
-                item_label = _("_Start");
-            }
-            break;
-
-            case G_DRIVE_START_STOP_TYPE_NETWORK:
-            {
-                item_label = _("_Connect");
-            }
-            break;
-
-            case G_DRIVE_START_STOP_TYPE_MULTIDISK:
-            {
-                item_label = _("_Start Multi-disk Drive");
-            }
-            break;
-
-            case G_DRIVE_START_STOP_TYPE_PASSWORD:
-            {
-                item_label = _("U_nlock Drive");
-            }
-            break;
-        }
+        NautilusDeviceCapabilities caps = nautilus_file_get_device_capabilities (selection->data);
+        NautilusDeviceActions actions = nautilus_device_get_menu_actions (&caps);
+        NautilusDeviceLabels labels = nautilus_device_get_labels (caps.start_stop_type, FALSE);
 
         object = gtk_builder_get_object (builder, "drive-section");
-        g_menu_append (G_MENU (object), item_label, "view.start-volume");
-    }
-
-    if (show_stop)
-    {
-        switch (start_stop_type)
+        if (actions & NAUTILUS_DEVICE_ACTION_START)
         {
-            default:
-            case G_DRIVE_START_STOP_TYPE_UNKNOWN:
-            {
-                item_label = _("Stop Drive");
-            }
-            break;
-
-            case G_DRIVE_START_STOP_TYPE_SHUTDOWN:
-            {
-                item_label = _("_Safely Remove Drive");
-            }
-            break;
-
-            case G_DRIVE_START_STOP_TYPE_NETWORK:
-            {
-                item_label = _("_Disconnect");
-            }
-            break;
-
-            case G_DRIVE_START_STOP_TYPE_MULTIDISK:
-            {
-                item_label = _("_Stop Multi-disk Drive");
-            }
-            break;
-
-            case G_DRIVE_START_STOP_TYPE_PASSWORD:
-            {
-                item_label = _("_Lock Drive");
-            }
-            break;
+            g_menu_append (G_MENU (object), labels.start, "view.start-volume");
         }
-
-        object = gtk_builder_get_object (builder, "drive-section");
-        g_menu_append (G_MENU (object), item_label, "view.stop-volume");
+        if (actions & NAUTILUS_DEVICE_ACTION_STOP)
+        {
+            g_menu_append (G_MENU (object), labels.stop, "view.stop-volume");
+        }
     }
 
     if (self->scripts_menu == NULL && mode == NAUTILUS_MODE_BROWSE)
