@@ -28,6 +28,7 @@
 #include "nautilus-application.h"
 #include "nautilus-bookmark.h"
 #include "nautilus-bookmark-list.h"
+#include "nautilus-device.h"
 #include "nautilus-dnd.h"
 #include "nautilus-dbus-launcher.h"
 #include "nautilus-file.h"
@@ -639,7 +640,7 @@ update_places (NautilusSidebar *sidebar)
     GVolume *volume;
     GList *bookmarks;
     int index;
-    char *original_uri, *name, *identifier;
+    char *original_uri, *name;
     GtkListBoxRow *selected;
     char *home_uri;
     GIcon *start_icon;
@@ -797,15 +798,11 @@ update_places (NautilusSidebar *sidebar)
             for (ll = volumes; ll != NULL; ll = ll->next)
             {
                 volume = ll->data;
-                identifier = g_volume_get_identifier (volume, G_VOLUME_IDENTIFIER_KIND_CLASS);
-
-                if (g_strcmp0 (identifier, "network") == 0)
+                if (nautilus_volume_is_network (volume))
                 {
-                    g_free (identifier);
                     network_volumes = g_list_prepend (network_volumes, volume);
                     continue;
                 }
-                g_free (identifier);
 
                 mount = g_volume_get_mount (volume);
                 if (mount != NULL)
@@ -819,7 +816,7 @@ update_places (NautilusSidebar *sidebar)
                     name = g_mount_get_name (mount);
                     tooltip = g_file_get_parse_name (root);
 
-                    add_place (sidebar, (is_external_volume (volume) ?
+                    add_place (sidebar, (nautilus_volume_is_external (volume) ?
                                          NAUTILUS_SIDEBAR_ROW_EXTERNAL_MOUNT :
                                          NAUTILUS_SIDEBAR_ROW_INTERNAL_MOUNT),
                                NAUTILUS_SIDEBAR_SECTION_MOUNTS,
@@ -846,7 +843,7 @@ update_places (NautilusSidebar *sidebar)
                     name = g_volume_get_name (volume);
                     tooltip = g_strdup_printf (_("Mount and Open “%s”"), name);
 
-                    add_place (sidebar, (is_external_volume (volume) ?
+                    add_place (sidebar, (nautilus_volume_is_external (volume) ?
                                          NAUTILUS_SIDEBAR_ROW_EXTERNAL_MOUNT :
                                          NAUTILUS_SIDEBAR_ROW_INTERNAL_MOUNT),
                                NAUTILUS_SIDEBAR_SECTION_MOUNTS,
@@ -903,15 +900,11 @@ update_places (NautilusSidebar *sidebar)
             continue;
         }
 
-        identifier = g_volume_get_identifier (volume, G_VOLUME_IDENTIFIER_KIND_CLASS);
-
-        if (g_strcmp0 (identifier, "network") == 0)
+        if (nautilus_volume_is_network (volume))
         {
-            g_free (identifier);
             network_volumes = g_list_prepend (network_volumes, volume);
             continue;
         }
-        g_free (identifier);
 
         mount = g_volume_get_mount (volume);
         if (mount != NULL)
@@ -923,7 +916,7 @@ update_places (NautilusSidebar *sidebar)
             mount_uri = g_file_get_uri (root);
             tooltip = g_file_get_parse_name (root);
             name = g_mount_get_name (mount);
-            add_place (sidebar, (is_external_volume (volume) ?
+            add_place (sidebar, (nautilus_volume_is_external (volume) ?
                                  NAUTILUS_SIDEBAR_ROW_EXTERNAL_MOUNT :
                                  NAUTILUS_SIDEBAR_ROW_INTERNAL_MOUNT),
                        NAUTILUS_SIDEBAR_SECTION_MOUNTS,
@@ -941,7 +934,7 @@ update_places (NautilusSidebar *sidebar)
             /* see comment above in why we add an icon for an unmounted mountable volume */
             start_icon = g_volume_get_symbolic_icon (volume);
             name = g_volume_get_name (volume);
-            add_place (sidebar, (is_external_volume (volume) ?
+            add_place (sidebar, (nautilus_volume_is_external (volume) ?
                                  NAUTILUS_SIDEBAR_ROW_EXTERNAL_MOUNT :
                                  NAUTILUS_SIDEBAR_ROW_INTERNAL_MOUNT),
                        NAUTILUS_SIDEBAR_SECTION_MOUNTS,

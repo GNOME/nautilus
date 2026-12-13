@@ -8,6 +8,7 @@
 
 #include <gio/gio.h>
 
+#include "nautilus-device.h"
 #include "nautilus-directory-private.h"
 #include "nautilus-file-private.h"
 #include "nautilus-file-utilities.h"
@@ -56,22 +57,7 @@ mountable_file_is_remote (NautilusFile *file)
 {
     g_autoptr (GIcon) icon = nautilus_file_get_gicon (file, NAUTILUS_FILE_ICON_FLAGS_NONE);
 
-    /* HACK: It would be nice to have a "mountable::remote" attribute or
-     * something like that. Until then, rely on icon name to guess. */
-    if (G_IS_THEMED_ICON (icon))
-    {
-        const gchar * const *names = g_themed_icon_get_names (G_THEMED_ICON (icon));
-
-        for (gsize i = 0; names[i] != NULL; i++)
-        {
-            if (strstr (names[i], "network") || strstr (names[i], "remote"))
-            {
-                return TRUE;
-            }
-        }
-    }
-
-    return FALSE;
+    return nautilus_device_icon_is_network (icon);
 }
 
 static GList *
