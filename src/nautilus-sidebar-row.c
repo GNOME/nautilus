@@ -37,9 +37,7 @@ struct _NautilusSidebarRow
     NautilusSidebarRowType place_type;
     char *uri;
     NautilusFile *file;
-    GDrive *drive;
-    GVolume *volume;
-    GMount *mount;
+    NautilusDevice device;
     GObject *cloud_provider_account;
     NautilusSidebar *sidebar;
     GtkWidget *revealer;
@@ -258,19 +256,19 @@ nautilus_sidebar_row_get_property (GObject    *object,
 
         case PROP_DRIVE:
         {
-            g_value_set_object (value, self->drive);
+            g_value_set_object (value, self->device.drive);
             break;
         }
 
         case PROP_VOLUME:
         {
-            g_value_set_object (value, self->volume);
+            g_value_set_object (value, self->device.volume);
             break;
         }
 
         case PROP_MOUNT:
         {
-            g_value_set_object (value, self->mount);
+            g_value_set_object (value, self->device.mount);
             break;
         }
 
@@ -407,19 +405,19 @@ nautilus_sidebar_row_set_property (GObject      *object,
 
         case PROP_DRIVE:
         {
-            g_set_object (&self->drive, g_value_get_object (value));
+            g_set_object (&self->device.drive, g_value_get_object (value));
             break;
         }
 
         case PROP_VOLUME:
         {
-            g_set_object (&self->volume, g_value_get_object (value));
+            g_set_object (&self->device.volume, g_value_get_object (value));
             break;
         }
 
         case PROP_MOUNT:
         {
-            g_set_object (&self->mount, g_value_get_object (value));
+            g_set_object (&self->device.mount, g_value_get_object (value));
             break;
         }
 
@@ -546,9 +544,9 @@ nautilus_sidebar_row_finalize (GObject *object)
     self->eject_tooltip = NULL;
     g_free (self->uri);
     self->uri = NULL;
-    g_clear_object (&self->drive);
-    g_clear_object (&self->volume);
-    g_clear_object (&self->mount);
+    g_clear_object (&self->device.drive);
+    g_clear_object (&self->device.volume);
+    g_clear_object (&self->device.mount);
 #ifdef HAVE_CLOUDPROVIDERS
     if (self->cloud_provider_account != NULL)
     {
@@ -764,9 +762,9 @@ nautilus_sidebar_row_clone (NautilusSidebarRow *self)
                          "section-type", self->section_type,
                          "place-type", self->place_type,
                          "uri", self->uri,
-                         "drive", self->drive,
-                         "volume", self->volume,
-                         "mount", self->mount,
+                         "drive", self->device.drive,
+                         "volume", self->device.volume,
+                         "mount", self->device.mount,
                          "cloud-provider-account", self->cloud_provider_account,
                          NULL);
 }
@@ -784,4 +782,10 @@ nautilus_sidebar_row_set_busy (NautilusSidebarRow *row,
     g_return_if_fail (NAUTILUS_IS_SIDEBAR_ROW (row));
 
     gtk_widget_set_visible (row->busy_spinner, is_busy);
+}
+
+const NautilusDevice *
+nautilus_sidebar_row_get_device (NautilusSidebarRow *self)
+{
+    return &self->device;
 }

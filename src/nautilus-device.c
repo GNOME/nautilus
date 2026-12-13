@@ -23,6 +23,42 @@ nautilus_device_add_drive_capabilities (NautilusDeviceCapabilities *caps,
     }
 }
 
+/* Note the difference between this function and
+ * nautilus_file_get_device_capabilities(): this function additionally checks
+ * g_drive_can_eject() and gates polling on removable media for sidebar rows,
+ * while nautilus_file_get_device_capabilities() intentionally keeps the files
+ * view's older behavior: eject comes from the file's mountable attributes or
+ * mount, and polling is not gated on media removability. */
+NautilusDeviceCapabilities
+nautilus_device_get_capabilities (const NautilusDevice *device)
+{
+    NautilusDeviceCapabilities caps = { 0 };
+    GDrive *drive = device->drive;
+    GVolume *volume = device->volume;
+    GMount *mount = device->mount;
+
+    if (drive != NULL)
+    {
+        caps.can_eject = g_drive_can_eject (drive);
+        nautilus_device_add_drive_capabilities (&caps, drive);
+        caps.can_poll_for_media &= g_drive_is_media_removable (drive);
+    }
+
+    if (volume != NULL)
+    {
+        caps.can_mount = mount == NULL && g_volume_can_mount (volume);
+        caps.can_eject |= g_volume_can_eject (volume);
+    }
+
+    if (mount != NULL)
+    {
+        caps.can_eject |= g_mount_can_eject (mount);
+        caps.can_unmount = g_mount_can_unmount (mount);
+    }
+
+    return caps;
+}
+
 NautilusDeviceActions
 nautilus_device_get_removal_action (const NautilusDeviceCapabilities *caps)
 {
