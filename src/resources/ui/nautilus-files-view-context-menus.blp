@@ -1,0 +1,328 @@
+using Gtk 4.0;
+
+menu background-menu {
+  item {
+    label: _("New _Folder…");
+    action: "view.new-folder";
+  }
+
+  submenu templates-submenu {
+    label: _("New _Document");
+    nautilus-menu-item: "templates-submenu";
+    show-in-mode: "browse";
+  }
+
+  item {
+    label: _("Open _With…");
+    action: "view.open-current-directory-with-other-application";
+    show-in-mode: "browse";
+  }
+
+  item {
+    label: _("Open in Consol_e");
+    action: "view.current-directory-console";
+    hidden-when: "action-disabled";
+  }
+
+  section {
+    item {
+      label: _("_Paste");
+      action: "view.paste";
+      show-in-mode: "browse";
+    }
+
+    item {
+      label: _("Paste as _Link");
+      action: "view.create-link";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      label: _("Select _All");
+      action: "view.select-all";
+    }
+  }
+
+  section {
+    item {
+      label: _("Empty _Trash…");
+      action: "view.empty-trash";
+      hidden-when: "action-disabled";
+    }
+  }
+
+  section background-extensions-section {}
+
+  section {
+    item {
+      label: _("P_roperties");
+      action: "view.current-directory-properties";
+      hidden-when: "action-disabled";
+    }
+  }
+}
+
+menu selection-menu {
+  section new-folder-with-selection-section {}
+
+  section open-with-application-section {
+    item {
+      label: _("_Extract");
+      action: "view.extract-here";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      label: _("E_xtract to…");
+      action: "view.extract-to";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      label: _("Open _With…");
+      action: "view.open-with-other-application";
+      hidden-when: "action-disabled";
+      nautilus-menu-item: "open_with_in_main_menu";
+    }
+
+    item {
+      label: _("_Run as a Program");
+      action: "view.run-in-terminal";
+      hidden-when: "action-disabled";
+    }
+
+    submenu {
+      label: _("_Open");
+      nautilus-menu-item: "open_in_view_submenu";
+      show-in-mode: "browse";
+
+      section {
+        item {
+          label: _("Open");
+          action: "view.open-with-default-application";
+          hidden-when: "action-disabled";
+        }
+
+        item {
+          label: _("Open in New _Tab");
+          action: "view.open-item-new-tab";
+          hidden-when: "action-disabled";
+        }
+
+        item {
+          label: _("Open in New _Window");
+          action: "view.open-item-new-window";
+          hidden-when: "action-disabled";
+        }
+      }
+
+      section {
+        item {
+          label: _("Open _With…");
+          action: "view.open-with-other-application";
+          hidden-when: "action-disabled";
+        }
+
+        item {
+          label: _("Open in Consol_e");
+          action: "view.console";
+          hidden-when: "action-disabled";
+        }
+      }
+    }
+
+    item {
+      label: _("_Open Item Location");
+      action: "view.open-item-location";
+      hidden-when: "action-disabled";
+    }
+
+    submenu {
+      show-in-mode: "browse";
+      show-in-view: "normal";
+      label: _("_Scripts");
+      nautilus-menu-item: "scripts-submenu";
+
+      section scripts-submenu-section {}
+
+      section {
+        item {
+          label: _("_Open Scripts Folder");
+          action: "view.open-scripts-folder";
+          hidden-when: "action-disabled";
+        }
+      }
+    }
+  }
+
+  section drive-section {
+    item {
+      label: _("_Mount");
+      action: "view.mount-volume";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      label: _("_Unmount");
+      action: "view.unmount-volume";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      label: _("_Eject");
+      action: "view.eject-volume";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      label: _("_Start");
+      action: "view.start-volume";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      label: _("_Stop");
+      action: "view.stop-volume";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      label: _("_Detect Media");
+      action: "view.detect-media";
+      hidden-when: "action-disabled";
+    }
+  }
+
+  section move-copy-section {
+    show-in-mode: "browse";
+    show-in-view: "normal";
+
+    item {
+      label: _("Cu_t");
+      action: "view.cut";
+    }
+
+    item {
+      label: _("_Copy");
+      action: "view.copy";
+    }
+
+    item {
+      label: _("Move to…");
+      action: "view.move-to";
+    }
+
+    item {
+      label: _("Copy to…");
+      action: "view.copy-to";
+    }
+  }
+
+  section file-actions-section {
+    show-in-view: "normal";
+
+    item {
+      label: _("Rena_me…");
+      action: "view.rename";
+    }
+
+    item {
+      label: _("_Paste Into Folder");
+      action: "view.paste-into";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      label: _("Create _Link");
+      action: "view.create-link-in-place";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      label: _("C_ompress…");
+      action: "view.compress";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      label: _("Set as Background…");
+      action: "view.set-as-wallpaper";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      /* Translators: This is the transitive verb meaning 'to send via email' (e.g. 'email this document to Angela). */
+      label: _("Email…");
+      action: "view.send-email";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      label: _("Mo_ve to Trash");
+      action: "view.move-to-trash";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      label: _("_Delete From Trash…");
+      action: "view.delete-from-trash";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      label: _("_Delete Permanently…");
+      action: "view.delete-permanently-menu-item";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      label: _("_Delete Permanently…");
+      action: "view.permanent-delete-permanently-menu-item";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      label: _("Restore From Tras_h");
+      action: "view.restore-from-trash";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      label: _("_Remove From Recent");
+      action: "view.remove-from-recent";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      /* Translators: Unmarks a file as starred (starred) */
+      label: _("Unstar");
+      action: "view.unstar";
+      hidden-when: "action-disabled";
+    }
+  }
+
+  section network-view-section {
+    show-in-view: "network";
+
+    item {
+      label: _("_Copy Address");
+      action: "view.copy-network-address";
+    }
+
+    item {
+      label: _("_Remove");
+      action: "view.remove-recent-server";
+      hidden-when: "action-disabled";
+    }
+  }
+
+  section selection-extensions-section {}
+
+  section {
+    item {
+      label: _("P_roperties");
+      action: "view.properties";
+      hidden-when: "action-disabled";
+    }
+  }
+}

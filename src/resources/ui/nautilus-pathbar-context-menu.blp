@@ -1,0 +1,130 @@
+using Gtk 4.0;
+
+menu button-menu {
+  item {
+    label: _("Open in New _Window");
+    action: "pathbar.open-item-new-window";
+  }
+
+  item {
+    label: _("Open in New _Tab");
+    action: "pathbar.open-item-new-tab";
+  }
+
+  item {
+    label: _("_Properties");
+    action: "pathbar.properties";
+  }
+}
+
+menu current-view-menu {
+  item {
+    label: _("New _Folder…");
+    action: "view.new-folder";
+    accel: "<shift><control>n";
+  }
+
+  submenu templates-submenu {
+    label: _("New _Document");
+    nautilus-menu-item: "templates-submenu";
+  }
+
+  item {
+    label: _("Open _With…");
+    action: "view.open-current-directory-with-other-application";
+  }
+
+  item {
+    label: _("Open in Consol_e");
+    action: "view.current-directory-console";
+    hidden-when: "action-disabled";
+  }
+
+  section {
+    item {
+      label: _("R_eload");
+      action: "slot.reload";
+      hidden-when: "action-disabled";
+      accel: "F5";
+    }
+
+    item {
+      label: _("St_op");
+      action: "slot.stop";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      label: _("Add to _Bookmarks");
+      action: "slot.bookmark-current-directory";
+      hidden-when: "action-disabled";
+      accel: "<control>d";
+    }
+
+    item {
+      label: _("Remove from _Bookmarks");
+      action: "slot.unbookmark-current-directory";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      label: _("_Star Folder");
+      action: "slot.star-current-directory";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      label: _("_Unstar Folder");
+      action: "slot.unstar-current-directory";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      label: _("_Copy Location");
+      action: "view.copy-current-location";
+    }
+
+    item {
+      label: _("_Open in File Manager");
+      action: "view.open-current-directory-with-files";
+      hidden-when: "action-disabled";
+    }
+  }
+
+  section {
+    item {
+      label: _("_Paste");
+      action: "view.paste";
+    }
+
+    item {
+      label: _("Paste as Lin_k");
+      action: "view.create-link";
+      hidden-when: "action-disabled";
+    }
+
+    item {
+      label: _("Select _All");
+      action: "view.select-all";
+    }
+  }
+
+  section background-extensions-section {}
+
+  section {
+    item {
+      label: _("Empty _Trash…");
+      action: "view.empty-trash";
+      hidden-when: "action-disabled";
+    }
+  }
+
+  section {
+    item {
+      label: _("P_roperties");
+      action: "view.current-directory-properties";
+      accel: "<alt>Return";
+      hidden-when: "action-disabled";
+    }
+  }
+}
