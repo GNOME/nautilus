@@ -6656,7 +6656,6 @@ static const GActionEntry view_entries[] =
     { .name = "copy-current-location", .activate = action_copy_current_location },
     { .name = "paste_accel", .activate = action_paste_files_accel },
     { .name = "create-link", .activate = action_create_links },
-    { .name = "create-link-shortcut", .activate = action_create_links },
     /* Selection menu */
     { .name = "new-folder-with-selection", .activate = action_new_folder_with_selection },
     { .name = "open-scripts-folder", .activate = action_open_scripts_folder },
@@ -6673,7 +6672,6 @@ static const GActionEntry view_entries[] =
     { .name = "cut", .activate = action_cut},
     { .name = "copy", .activate = action_copy},
     { .name = "create-link-in-place", .activate = action_create_links_in_place },
-    { .name = "create-link-in-place-shortcut", .activate = action_create_links_in_place },
     { .name = "move-to", .activate = action_move_to},
     { .name = "copy-to", .activate = action_copy_to},
     { .name = "move-to-trash", .activate = action_move_to_trash},
@@ -6766,17 +6764,10 @@ view_set_link_action_enabled (NautilusFilesView *self,
                        !showing_starred_directory (self) &&
                        !showing_trash_directory (self) &&
                        !nautilus_files_view_is_read_only (self);
-    gboolean settings_show_create_link =
-        g_settings_get_boolean (nautilus_preferences, NAUTILUS_PREFERENCES_SHOW_CREATE_LINK);
 
     files_action_set_enabled (self, "create-link",
                               mode == NAUTILUS_MODE_BROWSE &&
-                              enabled &&
-                              settings_show_create_link);
-    files_action_set_enabled (self, "create-link-shortcut",
-                              mode == NAUTILUS_MODE_BROWSE &&
-                              enabled &&
-                              !settings_show_create_link);
+                              enabled);
 }
 
 static void
@@ -7079,7 +7070,6 @@ nautilus_files_view_update_actions_state (NautilusFilesView *self)
     gboolean show_stop;
     gboolean show_detect_media;
     gboolean settings_show_delete_permanently;
-    gboolean settings_show_create_link;
     GDriveStartStopType start_stop_type;
     g_autoptr (GFile) current_location = NULL;
     gboolean can_star_current_directory;
@@ -7118,8 +7108,6 @@ nautilus_files_view_update_actions_state (NautilusFilesView *self)
     handles_all_files_to_extract = nautilus_handles_all_files_to_extract (selection);
     settings_show_delete_permanently = g_settings_get_boolean (nautilus_preferences,
                                                                NAUTILUS_PREFERENCES_SHOW_DELETE_PERMANENTLY);
-    settings_show_create_link = g_settings_get_boolean (nautilus_preferences,
-                                                        NAUTILUS_PREFERENCES_SHOW_CREATE_LINK);
 
     app_info_mailto = g_app_info_get_default_for_uri_scheme ("mailto");
 
@@ -7245,13 +7233,7 @@ nautilus_files_view_update_actions_state (NautilusFilesView *self)
     files_action_set_enabled (self, "create-link-in-place",
                               mode == NAUTILUS_MODE_BROWSE &&
                               can_copy_files &&
-                              can_create_files &&
-                              settings_show_create_link);
-    files_action_set_enabled (self, "create-link-in-place-shortcut",
-                              mode == NAUTILUS_MODE_BROWSE &&
-                              can_copy_files &&
-                              can_create_files &&
-                              !settings_show_create_link);
+                              can_create_files);
     files_action_set_enabled (self, "send-email",
                               mode == NAUTILUS_MODE_BROWSE &&
                               app_info_mailto != NULL);
@@ -9081,9 +9063,7 @@ nautilus_files_view_class_init (NautilusFilesViewClass *klass)
     gtk_widget_class_add_binding_action (widget_class, GDK_KEY_a, GDK_CONTROL_MASK, "view.select-all", NULL);
     gtk_widget_class_add_binding_action (widget_class, GDK_KEY_i, GDK_CONTROL_MASK | GDK_SHIFT_MASK, "view.invert-selection", NULL);
     gtk_widget_class_add_binding_action (widget_class, GDK_KEY_m, GDK_CONTROL_MASK, "view.create-link", NULL);
-    gtk_widget_class_add_binding_action (widget_class, GDK_KEY_m, GDK_CONTROL_MASK, "view.create-link-shortcut", NULL);
     gtk_widget_class_add_binding_action (widget_class, GDK_KEY_m, GDK_CONTROL_MASK | GDK_SHIFT_MASK, "view.create-link-in-place", NULL);
-    gtk_widget_class_add_binding_action (widget_class, GDK_KEY_m, GDK_CONTROL_MASK | GDK_SHIFT_MASK, "view.create-link-in-place-shortcut", NULL);
     gtk_widget_class_add_binding_action (widget_class, GDK_KEY_Return, GDK_CONTROL_MASK, "view.open-item-new-tab", NULL);
     gtk_widget_class_add_binding_action (widget_class, GDK_KEY_Return, GDK_SHIFT_MASK, "view.open-item-new-window", NULL);
     gtk_widget_class_add_binding_action (widget_class, GDK_KEY_o, GDK_CONTROL_MASK | GDK_ALT_MASK, "view.open-item-location", NULL);

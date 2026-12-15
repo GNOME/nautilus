@@ -235,12 +235,6 @@ menu selection-menu {
     }
 
     item {
-      label: _("Create _Link");
-      action: "view.create-link-in-place";
-      hidden-when: "action-disabled";
-    }
-
-    item {
       label: _("C_ompress…");
       action: "view.compress";
       hidden-when: "action-disabled";
@@ -302,6 +296,12 @@ menu selection-menu {
         item {
           label: _("Copy to…");
           action: "view.copy-to";
+        }
+
+        item {
+          label: _("Create _Link");
+          action: "view.create-link-in-place";
+          hidden-when: "action-disabled";
         }
       }
 
