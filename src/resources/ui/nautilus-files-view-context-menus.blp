@@ -220,21 +220,6 @@ menu selection-menu {
     }
   }
 
-  section move-copy-section {
-    show-in-mode: "browse";
-    show-in-view: "normal";
-
-    item {
-      label: _("Move to…");
-      action: "view.move-to";
-    }
-
-    item {
-      label: _("Copy to…");
-      action: "view.copy-to";
-    }
-  }
-
   section file-actions-section {
     show-in-view: "normal";
 
@@ -264,13 +249,6 @@ menu selection-menu {
     item {
       label: _("Set as Background…");
       action: "view.set-as-wallpaper";
-      hidden-when: "action-disabled";
-    }
-
-    item {
-      /* Translators: This is the transitive verb meaning 'to send via email' (e.g. 'email this document to Angela). */
-      label: _("Email…");
-      action: "view.send-email";
       hidden-when: "action-disabled";
     }
 
@@ -309,6 +287,32 @@ menu selection-menu {
       label: _("Unstar");
       action: "view.unstar";
       hidden-when: "action-disabled";
+    }
+
+    submenu {
+      label: _("_More");
+      show-in-mode: "browse";
+
+      section {
+        item {
+          label: _("Move to…");
+          action: "view.move-to";
+        }
+
+        item {
+          label: _("Copy to…");
+          action: "view.copy-to";
+        }
+      }
+
+      section {
+        item {
+          /* Translators: This is the transitive verb meaning 'to send via email' (e.g. 'email this document to Angela). */
+          label: _("Email…");
+          action: "view.send-email";
+          hidden-when: "action-disabled";
+        }
+      }
     }
   }
 
