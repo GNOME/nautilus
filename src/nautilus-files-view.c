@@ -6685,10 +6685,8 @@ static const GActionEntry view_entries[] =
      * shortcut. */
     { .name = "delete-permanently-shortcut", .activate = action_delete },
     { .name = "delete-permanently-menu-item", .activate = action_delete },
-    /* This is only shown when the setting to show always delete permanently
-     * is set and when the common use cases for delete permanently which uses
-     * Delete as a shortcut are not needed. For instance this will be only
-     * present when the setting is true and when it can trash files */
+    /* This is only shown when files can also be trashed. If deleting permanently
+     * is the only option, delete-permanently-menu-item is used */
     { .name = "permanent-delete-permanently-menu-item", .activate = action_delete },
     { .name = "remove-from-recent", .activate = action_remove_from_recent },
     { .name = "restore-from-trash", .activate = action_restore_from_trash},
@@ -7069,7 +7067,6 @@ nautilus_files_view_update_actions_state (NautilusFilesView *self)
     gboolean show_start;
     gboolean show_stop;
     gboolean show_detect_media;
-    gboolean settings_show_delete_permanently;
     GDriveStartStopType start_stop_type;
     g_autoptr (GFile) current_location = NULL;
     gboolean can_star_current_directory;
@@ -7106,8 +7103,6 @@ nautilus_files_view_update_actions_state (NautilusFilesView *self)
                         can_extract_all (selection);
     can_extract_here = nautilus_files_view_supports_extract_here (self);
     handles_all_files_to_extract = nautilus_handles_all_files_to_extract (selection);
-    settings_show_delete_permanently = g_settings_get_boolean (nautilus_preferences,
-                                                               NAUTILUS_PREFERENCES_SHOW_DELETE_PERMANENTLY);
 
     app_info_mailto = g_app_info_get_default_for_uri_scheme ("mailto");
 
@@ -7215,7 +7210,6 @@ nautilus_files_view_update_actions_state (NautilusFilesView *self)
     files_action_set_enabled (self, "permanent-delete-permanently-menu-item",
                               mode == NAUTILUS_MODE_BROWSE &&
                               can_delete_files && can_trash_files &&
-                              settings_show_delete_permanently &&
                               !selection_all_in_trash && !selection_contains_recent &&
                               !selection_contains_starred);
 
@@ -9041,7 +9035,6 @@ nautilus_files_view_class_init (NautilusFilesViewClass *klass)
      * enabled one will be activated.
      */
     gtk_widget_class_add_binding_action (widget_class, GDK_KEY_Delete, GDK_SHIFT_MASK, "view.delete-permanently-shortcut", NULL);
-    gtk_widget_class_add_binding_action (widget_class, GDK_KEY_Delete, GDK_SHIFT_MASK, "view.permanent-delete-permanently-menu-item", NULL);
     gtk_widget_class_add_binding_action (widget_class, GDK_KEY_Delete, GDK_NO_MODIFIER_MASK, "view.move-to-trash", NULL);
     gtk_widget_class_add_binding_action (widget_class, GDK_KEY_Delete, GDK_NO_MODIFIER_MASK, "view.delete-from-trash", NULL);
     /* When trash is not available, allow the "Delete" keys to delete permanently, that is, when

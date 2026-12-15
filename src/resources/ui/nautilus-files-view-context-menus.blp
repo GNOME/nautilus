@@ -259,12 +259,6 @@ menu selection-menu {
     }
 
     item {
-      label: _("_Delete Permanently…");
-      action: "view.permanent-delete-permanently-menu-item";
-      hidden-when: "action-disabled";
-    }
-
-    item {
       label: _("Restore From Tras_h");
       action: "view.restore-from-trash";
       hidden-when: "action-disabled";
@@ -310,6 +304,14 @@ menu selection-menu {
           /* Translators: This is the transitive verb meaning 'to send via email' (e.g. 'email this document to Angela). */
           label: _("Email…");
           action: "view.send-email";
+          hidden-when: "action-disabled";
+        }
+      }
+
+      section {
+        item {
+          label: _("_Delete Permanently…");
+          action: "view.permanent-delete-permanently-menu-item";
           hidden-when: "action-disabled";
         }
       }
