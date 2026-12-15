@@ -7848,6 +7848,7 @@ nautilus_files_view_pop_up_selection_context_menu (NautilusFilesView *self,
      * closed because it wouldn't activate the actions then. */
     g_clear_pointer (&self->selection_menu, gtk_widget_unparent);
     self->selection_menu = gtk_popover_menu_new_from_model (NULL);
+    gtk_widget_add_css_class (self->selection_menu, "nautilus-flat-buttons");
 
     /* There's something related to NautilusFilesView that isn't grabbing the
      * focus back when the popover is closed. Let's force it as a workaround. */
