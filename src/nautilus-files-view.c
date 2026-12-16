@@ -559,7 +559,7 @@ get_directory_sort_by (NautilusFile *file,
 
     *reversed = nautilus_file_get_boolean_metadata (file,
                                                     NAUTILUS_METADATA_KEY_ICON_VIEW_SORT_REVERSED,
-                                                    FALSE);
+                                                    *reversed);
 
     const char *folder_sort_key =
         nautilus_file_get_metadata (file, NAUTILUS_METADATA_KEY_ICON_VIEW_SORT_BY);
