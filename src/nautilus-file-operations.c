@@ -5670,23 +5670,59 @@ report_preparing_link_progress (CopyMoveJob *link_job,
                                 int          total,
                                 int          left)
 {
-    CommonJob *job;
-    g_autofree gchar *basename = NULL;
+    CommonJob *job = (CommonJob *) link_job;
+    int files_done = total - left;
+    g_autofree char *details = NULL;
 
-    job = (CommonJob *) link_job;
-    basename = get_basename (link_job->destination);
-    nautilus_progress_info_take_status (job->progress,
-                                        g_strdup_printf (_("Creating links in “%s”"),
-                                                         basename),
-                                        g_strdup (_("Creating links")));
+    if (total == 1)
+    {
+        g_autofree gchar *basename = get_basename (link_job->files->data);
+        char *status, *short_status;
 
-    nautilus_progress_info_take_details (job->progress,
-                                         g_strdup_printf (ngettext ("Making link to %'d file",
-                                                                    "Making links to %'d files",
-                                                                    left),
-                                                          left));
+        if (left == 0)
+        {
+            status = g_strdup_printf (_("Created a link to “%s”"), basename);
+            short_status = g_strdup (_("Created a link"));
+        }
+        else
+        {
+            status = g_strdup_printf (_("Creating a link to “%s”"), basename);
+            short_status = g_strdup (_("Creating a link"));
+        }
 
-    nautilus_progress_info_set_progress (job->progress, total - left, total);
+        nautilus_progress_info_take_status (job->progress, status, short_status);
+    }
+    else
+    {
+        char *status;
+
+        if (left == 0)
+        {
+            status = g_strdup_printf (ngettext ("Created %'d link",
+                                                "Created %'d links",
+                                                total),
+                                      total);
+        }
+        else
+        {
+            status = g_strdup_printf (ngettext ("Creating %'d link",
+                                                "Creating %'d links",
+                                                total),
+                                      total);
+        }
+
+        nautilus_progress_info_take_status (job->progress, status, NULL);
+    }
+
+    /* To translators: %'d is the number of files completed for the operation,
+     * so it will be something like 2/14. */
+    details = g_strdup_printf (_("%'d / %'d"), files_done, total);
+    nautilus_progress_info_take_details (job->progress, g_steal_pointer (&details));
+
+    if (total != 0)
+    {
+        nautilus_progress_info_set_progress (job->progress, files_done, total);
+    }
 }
 
 static char *
