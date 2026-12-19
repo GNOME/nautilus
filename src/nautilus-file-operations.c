@@ -5686,7 +5686,7 @@ report_preparing_link_progress (CopyMoveJob *link_job,
                                                                     left),
                                                           left));
 
-    nautilus_progress_info_set_progress (job->progress, left, total);
+    nautilus_progress_info_set_progress (job->progress, total - left, total);
 }
 
 static char *
