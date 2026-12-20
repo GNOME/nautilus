@@ -167,9 +167,17 @@ nautilus_progress_paintable_dispose (GObject *object)
     NautilusProgressPaintable *self = NAUTILUS_PROGRESS_PAINTABLE (object);
 
     g_clear_pointer (&self->icon_name, g_free);
+
+    if (self->done_animation != NULL)
+    {
+        /* AdwAnimation holds a reference to itself while playing, so we need
+         * to reset it, not just unref */
+        adw_animation_reset (self->done_animation);
+        g_clear_object (&self->done_animation);
+    }
+
     g_clear_object (&self->widget);
     g_clear_object (&self->check_paintable);
-    g_clear_object (&self->done_animation);
 
     G_OBJECT_CLASS (nautilus_progress_paintable_parent_class)->dispose (object);
 }
