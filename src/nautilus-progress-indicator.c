@@ -206,8 +206,15 @@ get_paintable (GtkListItem          *listitem,
     GdkPaintable *paintable = nautilus_progress_paintable_new (image);
 
     g_object_bind_property (info, "icon-name", paintable, "icon-name", G_BINDING_SYNC_CREATE);
-    g_signal_connect_object (info, "finished", G_CALLBACK (nautilus_progress_paintable_animate_done),
-                             paintable, G_CONNECT_SWAPPED);
+    if (nautilus_progress_info_get_is_finished (info))
+    {
+        nautilus_progress_paintable_animate_done (NAUTILUS_PROGRESS_PAINTABLE (paintable));
+    }
+    else
+    {
+        g_signal_connect_object (info, "finished", G_CALLBACK (nautilus_progress_paintable_animate_done),
+                                 paintable, G_CONNECT_SWAPPED);
+    }
 
     g_object_bind_property (info, "progress", paintable, "progress", G_BINDING_SYNC_CREATE);
 
