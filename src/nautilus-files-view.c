@@ -765,11 +765,16 @@ nautilus_files_view_call_set_selection (NautilusFilesView       *self,
         return;
     }
 
-    g_autoptr (NautilusFileList) files_to_find = g_list_copy (selection);
+    g_autoptr (GHashTable) files_to_find = g_hash_table_new (NULL, NULL);
     g_autoptr (GtkBitset) update_set = NULL;
     g_autoptr (GtkBitset) new_selection_set = NULL;
     g_autoptr (GtkBitset) old_selection_set = NULL;
     guint n_items;
+
+    for (GList *l = selection; l != NULL; l = l->next)
+    {
+        g_hash_table_add (files_to_find, l->data);
+    }
 
     old_selection_set = gtk_selection_model_get_selection (GTK_SELECTION_MODEL (self->model));
     /* We aren't allowed to modify the actual selection bitset */
@@ -782,15 +787,12 @@ nautilus_files_view_call_set_selection (NautilusFilesView       *self,
     {
         g_autoptr (NautilusViewItem) item = get_view_item (G_LIST_MODEL (self->model), position);
 
-        GList *link = g_list_find (files_to_find, nautilus_view_item_get_file (item));
-        if (link != NULL)
+        if (g_hash_table_remove (files_to_find, nautilus_view_item_get_file (item)))
         {
             /* Found item to select */
             gtk_bitset_add (new_selection_set, position);
 
-            /* Remove found file from the list of files yet to find. */
-            files_to_find = g_list_delete_link (files_to_find, link);
-            if (files_to_find == NULL)
+            if (g_hash_table_size (files_to_find) == 0)
             {
                 /* We've matched everything. */
                 break;
