@@ -2973,14 +2973,18 @@ query_info_callback (GObject      *source_object,
         nautilus_file_clear_info (get_info_file);
         get_info_file->details->get_info_failed = TRUE;
         get_info_file->details->get_info_error = error;
+
+        nautilus_file_changed (get_info_file);
     }
     else
     {
-        nautilus_file_update_info (get_info_file, info);
+        if (nautilus_file_update_info (get_info_file, info))
+        {
+            nautilus_file_changed (get_info_file);
+        }
         g_object_unref (info);
     }
 
-    nautilus_file_changed (get_info_file);
     nautilus_file_unref (get_info_file);
 
     async_job_end (directory, "file info");
