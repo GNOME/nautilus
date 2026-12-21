@@ -1,6 +1,8 @@
 test_env = [
   'GTK_A11Y=none',
   'GSK_DEBUG=fallback',
+  # Portals are not reliable in test sandboxes, warnings about it are fatal under GTest
+  'GDK_DEBUG=no-portals',
   'GSETTINGS_BACKEND=memory',
   'GSETTINGS_SCHEMA_DIR=@0@'.format(
     join_paths(meson.project_build_root(), 'data'),
