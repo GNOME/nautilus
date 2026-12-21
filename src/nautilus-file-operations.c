@@ -6822,6 +6822,8 @@ clipboard_image_received_callback (GObject      *source_object,
     g_task_run_in_thread (task, save_image_thread_func);
 }
 
+#define ACTIVE_RENAME_TAG "nautilus_file_rename_job"
+
 static void
 finish_rename (RenameJob *job,
                gboolean   stop_timer);
@@ -6832,6 +6834,11 @@ rename_task_done (GObject      *source_object,
                   gpointer      user_data)
 {
     RenameJob *job = user_data;
+
+    if (g_object_get_data (G_OBJECT (job->file), ACTIVE_RENAME_TAG) == job)
+    {
+        g_object_set_data (G_OBJECT (job->file), ACTIVE_RENAME_TAG, NULL);
+    }
 
     if (job->done_callback)
     {
@@ -6897,10 +6904,22 @@ finish_rename (RenameJob *job,
                gboolean   stop_timer)
 {
     /* Cancel both the rename and the timed wait. */
-    nautilus_file_cancel (job->file, rename_callback, NULL);
+    nautilus_file_cancel (job->file, rename_callback, job);
     if (stop_timer)
     {
         nautilus_ui_timed_wait_stop (cancel_rename_callback, job);
+    }
+}
+
+static void
+cancel_active_rename (NautilusFile *file)
+{
+    RenameJob *active_job = g_object_steal_data (G_OBJECT (file),
+                                                 ACTIVE_RENAME_TAG);
+
+    if (active_job != NULL)
+    {
+        finish_rename (active_job, TRUE);
     }
 }
 
@@ -6929,7 +6948,11 @@ nautilus_file_operations_rename (GFile                          *location,
     job->done_callback = done_callback;
     job->done_callback_data = done_callback_data;
 
-    finish_rename (job, TRUE);
+    /* Stop any earlier rename that's already in progress. */
+    cancel_active_rename (file);
+    /* TODO: Rework this in the future to either not use object_set_data or not
+     *  cancel a rename. */
+    g_object_set_data (G_OBJECT (file), ACTIVE_RENAME_TAG, job);
 
     /* Start the timed wait to cancel the rename. */
     wait_message = g_strdup_printf (_("Renaming “%s” to “%s”."),
