@@ -4178,7 +4178,7 @@ copy_move_directory (CopyMoveJob   *copy_job,
                                               details,
                                               source_info->num_files,
                                               source_info->num_files > transfer_info->num_files);
-            *skipped_file = !skip;
+            *skipped_file = skip;
         }
     }
 
