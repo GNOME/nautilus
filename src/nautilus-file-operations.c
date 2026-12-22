@@ -4137,7 +4137,11 @@ copy_move_directory (CopyMoveJob   *copy_job,
         break;
     }
 
-    if (undo_info != NULL)
+    if (job_aborted (job))
+    {
+        g_clear_object (&undo_info);
+    }
+    else if (undo_info != NULL)
     {
         job->undo_info = undo_info;
     }
