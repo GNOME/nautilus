@@ -2846,6 +2846,7 @@ verify_destination (CommonJob   *job,
 
         if (dest_fs_id)
         {
+            g_free (*dest_fs_id);
             *dest_fs_id =
                 g_strdup (g_file_info_get_attribute_string (info,
                                                             G_FILE_ATTRIBUTE_ID_FILESYSTEM));
