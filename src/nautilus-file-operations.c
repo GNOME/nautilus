@@ -55,8 +55,27 @@
 #include <gdk/wayland/gdkwayland.h>
 #endif
 
+typedef enum
+{
+    OP_KIND_COPY,
+    OP_KIND_DUPLICATE,
+    OP_KIND_MOVE,
+    OP_KIND_DELETE,
+    OP_KIND_TRASH,
+    OP_KIND_EMPTY_TRASH,
+    OP_KIND_LINK,
+    OP_KIND_CREATE_FOLDER,
+    OP_KIND_CREATE_FILE,
+    OP_KIND_RENAME,
+    OP_KIND_SET_PERMISSIONS,
+    OP_KIND_SAVE_IMAGE,
+    OP_KIND_EXTRACT,
+    OP_KIND_COMPRESS,
+} OpKind;
+
 typedef struct
 {
+    OpKind op;
     GTimer *time;
     GtkWindow *parent_window;
     NautilusFileOperationsDBusData *dbus_data;
@@ -77,7 +96,6 @@ typedef struct
 typedef struct
 {
     CommonJob common;
-    gboolean is_move;
     GList *files;
     GFile *destination;
     GHashTable *debuting_files;
@@ -89,7 +107,6 @@ typedef struct
 {
     CommonJob common;
     GList *files;
-    gboolean try_trash;
     gboolean user_cancel;
     NautilusDeleteCallback done_callback;
     gpointer done_callback_data;
@@ -100,11 +117,9 @@ typedef struct
     CommonJob common;
     GFile *dest_dir;
     char *filename;
-    gboolean make_dir;
     GFile *src;
     void *src_data;
     int length;
-    gboolean new_mtime;
     GFile *created_file;
     NautilusCreateCallback done_callback;
     gpointer done_callback_data;
@@ -141,15 +156,6 @@ typedef struct
     guint32 dir_mask;
 } SetPermissionsJob;
 
-typedef enum
-{
-    OP_KIND_COPY,
-    OP_KIND_MOVE,
-    OP_KIND_DELETE,
-    OP_KIND_TRASH,
-    OP_KIND_COMPRESS
-} OpKind;
-
 typedef struct
 {
     int num_files_children;
@@ -162,7 +168,6 @@ typedef struct
     goffset num_bytes;
     goffset largest_file_bytes;
     int num_files_since_progress;
-    OpKind op;
     GHashTable *scanned_dirs_info;
 } SourceInfo;
 
@@ -260,8 +265,7 @@ G_DEFINE_AUTO_CLEANUP_CLEAR_FUNC (SourceInfo, source_info_clear)
 
 static void scan_sources (GList      *files,
                           SourceInfo *source_info,
-                          CommonJob  *job,
-                          OpKind      kind);
+                          CommonJob  *job);
 
 static void
 abort_job (CommonJob *job);
@@ -485,16 +489,18 @@ get_truncated_parse_name (GFile *file)
     return g_utf8_truncate_middle (parse_name, MAXIMUM_DISPLAYED_FILE_NAME_LENGTH);
 }
 
-#define op_job_new(__type, parent_window, dbus_data) ((__type *) (init_common (sizeof (__type), parent_window, dbus_data)))
+#define op_job_new(__type, op, parent_window, dbus_data) ((__type *) (init_common (sizeof (__type), op, parent_window, dbus_data)))
 
 static gpointer
 init_common (gsize                           job_size,
+             OpKind                          op,
              GtkWindow                      *parent_window,
              NautilusFileOperationsDBusData *dbus_data)
 {
     CommonJob *common;
 
     common = g_malloc0 (job_size);
+    common->op = op;
 
     if (parent_window)
     {
@@ -1033,19 +1039,20 @@ confirm_delete_directly (CommonJob *job,
 static void
 report_delete_trash_progress (CommonJob    *job,
                               SourceInfo   *source_info,
-                              TransferInfo *transfer_info,
-                              gboolean      is_trash)
+                              TransferInfo *transfer_info)
 {
     int files_left;
     double elapsed, transfer_rate;
     int remaining_time;
     gint64 now;
     char *details;
+    gboolean is_trash;
     gboolean is_clear_action;
     char *status;
     DeleteJob *delete_job;
 
     delete_job = (DeleteJob *) job;
+    is_trash = job->op == OP_KIND_TRASH;
     now = g_get_monotonic_time ();
     files_left = source_info->num_files - transfer_info->num_files;
 
@@ -1353,7 +1360,7 @@ file_deleted_callback (GFile    *file,
     if (error == NULL)
     {
         nautilus_file_changes_queue_file_removed (file);
-        report_delete_trash_progress (data->job, data->source_info, data->transfer_info, FALSE);
+        report_delete_trash_progress (data->job, data->source_info, data->transfer_info);
 
         return;
     }
@@ -1417,10 +1424,9 @@ delete_files (CommonJob *job,
         return;
     }
 
-    scan_sources (files,
-                  &source_info,
-                  job,
-                  OP_KIND_DELETE);
+    /* Possibly change the operation type */
+    job->op = OP_KIND_DELETE;
+    scan_sources (files, &source_info, job);
     if (job_aborted (job))
     {
         return;
@@ -1428,7 +1434,7 @@ delete_files (CommonJob *job,
 
     g_timer_start (job->time);
 
-    report_delete_trash_progress (job, &source_info, &transfer_info, FALSE);
+    report_delete_trash_progress (job, &source_info, &transfer_info);
 
     data.job = job;
     data.source_info = &source_info;
@@ -1489,7 +1495,7 @@ trash_file (CommonJob     *job,
             nautilus_file_undo_info_trash_add_file (NAUTILUS_FILE_UNDO_INFO_TRASH (job->undo_info), file);
         }
 
-        report_delete_trash_progress (job, source_info, transfer_info, TRUE);
+        report_delete_trash_progress (job, source_info, transfer_info);
         return TRUE;
     }
 
@@ -1638,10 +1644,9 @@ trash_files (CommonJob *job,
         return;
     }
 
-    scan_sources (files,
-                  &source_info,
-                  job,
-                  OP_KIND_TRASH);
+    /* Possibly change the operation type */
+    job->op = OP_KIND_TRASH;
+    scan_sources (files, &source_info, job);
     if (job_aborted (job))
     {
         return;
@@ -1649,7 +1654,7 @@ trash_files (CommonJob *job,
 
     g_timer_start (job->time);
 
-    report_delete_trash_progress (job, &source_info, &transfer_info, TRUE);
+    report_delete_trash_progress (job, &source_info, &transfer_info);
 
     to_delete = NULL;
     for (l = files;
@@ -1664,7 +1669,7 @@ trash_files (CommonJob *job,
         {
             (*files_skipped)++;
             source_info_remove_file_from_count (file, job, &source_info);
-            report_delete_trash_progress (job, &source_info, &transfer_info, TRUE);
+            report_delete_trash_progress (job, &source_info, &transfer_info);
         }
     }
 
@@ -1713,6 +1718,7 @@ trash_or_delete_internal (GTask        *task,
     GFile *file;
     gboolean confirmed;
     CommonJob *common;
+    gboolean try_trash = job->common.op == OP_KIND_TRASH;
     gboolean must_confirm_delete_in_trash;
     gboolean must_confirm_delete;
     guint files_skipped = 0;
@@ -1728,7 +1734,7 @@ trash_or_delete_internal (GTask        *task,
     {
         file = l->data;
 
-        if (job->try_trash &&
+        if (try_trash &&
             g_file_has_uri_scheme (file, SCHEME_TRASH))
         {
             must_confirm_delete_in_trash = TRUE;
@@ -1740,7 +1746,7 @@ trash_or_delete_internal (GTask        *task,
         }
         else
         {
-            if (job->try_trash)
+            if (try_trash)
             {
                 to_trash_files = g_list_prepend (to_trash_files, file);
             }
@@ -1798,9 +1804,11 @@ setup_delete_job (GList                          *files,
 {
     DeleteJob *job;
 
-    job = op_job_new (DeleteJob, parent_window, dbus_data);
+    job = op_job_new (DeleteJob,
+                      try_trash ? OP_KIND_TRASH : OP_KIND_DELETE,
+                      parent_window,
+                      dbus_data);
     job->files = g_list_copy_deep (files, (GCopyFunc) g_object_ref, NULL);
-    job->try_trash = try_trash;
     job->user_cancel = FALSE;
     job->done_callback = done_callback;
     job->done_callback_data = done_callback_data;
@@ -2207,7 +2215,7 @@ empty_trash_prompt_cb (AdwDialog *dialog,
         GTask *task;
         EmptyTrashJob *job;
 
-        job = op_job_new (EmptyTrashJob, data->parent_window, NULL);
+        job = op_job_new (EmptyTrashJob, OP_KIND_EMPTY_TRASH, data->parent_window, NULL);
         job->should_confirm = FALSE;
         job->mount_root_path = get_native_root_path (data->mount);
         job->done_callback = empty_trash_for_unmount_done;
@@ -2310,9 +2318,10 @@ report_preparing_count_progress (CommonJob  *job,
 {
     char *s;
 
-    switch (source_info->op)
+    switch (job->op)
     {
         case OP_KIND_COPY:
+        case OP_KIND_DUPLICATE:
         {
             g_autofree gchar *formatted_size = NULL;
 
@@ -2367,6 +2376,12 @@ report_preparing_count_progress (CommonJob  *job,
                                            source_info->num_files),
                                  source_info->num_files);
         }
+        break;
+
+        default:
+        {
+            g_assert_not_reached ();
+        }
     }
 
     nautilus_progress_info_take_details (job->progress, s);
@@ -2403,8 +2418,8 @@ get_scan_primary (OpKind kind)
 {
     switch (kind)
     {
-        default:
         case OP_KIND_COPY:
+        case OP_KIND_DUPLICATE:
         {
             return g_strdup (_("Failed to Copy Files"));
         }
@@ -2427,6 +2442,11 @@ get_scan_primary (OpKind kind)
         case OP_KIND_COMPRESS:
         {
             return g_strdup (_("Failed to Compress Files"));
+        }
+
+        default:
+        {
+            g_assert_not_reached ();
         }
     }
 }
@@ -2505,7 +2525,7 @@ scan_dir (GFile      *dir,
             if (error != NULL && !IS_IO_ERROR (error, CANCELLED))
             {
                 g_autofree gchar *basename = NULL;
-                g_autofree gchar *primary = get_scan_primary (source_info->op);
+                g_autofree gchar *primary = get_scan_primary (job->op);
                 g_autofree gchar *secondary = NULL;
                 const char *details = NULL;
 
@@ -2559,7 +2579,7 @@ scan_dir (GFile      *dir,
         else if (!IS_IO_ERROR (error, CANCELLED))
         {
             g_autofree gchar *basename = NULL;
-            g_autofree gchar *primary = get_scan_primary (source_info->op);
+            g_autofree gchar *primary = get_scan_primary (job->op);
             g_autofree gchar *secondary = NULL;
             const char *details = NULL;
 
@@ -2654,7 +2674,7 @@ scan_file (GFile      *file,
 
             /* trashing operation doesn't recurse */
             if (g_file_info_get_file_type (info) == G_FILE_TYPE_DIRECTORY &&
-                source_info->op != OP_KIND_TRASH)
+                job->op != OP_KIND_TRASH)
             {
                 g_queue_push_head (dirs, g_object_ref (file));
             }
@@ -2667,7 +2687,7 @@ scan_file (GFile      *file,
         else if (!IS_IO_ERROR (error, CANCELLED))
         {
             g_autofree gchar *basename = NULL;
-            g_autofree gchar *primary = get_scan_primary (source_info->op);
+            g_autofree gchar *primary = get_scan_primary (job->op);
             g_autofree gchar *secondary = NULL;
             const char *details = NULL;
 
@@ -2733,13 +2753,11 @@ scan_file (GFile      *file,
 static void
 scan_sources (GList      *files,
               SourceInfo *source_info,
-              CommonJob  *job,
-              OpKind      kind)
+              CommonJob  *job)
 {
     GList *l;
     GFile *file;
 
-    source_info->op = kind;
     source_info->scanned_dirs_info = g_hash_table_new_full (g_file_hash,
                                                             (GEqualFunc) g_file_equal,
                                                             (GDestroyNotify) g_object_unref,
@@ -2997,7 +3015,7 @@ report_copy_progress (CopyMoveJob  *copy_job,
 
     job = (CommonJob *) copy_job;
 
-    is_move = copy_job->is_move;
+    is_move = job->op == OP_KIND_MOVE;
 
     now = g_get_monotonic_time ();
 
@@ -3952,7 +3970,7 @@ copy_move_directory (CopyMoveJob   *copy_job,
         {
             flags |= G_FILE_COPY_TARGET_DEFAULT_PERMS;
         }
-        if (copy_job->is_move)
+        if (job->op == OP_KIND_MOVE)
         {
             flags |= G_FILE_COPY_ALL_METADATA;
         }
@@ -4013,7 +4031,7 @@ copy_move_directory (CopyMoveJob   *copy_job,
                 g_autofree char *secondary = NULL;
                 const char *details = NULL;
 
-                if (copy_job->is_move)
+                if (job->op == OP_KIND_MOVE)
                 {
                     primary = _("Failed to Move Files");
                 }
@@ -4087,7 +4105,7 @@ copy_move_directory (CopyMoveJob   *copy_job,
             g_autofree char *secondary = NULL;
             const char *details = NULL;
 
-            if (copy_job->is_move)
+            if (job->op == OP_KIND_MOVE)
             {
                 primary = _("Failed to Move Files");
             }
@@ -4157,7 +4175,7 @@ copy_move_directory (CopyMoveJob   *copy_job,
                                          NULL);
     }
 
-    if (!job_aborted (job) && copy_job->is_move &&
+    if (!job_aborted (job) && job->op == OP_KIND_MOVE &&
         /* Don't delete source if there was a skipped file */
         !*skipped_file &&
         !local_skipped_file)
@@ -4354,7 +4372,7 @@ get_target_file_from_source_display_name (CopyMoveJob *copy_job,
                               NULL, &error);
     if (info == NULL)
     {
-        const char *heading = copy_job->is_move ?
+        const char *heading = job->op == OP_KIND_MOVE ?
                               _("Failed to Move Files") :
                               _("Failed to Copy Files");
 
@@ -4447,7 +4465,7 @@ copy_move_file (CopyMoveJob   *copy_job,
             return FALSE;
         }
 
-        const char *primary = copy_job->is_move ?
+        const char *primary = job->op == OP_KIND_MOVE ?
                               _("Folder Cannot Be Moved Into Itself") :
                               _("Folder Cannot Be Copied Into Itself");
         const char *secondary = _("The destination folder is inside the source folder.");
@@ -4471,7 +4489,7 @@ copy_move_file (CopyMoveJob   *copy_job,
             return FALSE;
         }
 
-        const char *primary = copy_job->is_move ?
+        const char *primary = job->op == OP_KIND_MOVE ?
                               _("File Cannot Be Moved Over Itself") :
                               _("File Cannot Be Copied Over Itself");
         const char *secondary = _("The source file would be overwritten by the destination.");
@@ -4505,7 +4523,7 @@ copy_move_file (CopyMoveJob   *copy_job,
         pdata.source_info = source_info;
         pdata.transfer_info = transfer_info;
 
-        if (copy_job->is_move)
+        if (job->op == OP_KIND_MOVE)
         {
             res = g_file_move (src, dest,
                                flags,
@@ -4549,7 +4567,7 @@ copy_move_file (CopyMoveJob   *copy_job,
             {
                 g_hash_table_replace (debuting_files, g_object_ref (dest), GINT_TO_POINTER (!overwrite));
             }
-            if (copy_job->is_move)
+            if (job->op == OP_KIND_MOVE)
             {
                 nautilus_file_changes_queue_file_moved (src, dest);
             }
@@ -4719,7 +4737,7 @@ copy_move_file (CopyMoveJob   *copy_job,
                     g_autofree char *secondary = NULL;
                     const char *details = NULL;
 
-                    if (copy_job->is_move)
+                    if (job->op == OP_KIND_MOVE)
                     {
                         primary = g_strdup_printf (_("Failed to Move “%s”"), basename);
                     }
@@ -4921,7 +4939,7 @@ copy_job_setup (GList                          *files,
 {
     CopyMoveJob *job;
 
-    job = op_job_new (CopyMoveJob, parent_window, dbus_data);
+    job = op_job_new (CopyMoveJob, OP_KIND_COPY, parent_window, dbus_data);
     job->done_callback = done_callback;
     job->done_callback_data = done_callback_data;
     job->files = g_list_copy_deep (files, (GCopyFunc) g_object_ref, NULL);
@@ -4971,25 +4989,20 @@ nautilus_file_operations_copy (GTask        *task,
 
     nautilus_progress_info_start (job->common.progress);
 
-    scan_sources (job->files,
-                  &source_info,
-                  common,
-                  OP_KIND_COPY);
+    scan_sources (job->files, &source_info, common);
     if (job_aborted (common))
     {
         return;
     }
 
-    if (job->destination)
+    if (common->op == OP_KIND_DUPLICATE)
     {
-        dest = g_object_ref (job->destination);
+        /* Check free space in the source folder when duplicating. */
+        dest = g_file_get_parent (job->files->data);
     }
     else
     {
-        /* Duplication, no dest,
-         * use source for free size, etc
-         */
-        dest = g_file_get_parent (job->files->data);
+        dest = g_object_ref (job->destination);
     }
 
     verify_destination (&job->common,
@@ -5159,9 +5172,7 @@ move_file_prepare (CopyMoveJob  *move_job,
             return;
         }
 
-        const char *primary = move_job->is_move ?
-                              _("Folder Cannot Be Moved Into Itself") :
-                              _("Folder Cannot Be Copied Into Itself");
+        const char *primary = _("Folder Cannot Be Moved Into Itself");
         const char *secondary = _("The destination folder is inside the source folder.");
 
         show_skip_dialog (job,
@@ -5183,9 +5194,7 @@ move_file_prepare (CopyMoveJob  *move_job,
             return;
         }
 
-        const char *primary = move_job->is_move ?
-                              _("File Cannot Be Moved Over Itself") :
-                              _("File Cannot Be Copied Over Itself");
+        const char *primary = _("File Cannot Be Moved Over Itself");
         const char *secondary = _("The source file would be overwritten by the destination.");
 
         show_skip_dialog (job,
@@ -5492,8 +5501,7 @@ move_job_setup (GList                          *files,
 {
     CopyMoveJob *job;
 
-    job = op_job_new (CopyMoveJob, parent_window, dbus_data);
-    job->is_move = TRUE;
+    job = op_job_new (CopyMoveJob, OP_KIND_MOVE, parent_window, dbus_data);
     job->done_callback = done_callback;
     job->done_callback_data = done_callback_data;
     job->files = g_list_copy_deep (files, (GCopyFunc) g_object_ref, NULL);
@@ -5626,10 +5634,7 @@ nautilus_file_operations_move (GTask        *task,
      *  so scan for size */
 
     fallback_files = get_files_from_fallbacks (fallbacks);
-    scan_sources (fallback_files,
-                  &source_info,
-                  common,
-                  OP_KIND_MOVE);
+    scan_sources (fallback_files, &source_info, common);
 
     g_list_free (fallback_files);
 
@@ -5973,7 +5978,7 @@ nautilus_file_operations_link (GList                          *files,
     g_autoptr (GTask) task = NULL;
     CopyMoveJob *job;
 
-    job = op_job_new (CopyMoveJob, parent_window, dbus_data);
+    job = op_job_new (CopyMoveJob, OP_KIND_LINK, parent_window, dbus_data);
     job->done_callback = done_callback;
     job->done_callback_data = done_callback_data;
     job->files = g_list_copy_deep (files, (GCopyFunc) g_object_ref, NULL);
@@ -6010,7 +6015,7 @@ nautilus_file_operations_duplicate (GList                          *files,
     CopyMoveJob *job;
     g_autoptr (GFile) parent = NULL;
 
-    job = op_job_new (CopyMoveJob, parent_window, dbus_data);
+    job = op_job_new (CopyMoveJob, OP_KIND_DUPLICATE, parent_window, dbus_data);
     job->done_callback = done_callback;
     job->done_callback_data = done_callback_data;
     job->files = g_list_copy_deep (files, (GCopyFunc) g_object_ref, NULL);
@@ -6122,7 +6127,7 @@ nautilus_file_set_permissions_recursive (const char         *directory_path,
 
     SetPermissionsJob *job;
 
-    job = op_job_new (SetPermissionsJob, NULL, NULL);
+    job = op_job_new (SetPermissionsJob, OP_KIND_SET_PERMISSIONS, NULL, NULL);
     job->file_permissions = file_permissions;
     job->file_mask = file_mask;
     job->dir_permissions = dir_permissions;
@@ -6394,7 +6399,7 @@ create_task_thread_func (GTask        *task,
     }
     if (filename == NULL)
     {
-        if (job->make_dir)
+        if (common->op == OP_KIND_CREATE_FOLDER)
         {
             /* localizers: the initial name of a new folder  */
             filename = g_strdup (_("Untitled Folder"));
@@ -6432,7 +6437,7 @@ create_task_thread_func (GTask        *task,
     {
         g_autoptr (GError) error = NULL;
 
-        if (job->make_dir)
+        if (common->op == OP_KIND_CREATE_FOLDER)
         {
             res = g_file_make_directory (dest,
                                          common->cancellable,
@@ -6467,7 +6472,7 @@ create_task_thread_func (GTask        *task,
                 res = g_file_copy (job->src,
                                    dest,
                                    G_FILE_COPY_TARGET_DEFAULT_PERMS |
-                                   (job->new_mtime ? G_FILE_COPY_TARGET_DEFAULT_MODIFIED_TIME : 0),
+                                   G_FILE_COPY_TARGET_DEFAULT_MODIFIED_TIME,
                                    common->cancellable,
                                    NULL, NULL,
                                    &error);
@@ -6638,7 +6643,7 @@ create_task_thread_func (GTask        *task,
                 g_autofree char *secondary = NULL;
                 const char *details = error->message;
 
-                if (job->make_dir)
+                if (common->op == OP_KIND_CREATE_FOLDER)
                 {
                     primary = g_strdup_printf (_("Failed to Create Directory “%s”"),
                                                basename);
@@ -6683,12 +6688,11 @@ nautilus_file_operations_new_folder (GtkWidget                      *parent_view
         parent_window = (GtkWindow *) gtk_widget_get_ancestor (parent_view, GTK_TYPE_WINDOW);
     }
 
-    job = op_job_new (CreateJob, parent_window, dbus_data);
+    job = op_job_new (CreateJob, OP_KIND_CREATE_FOLDER, parent_window, dbus_data);
     job->done_callback = done_callback;
     job->done_callback_data = done_callback_data;
     job->dest_dir = g_file_new_for_uri (parent_dir);
     job->filename = g_strdup (folder_name);
-    job->make_dir = TRUE;
 
     if (!nautilus_file_undo_manager_is_operating ())
     {
@@ -6939,6 +6943,7 @@ nautilus_file_operations_rename (GFile                          *location,
     g_return_if_fail (new_name != NULL);
 
     RenameJob *job = op_job_new (RenameJob,
+                                 OP_KIND_RENAME,
                                  parent_view != NULL
                                  ? GTK_WINDOW (gtk_widget_get_ancestor (parent_view, GTK_TYPE_WINDOW))
                                  : NULL,
@@ -6988,7 +6993,7 @@ nautilus_file_operations_paste_image_from_clipboard (GtkWidget                  
         parent_window = (GtkWindow *) gtk_widget_get_ancestor (parent_view, GTK_TYPE_WINDOW);
     }
 
-    job = op_job_new (SaveImageJob, parent_window, dbus_data);
+    job = op_job_new (SaveImageJob, OP_KIND_SAVE_IMAGE, parent_window, dbus_data);
     /* Translators: This is used to auto-generate a file name for pasted images from
      * the clipboard i.e. "Pasted image.png", "Pasted image 1.png", ... */
     job->base_name = g_strdup (_("Pasted image"));
@@ -7020,7 +7025,7 @@ nautilus_file_operations_save_image_from_texture (GtkWidget                     
         parent_window = (GtkWindow *) gtk_widget_get_ancestor (parent_view, GTK_TYPE_WINDOW);
     }
 
-    job = op_job_new (SaveImageJob, parent_window, dbus_data);
+    job = op_job_new (SaveImageJob, OP_KIND_SAVE_IMAGE, parent_window, dbus_data);
     /* Translators: This is used to auto-generate a file name for saved images
      * i.e. "Dropped image.png", "Dropped image 1.png", ... */
     job->base_name = g_strdup (base_name);
@@ -7055,12 +7060,11 @@ nautilus_file_operations_new_file_from_template (GtkWidget              *parent_
         parent_window = (GtkWindow *) gtk_widget_get_ancestor (parent_view, GTK_TYPE_WINDOW);
     }
 
-    job = op_job_new (CreateJob, parent_window, NULL);
+    job = op_job_new (CreateJob, OP_KIND_CREATE_FILE, parent_window, NULL);
     job->done_callback = done_callback;
     job->done_callback_data = done_callback_data;
     job->dest_dir = g_file_new_for_uri (parent_dir);
     job->filename = g_strdup (target_filename);
-    job->new_mtime = TRUE;
 
     if (template_uri)
     {
@@ -7096,7 +7100,7 @@ nautilus_file_operations_new_file (GtkWidget              *parent_view,
         parent_window = (GtkWindow *) gtk_widget_get_ancestor (parent_view, GTK_TYPE_WINDOW);
     }
 
-    job = op_job_new (CreateJob, parent_window, NULL);
+    job = op_job_new (CreateJob, OP_KIND_CREATE_FILE, parent_window, NULL);
     job->done_callback = done_callback;
     job->done_callback_data = done_callback_data;
     job->dest_dir = g_file_new_for_uri (parent_dir);
@@ -7226,7 +7230,7 @@ nautilus_file_operations_empty_trash (GtkWidget                      *parent_vie
         parent_window = (GtkWindow *) gtk_widget_get_ancestor (parent_view, GTK_TYPE_WINDOW);
     }
 
-    job = op_job_new (EmptyTrashJob, parent_window, dbus_data);
+    job = op_job_new (EmptyTrashJob, OP_KIND_EMPTY_TRASH, parent_window, dbus_data);
     job->should_confirm = ask_confirmation;
 
     inhibit_power_manager ((CommonJob *) job, _("Emptying Trash"));
@@ -7754,7 +7758,7 @@ nautilus_file_operations_extract_files (GList                          *files,
     ExtractJob *extract_job;
     g_autoptr (GTask) task = NULL;
 
-    extract_job = op_job_new (ExtractJob, parent_window, dbus_data);
+    extract_job = op_job_new (ExtractJob, OP_KIND_EXTRACT, parent_window, dbus_data);
     extract_job->source_files = g_list_copy_deep (files,
                                                   (GCopyFunc) g_object_ref,
                                                   NULL);
@@ -8079,10 +8083,7 @@ compress_task_thread_func (GTask        *task,
 
     nautilus_progress_info_start (compress_job->common.progress);
 
-    scan_sources (compress_job->source_files,
-                  &source_info,
-                  (CommonJob *) compress_job,
-                  OP_KIND_COMPRESS);
+    scan_sources (compress_job->source_files, &source_info, &compress_job->common);
 
     compress_job->total_files = source_info.num_files;
     compress_job->total_size = source_info.num_bytes;
@@ -8153,7 +8154,7 @@ nautilus_file_operations_compress (GList                          *files,
     g_autoptr (GTask) task = NULL;
     CompressJob *compress_job;
 
-    compress_job = op_job_new (CompressJob, parent_window, dbus_data);
+    compress_job = op_job_new (CompressJob, OP_KIND_COMPRESS, parent_window, dbus_data);
     compress_job->source_files = g_list_copy_deep (files,
                                                    (GCopyFunc) g_object_ref,
                                                    NULL);
