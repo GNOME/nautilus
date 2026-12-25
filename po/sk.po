@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: nautilus\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/nautilus/issues\n"
-"POT-Creation-Date: 2026-04-12 00:10+0000\n"
+"POT-Creation-Date: 2026-11-23 20:06+0000\n"
 "PO-Revision-Date: 2026-04-21 11:48+0200\n"
 "Last-Translator: Dušan Kazik <prescott66@gmail.com>\n"
 "Language-Team: Slovak <gnome-sk-list@gnome.org>\n"
@@ -32,7 +32,7 @@ msgstr "Spustiť Softvér"
 # desktop entry name
 #: data/org.gnome.Nautilus.desktop.in.in:2
 #: data/org.gnome.Nautilus.metainfo.xml.in.in:5 src/nautilus-mime-actions.c:101
-#: src/nautilus-portal.c:581 src/resources/ui/nautilus-window.blp:134
+#: src/nautilus-portal.c:584 src/resources/ui/nautilus-window.blp:160
 msgid "Files"
 msgstr "Súbory"
 
@@ -437,21 +437,26 @@ msgstr ""
 "stromové zobrazenie. Jeho funkcie môžete rozšíriť pomocou zásuvných modulov "
 "a skriptov."
 
-#: data/org.gnome.Nautilus.metainfo.xml.in.in:59 src/nautilus-files-view.c:9698
+#: data/org.gnome.Nautilus.metainfo.xml.in.in:64 src/nautilus-window.c:1729
+#: src/nautilus-window.c:1734 src/nautilus-window.c:1739
+msgid "The GNOME Project"
+msgstr "Projekt GNOME"
+
+#: data/org.gnome.Nautilus.metainfo.xml.in.in:78 src/nautilus-files-view.c:9739
 msgid "Grid View"
 msgstr "Zobrazenie mriežky"
 
-#: data/org.gnome.Nautilus.metainfo.xml.in.in:63 src/nautilus-files-view.c:9705
+#: data/org.gnome.Nautilus.metainfo.xml.in.in:82 src/nautilus-files-view.c:9750
 msgid "List View"
 msgstr "Zobrazenie zoznamu"
 
-#: data/org.gnome.Nautilus.metainfo.xml.in.in:67
+#: data/org.gnome.Nautilus.metainfo.xml.in.in:86
 #: src/nautilus-search-directory-file.c:230
 #: src/nautilus-search-directory-file.c:269
 msgid "Search"
 msgstr "Vyhľadať"
 
-#: data/org.gnome.Nautilus.metainfo.xml.in.in:71
+#: data/org.gnome.Nautilus.metainfo.xml.in.in:90
 msgid "Selection of Multiple Files"
 msgstr "Výber viacerých súborov"
 
@@ -499,7 +504,7 @@ msgid "0 seconds"
 msgstr "0 sekúnd"
 
 #: extensions/audio-video-properties/totem-properties-view.c:131
-#: extensions/image-properties/nautilus-image-properties-model.c:224
+#: extensions/image-properties/nautilus-image-properties-model.c:239
 #: src/nautilus-batch-rename-dialog.h:165
 #: src/resources/ui/nautilus-batch-rename-dialog.blp:65
 msgid "Title"
@@ -585,8 +590,8 @@ msgid "Channels"
 msgstr "Kanály"
 
 #: extensions/audio-video-properties/totem-properties-view.c:338
-#: extensions/image-properties/nautilus-image-properties-model.c:299
-#: src/nautilus-window-slot.c:1824
+#: extensions/image-properties/nautilus-image-properties-model.c:343
+#: src/nautilus-window-slot.c:1718
 msgid "Oops! Something went wrong."
 msgstr "Ups! Niečo sa pokazilo."
 
@@ -615,7 +620,7 @@ msgstr "Kontajner"
 msgid "Audio/Video Properties"
 msgstr "Vlastnosti audia/videa"
 
-#: extensions/image-properties/nautilus-image-properties-model.c:86
+#: extensions/image-properties/nautilus-image-properties-model.c:121
 #, c-format
 msgid "%d pixel"
 msgid_plural "%d pixels"
@@ -623,112 +628,112 @@ msgstr[0] "%d pixlov"
 msgstr[1] "%d pixel"
 msgstr[2] "%d pixle"
 
-#: extensions/image-properties/nautilus-image-properties-model.c:103
+#: extensions/image-properties/nautilus-image-properties-model.c:138
 msgid "Image Type"
 msgstr "Typ obrázka"
 
-#: extensions/image-properties/nautilus-image-properties-model.c:104
+#: extensions/image-properties/nautilus-image-properties-model.c:139
 msgid "Width"
 msgstr "Šírka"
 
-#: extensions/image-properties/nautilus-image-properties-model.c:105
+#: extensions/image-properties/nautilus-image-properties-model.c:140
 msgid "Height"
 msgstr "Výška"
 
-#: extensions/image-properties/nautilus-image-properties-model.c:214
+#: extensions/image-properties/nautilus-image-properties-model.c:229
 msgid "Camera Brand"
 msgstr "Značka digitálneho fotoaparátu"
 
-#: extensions/image-properties/nautilus-image-properties-model.c:215
+#: extensions/image-properties/nautilus-image-properties-model.c:230
 #: src/resources/ui/nautilus-batch-rename-dialog.blp:35
 msgid "Camera Model"
 msgstr "Typ digitálneho fotoaparátu"
 
-#: extensions/image-properties/nautilus-image-properties-model.c:216
+#: extensions/image-properties/nautilus-image-properties-model.c:231
 msgid "Exposure Time"
 msgstr "Expozícia"
 
-#: extensions/image-properties/nautilus-image-properties-model.c:217
+#: extensions/image-properties/nautilus-image-properties-model.c:232
 msgid "Exposure Program"
 msgstr "Program expozície"
 
-#: extensions/image-properties/nautilus-image-properties-model.c:218
+#: extensions/image-properties/nautilus-image-properties-model.c:233
 msgid "Aperture Value"
 msgstr "Hodnota clony"
 
-#: extensions/image-properties/nautilus-image-properties-model.c:219
+#: extensions/image-properties/nautilus-image-properties-model.c:234
 msgid "ISO Speed Rating"
 msgstr "Citlivosť ISO"
 
-#: extensions/image-properties/nautilus-image-properties-model.c:220
+#: extensions/image-properties/nautilus-image-properties-model.c:235
 msgid "Flash Fired"
 msgstr "Blesk"
 
-#: extensions/image-properties/nautilus-image-properties-model.c:221
+#: extensions/image-properties/nautilus-image-properties-model.c:236
 msgid "Metering Mode"
 msgstr "Režim merania"
 
-#: extensions/image-properties/nautilus-image-properties-model.c:222
+#: extensions/image-properties/nautilus-image-properties-model.c:237
 msgid "Focal Length"
 msgstr "Ohnisková vzdialenosť"
 
-#: extensions/image-properties/nautilus-image-properties-model.c:223
+#: extensions/image-properties/nautilus-image-properties-model.c:238
 msgid "Software"
 msgstr "Softvér"
 
-#: extensions/image-properties/nautilus-image-properties-model.c:225
+#: extensions/image-properties/nautilus-image-properties-model.c:240
 msgid "Description"
 msgstr "Popis"
 
-#: extensions/image-properties/nautilus-image-properties-model.c:226
+#: extensions/image-properties/nautilus-image-properties-model.c:241
 msgid "Keywords"
 msgstr "Kľúčové slová"
 
-#: extensions/image-properties/nautilus-image-properties-model.c:227
+#: extensions/image-properties/nautilus-image-properties-model.c:242
 msgid "Creator"
 msgstr "Tvorca"
 
-#: extensions/image-properties/nautilus-image-properties-model.c:228
+#: extensions/image-properties/nautilus-image-properties-model.c:243
 msgid "Created On"
 msgstr "Vytvorený"
 
-#: extensions/image-properties/nautilus-image-properties-model.c:229
+#: extensions/image-properties/nautilus-image-properties-model.c:244
 msgid "Copyright"
 msgstr "Autorské práva"
 
-#: extensions/image-properties/nautilus-image-properties-model.c:230
+#: extensions/image-properties/nautilus-image-properties-model.c:245
 msgid "Rating"
 msgstr "Hodnotenie"
 
 #. Translators: "N" and "S" stand for
 #. * north and south in GPS coordinates.
-#: extensions/image-properties/nautilus-image-properties-model.c:243
+#: extensions/image-properties/nautilus-image-properties-model.c:258
 msgid "N"
 msgstr "S"
 
-#: extensions/image-properties/nautilus-image-properties-model.c:243
+#: extensions/image-properties/nautilus-image-properties-model.c:258
 msgid "S"
 msgstr "J"
 
 #. Translators: "E" and "W" stand for
 #. * east and west in GPS coordinates.
-#: extensions/image-properties/nautilus-image-properties-model.c:247
+#: extensions/image-properties/nautilus-image-properties-model.c:262
 msgid "E"
 msgstr "V"
 
-#: extensions/image-properties/nautilus-image-properties-model.c:247
+#: extensions/image-properties/nautilus-image-properties-model.c:262
 msgid "W"
 msgstr "Z"
 
-#: extensions/image-properties/nautilus-image-properties-model.c:254
+#: extensions/image-properties/nautilus-image-properties-model.c:269
 msgid "Coordinates"
 msgstr "Súradnice"
 
-#: extensions/image-properties/nautilus-image-properties-model.c:299
+#: extensions/image-properties/nautilus-image-properties-model.c:343
 msgid "Failed to load image information"
 msgstr "Nepodarilo sa načítať informácie o obrázku"
 
-#: extensions/image-properties/nautilus-image-properties-model.c:314
+#: extensions/image-properties/nautilus-image-properties-model.c:413
 msgid "Image Properties"
 msgstr "Vlastnosti obrázka"
 
@@ -741,53 +746,83 @@ msgstr "Nepodarilo sa nastaviť ako predvolenú"
 msgid "Error while setting “%s” as default app: %s"
 msgstr "Chyba pri nastavovaní „%s“ ako predvolenej aplikácie: %s"
 
-#: src/nautilus-app-chooser.c:87 src/nautilus-application.c:557
-#: src/nautilus-autorun-software.c:157 src/nautilus-mime-actions.c:1291
+#: src/nautilus-app-chooser.c:87 src/nautilus-application.c:653
+#: src/nautilus-autorun-software.c:155 src/nautilus-mime-actions.c:1293
 #: src/nautilus-ui-utilities.c:360
 msgid "_OK"
 msgstr "_OK"
 
 #. Translators: %s is the filename.  i.e. "Choose an app to open test.jpg"
-#: src/nautilus-app-chooser.c:233
+#: src/nautilus-app-chooser.c:226
 #, c-format
 msgid "Choose an app to open <b>%s</b>"
 msgstr "Zvoľte aplikáciu na otvorenie súboru <b>%s</b>"
 
-#: src/nautilus-app-chooser.c:239
+#: src/nautilus-app-chooser.c:232
 msgid "Open Items"
 msgstr "Otvorenie položiek"
 
-#: src/nautilus-app-chooser.c:243 src/nautilus-window.c:938
+#: src/nautilus-app-chooser.c:236 src/nautilus-window.c:972
 msgid "Open Folder"
 msgstr "Otvorenie priečinka"
 
-#: src/nautilus-app-chooser.c:247 src/resources/ui/nautilus-app-chooser.blp:5
+#: src/nautilus-app-chooser.c:240 src/resources/ui/nautilus-app-chooser.blp:5
 msgid "Open File"
 msgstr "Otvorenie súboru"
 
-#: src/nautilus-application.c:149
+#: src/nautilus-app-chooser-widget.c:267
+#, c-format
+msgid "No apps found for “%s”"
+msgstr "Pre „%s“ sa nenašli žiadne aplikácie"
+
+#: src/nautilus-app-chooser-widget.c:273
+msgid "No apps found"
+msgstr "Nenašli sa žiadne aplikácie"
+
+#. translators: This is an accessible label for a shown icon.
+#: src/nautilus-app-chooser-widget.c:507
+msgid "App icon"
+msgstr "Ikona aplikácie"
+
+#: src/nautilus-app-chooser-widget.c:555
+msgid "Default App"
+msgstr "Predvolená aplikácia"
+
+#: src/nautilus-app-chooser-widget.c:559
+msgid "Recommended Apps"
+msgstr "Odporúčané aplikácie"
+
+#: src/nautilus-app-chooser-widget.c:563
+msgid "Related Apps"
+msgstr "Súvisiace aplikácie"
+
+#: src/nautilus-app-chooser-widget.c:567
+msgid "Other Apps"
+msgstr "Ostatné aplikácie"
+
+#: src/nautilus-application.c:187
 msgid "No Home Directory"
 msgstr "Žiadny domovský priečinok"
 
-#: src/nautilus-application.c:150
+#: src/nautilus-application.c:188
 msgid "Make sure the directory exists and has correct access permissions set."
 msgstr ""
 "Uistite sa, že priečinok existuje a má nastavené správne prístupové "
 "oprávnenia."
 
-#: src/nautilus-application.c:426
+#: src/nautilus-application.c:521
 msgid "--quit cannot be used with URIs."
 msgstr "voľbu --quit nie je možné použiť s URI."
 
-#: src/nautilus-application.c:435
+#: src/nautilus-application.c:530
 msgid "--select must be used with at least an URI."
 msgstr "voľba --select musí byť použitá aspoň s jedným identifikátorom URI."
 
-#: src/nautilus-application.c:556
+#: src/nautilus-application.c:652
 msgid "There was an error displaying help"
 msgstr "Vyskytla sa chyba pri zobrazení Pomocníka"
 
-#: src/nautilus-application.c:681
+#: src/nautilus-application.c:784
 #, c-format
 msgid ""
 "“%s” is an internal protocol. Opening this location directly is not "
@@ -797,30 +832,30 @@ msgstr ""
 "podporované."
 
 # cmd desc
-#: src/nautilus-application.c:763
+#: src/nautilus-application.c:867
 msgid "Show the version of the program."
 msgstr "Zobrazí verziu programu."
 
 # cmd desc
-#: src/nautilus-application.c:767
+#: src/nautilus-application.c:871
 msgid "Always open a new window for browsing specified URIs"
 msgstr "Vždy otvorí nové okno na prehliadanie zadaných identifikátorov URI"
 
 # cmd desc
-#: src/nautilus-application.c:771
+#: src/nautilus-application.c:875
 msgid "Quit Nautilus."
 msgstr "Ukončí program Nautilus."
 
 # cmd desc
-#: src/nautilus-application.c:775
+#: src/nautilus-application.c:879
 msgid "Select specified URI in parent folder."
 msgstr "Vyberie určený identifikátor URI v nadradenom priečinku."
 
-#: src/nautilus-application.c:777
+#: src/nautilus-application.c:881
 msgid "[URI…]"
 msgstr "[URI…]"
 
-#: src/nautilus-autorun-software.c:141
+#: src/nautilus-autorun-software.c:139
 #, c-format
 msgid ""
 "Unable to start the program:\n"
@@ -829,26 +864,26 @@ msgstr ""
 "Nie je možné spustiť program:\n"
 "%s"
 
-#: src/nautilus-autorun-software.c:145
+#: src/nautilus-autorun-software.c:143
 msgid "The program is not marked as executable."
 msgstr "Program nie je označený ako spustiteľný."
 
-#: src/nautilus-autorun-software.c:149
+#: src/nautilus-autorun-software.c:147
 #, c-format
 msgid "Unable to locate the program"
 msgstr "Nie je možné nájsť program"
 
-#: src/nautilus-autorun-software.c:155
+#: src/nautilus-autorun-software.c:153
 msgid "Oops! There was a problem running this software."
 msgstr "Ups! Nastal problém počas behu tohto programu."
 
-#: src/nautilus-autorun-software.c:185
+#: src/nautilus-autorun-software.c:187
 msgid "If you don’t trust this location or aren’t sure, press Cancel."
 msgstr ""
 "Ak nedôverujete tomuto umiestneniu, alebo si nie ste istý, stlačte tlačidlo "
 "Zrušiť."
 
-#: src/nautilus-autorun-software.c:187
+#: src/nautilus-autorun-software.c:189
 #, c-format
 msgid ""
 "“%s” contains software intended to be automatically started. Would you like "
@@ -858,12 +893,12 @@ msgstr ""
 "Želáte si ho spustiť?"
 
 #. Cancel response is always available and the default response
-#: src/nautilus-autorun-software.c:219 src/nautilus-dialog-utilities.c:96
-#: src/nautilus-file-chooser.c:241 src/nautilus-mime-actions.c:674
-#: src/nautilus-mime-actions.c:1124 src/nautilus-mime-actions.c:1431
-#: src/nautilus-ui-utilities.c:540 src/resources/ui/nautilus-app-chooser.blp:17
+#: src/nautilus-autorun-software.c:221 src/nautilus-dialog-utilities.c:96
+#: src/nautilus-file-chooser.c:248 src/nautilus-mime-actions.c:676
+#: src/nautilus-mime-actions.c:1126 src/nautilus-mime-actions.c:1433
+#: src/nautilus-ui-utilities.c:539 src/resources/ui/nautilus-app-chooser.blp:19
 #: src/resources/ui/nautilus-batch-rename-dialog.blp:140
-#: src/resources/ui/nautilus-compress-dialog.blp:19
+#: src/resources/ui/nautilus-compress-dialog.blp:20
 #: src/resources/ui/nautilus-file-conflict-dialog.blp:16
 #: src/resources/ui/nautilus-file-properties-change-permissions.blp:15
 #: src/resources/ui/nautilus-files-view-select-items.blp:16
@@ -872,7 +907,7 @@ msgstr ""
 msgid "_Cancel"
 msgstr "_Zrušiť"
 
-#: src/nautilus-autorun-software.c:220
+#: src/nautilus-autorun-software.c:222
 msgid "_Run"
 msgstr "_Spustiť"
 
@@ -886,23 +921,23 @@ msgstr "„%s“ by nebol unikátnym novým názvom."
 msgid "“%s” would conflict with an existing file."
 msgstr "„%s“ by mohol byť v konflikte s názvom iného súboru."
 
-#: src/nautilus-batch-rename-dialog.c:967
+#: src/nautilus-batch-rename-dialog.c:966
 msgid "Name cannot be empty."
 msgstr "Názov nemôže byť prázdny."
 
-#: src/nautilus-batch-rename-dialog.c:973
+#: src/nautilus-batch-rename-dialog.c:972
 msgid "Name cannot contain “/”."
 msgstr "Názov nemôže obsahovať znak „/“."
 
-#: src/nautilus-batch-rename-dialog.c:979
+#: src/nautilus-batch-rename-dialog.c:978
 msgid "“.” is not a valid name."
 msgstr "„.“ nie je platným názvom."
 
-#: src/nautilus-batch-rename-dialog.c:985
+#: src/nautilus-batch-rename-dialog.c:984
 msgid "“..” is not a valid name."
 msgstr "„..“ nie je platným názvom."
 
-#: src/nautilus-batch-rename-dialog.c:1587
+#: src/nautilus-batch-rename-dialog.c:1586
 #, c-format
 msgid "Rename %d Folder"
 msgid_plural "Rename %d Folders"
@@ -910,7 +945,7 @@ msgstr[0] "Premenovanie %d priečinkov"
 msgstr[1] "Premenovanie %d priečinka"
 msgstr[2] "Premenovanie %d priečinkov"
 
-#: src/nautilus-batch-rename-dialog.c:1595
+#: src/nautilus-batch-rename-dialog.c:1594
 #, c-format
 msgid "Rename %d File"
 msgid_plural "Rename %d Files"
@@ -921,7 +956,7 @@ msgstr[2] "Premenovanie %d súborov"
 # dialog title
 #. To translators: %d is the total number of files and folders.
 #. * Singular case of the string is never used
-#: src/nautilus-batch-rename-dialog.c:1605
+#: src/nautilus-batch-rename-dialog.c:1604
 #, c-format
 msgid "Rename %d File and Folder"
 msgid_plural "Rename %d Files and Folders"
@@ -1003,8 +1038,8 @@ msgid "001, 002, 003"
 msgstr "001, 002, 003"
 
 #: src/nautilus-bookmark.c:99 src/nautilus-file-utilities.c:66
-#: src/nautilus-pathbar.c:418 src/nautilus-shell-search-provider.c:277
-#: src/nautilus-sidebar.c:698 src/nautilus-window.c:150
+#: src/nautilus-pathbar.c:420 src/nautilus-shell-search-provider.c:277
+#: src/nautilus-sidebar.c:698 src/nautilus-window.c:148
 msgid "Home"
 msgstr "Domov"
 
@@ -1026,7 +1061,7 @@ msgstr ""
 msgid "Nautilus Clipboard must not have empty lines."
 msgstr "Schránka aplikácie Nautilus nesmie obsahovať prázdne riadky."
 
-#: src/nautilus-column-chooser.c:368
+#: src/nautilus-column-chooser.c:370
 msgid "View More"
 msgstr "Zobraziť viac"
 
@@ -1056,7 +1091,7 @@ msgstr "Typ súboru."
 
 #. Translators: This refers to a date time
 #: src/nautilus-column-utilities.c:90
-#: src/resources/ui/nautilus-properties-widget.blp:446
+#: src/resources/ui/nautilus-properties-widget.blp:471
 #: src/resources/ui/nautilus-search-popover.blp:190
 msgid "Modified"
 msgstr "Zmenený"
@@ -1074,7 +1109,7 @@ msgid "The detailed type of the file."
 msgstr "Podrobný typ súboru."
 
 #: src/nautilus-column-utilities.c:106
-#: src/resources/ui/nautilus-properties-widget.blp:432
+#: src/resources/ui/nautilus-properties-widget.blp:457
 msgid "Accessed"
 msgstr "Použitý"
 
@@ -1084,7 +1119,7 @@ msgstr "Dátum, kedy bol súbor použitý."
 
 #. Translators: This refers to a date time
 #: src/nautilus-column-utilities.c:115
-#: src/resources/ui/nautilus-properties-widget.blp:460
+#: src/resources/ui/nautilus-properties-widget.blp:485
 #: src/resources/ui/nautilus-search-popover.blp:197
 msgid "Created"
 msgstr "Vytvorený"
@@ -1133,7 +1168,7 @@ msgid "Shows if file is starred."
 msgstr "Zobrazí, či je súbor označený hviezdičkou."
 
 #: src/nautilus-column-utilities.c:205
-#: src/resources/ui/nautilus-properties-widget.blp:415
+#: src/resources/ui/nautilus-properties-widget.blp:440
 msgid "Trashed On"
 msgstr "Presunutý do koša"
 
@@ -1222,12 +1257,12 @@ msgstr "Pokračovať aj tak"
 msgid "Empty _Trash"
 msgstr "Vyprázdniť _kôš"
 
-#: src/nautilus-dialog-utilities.c:117 src/nautilus-operations-ui-manager.c:369
+#: src/nautilus-dialog-utilities.c:117 src/nautilus-operations-ui-manager.c:351
 msgid "_Merge"
 msgstr "_Zlúčiť"
 
-#: src/nautilus-dialog-utilities.c:121 src/nautilus-file-chooser.c:242
-#: src/nautilus-file-chooser.c:338
+#: src/nautilus-dialog-utilities.c:121 src/nautilus-file-chooser.c:249
+#: src/nautilus-file-chooser.c:358
 #: src/resources/ui/nautilus-file-conflict-dialog.blp:42
 msgid "_Replace"
 msgstr "Nah_radiť"
@@ -1262,7 +1297,7 @@ msgid "_Retry"
 msgstr "_Skúsiť znovu"
 
 #. Translators: this is of the format "hostname (uri-scheme)"
-#: src/nautilus-directory.c:590
+#: src/nautilus-directory.c:595
 #, c-format
 msgid "%s (%s)"
 msgstr "%s (%s)"
@@ -1279,10 +1314,10 @@ msgstr "_Kopírovať sem"
 msgid "_Link Here"
 msgstr "_Vytvoriť odkaz"
 
-#: src/nautilus-dnd.c:128 src/nautilus-file-operations.c:2259
-#: src/nautilus-mime-actions.c:685
+#: src/nautilus-dnd.c:128 src/nautilus-file-operations.c:2385
+#: src/nautilus-mime-actions.c:687
 #: src/resources/ui/nautilus-progress-info-widget.blp:38
-#: src/resources/ui/nautilus-toolbar.blp:36
+#: src/resources/ui/nautilus-toolbar.blp:37
 msgid "Cancel"
 msgstr "Zrušiť"
 
@@ -1402,73 +1437,73 @@ msgstr "Prepáčte, nepodarilo sa premenovať „%s“ na „%s“: %s"
 msgid "The item could not be renamed."
 msgstr "Položku sa nepodarilo premenovať."
 
-#: src/nautilus-file.c:1210 src/nautilus-vfs-file.c:271
+#: src/nautilus-file.c:1197 src/nautilus-vfs-file.c:271
 msgid "This file cannot be mounted"
 msgstr "Tento súbor sa nedá pripojiť"
 
-#: src/nautilus-file.c:1264
+#: src/nautilus-file.c:1251
 msgid "This file cannot be unmounted"
 msgstr "Tento súbor sa nedá odpojiť"
 
-#: src/nautilus-file.c:1311
+#: src/nautilus-file.c:1298
 msgid "This file cannot be ejected"
 msgstr "Tento súbor sa nedá vysunúť"
 
-#: src/nautilus-file.c:1356 src/nautilus-vfs-file.c:462
+#: src/nautilus-file.c:1343 src/nautilus-vfs-file.c:446
 msgid "This file cannot be started"
 msgstr "Tento súbor sa nedá spustiť"
 
-#: src/nautilus-file.c:1415 src/nautilus-file.c:1454
+#: src/nautilus-file.c:1402 src/nautilus-file.c:1440
 msgid "This file cannot be stopped"
 msgstr "Tento súbor sa nedá zastaviť"
 
-#: src/nautilus-file.c:1795
+#: src/nautilus-file.c:1775
 #, c-format
 msgid "Slashes are not allowed in filenames"
 msgstr "Lomky nie sú v názvoch súborov povolené"
 
-#: src/nautilus-file.c:1838
+#: src/nautilus-file.c:1818
 #, c-format
 msgid "Toplevel files cannot be renamed"
 msgstr "Súbory na najvyššej úrovni sa nedajú premenovať"
 
-#: src/nautilus-file.c:1918
+#: src/nautilus-file.c:1898
 #, c-format
 msgid "File not found"
 msgstr "Súbor nenájdený"
 
-#: src/nautilus-file.c:5477
+#: src/nautilus-file.c:5327
 #, c-format
 msgid "Not allowed to set permissions"
 msgstr "Nie je povolené nastaviť oprávnenia"
 
-#: src/nautilus-file.c:5823
+#: src/nautilus-file.c:5673
 #, c-format
 msgid "Not allowed to set owner"
 msgstr "Nie je povolené nastaviť vlastníka"
 
-#: src/nautilus-file.c:5842
+#: src/nautilus-file.c:5692
 #, c-format
 msgid "Specified owner “%s” doesn’t exist"
 msgstr "Uvedený vlastník „%s“ neexistuje"
 
-#: src/nautilus-file.c:6132
+#: src/nautilus-file.c:5982
 #, c-format
 msgid "Not allowed to set group"
 msgstr "Nie je povolené nastaviť skupinu"
 
-#: src/nautilus-file.c:6151
+#: src/nautilus-file.c:6001
 #, c-format
 msgid "Specified group “%s” doesn’t exist"
 msgstr "Uvedená skupina „%s“ neexistuje"
 
 #. Translators: This is a username followed by "(You)" to indicate the file is owned by the current user
-#: src/nautilus-file.c:6291
+#: src/nautilus-file.c:6141
 #, c-format
 msgid "%s (You)"
 msgstr "%s (Vy)"
 
-#: src/nautilus-file.c:6323
+#: src/nautilus-file.c:6173
 #, c-format
 msgid "%'u item"
 msgid_plural "%'u items"
@@ -1476,7 +1511,7 @@ msgstr[0] "%'u položiek"
 msgstr[1] "%'u položka"
 msgstr[2] "%'u položky"
 
-#: src/nautilus-file.c:6324
+#: src/nautilus-file.c:6174
 #, c-format
 msgid "%'u folder"
 msgid_plural "%'u folders"
@@ -1484,7 +1519,7 @@ msgstr[0] "%'u priečinkov"
 msgstr[1] "%'u priečinok"
 msgstr[2] "%'u priečinky"
 
-#: src/nautilus-file.c:6325
+#: src/nautilus-file.c:6175
 #, c-format
 msgid "%'u file"
 msgid_plural "%'u files"
@@ -1492,7 +1527,7 @@ msgstr[0] "%'u súborov"
 msgstr[1] "%'u súbor"
 msgstr[2] "%'u súbory"
 
-#: src/nautilus-file.c:6409 src/nautilus-properties.c:2114
+#: src/nautilus-file.c:6259 src/nautilus-properties.c:2110
 #, c-format
 msgid "%s byte"
 msgid_plural "%s bytes"
@@ -1501,105 +1536,105 @@ msgstr[1] "%s bajt"
 msgstr[2] "%s bajty"
 
 #. This means no contents at all were readable
-#: src/nautilus-file.c:6813
+#: src/nautilus-file.c:6652
 msgid "? bytes"
 msgstr "? bajtov"
 
 #. This means no contents at all were readable
-#: src/nautilus-file.c:6825
+#: src/nautilus-file.c:6664
 msgid "? items"
 msgstr "? položiek"
 
 #. Translators: This about a file type.
-#: src/nautilus-file.c:6834
+#: src/nautilus-file.c:6673
 msgid "Unknown type"
 msgstr "Neznámy typ"
 
 #. Fallback, use for both unknown attributes and attributes
 #. * for which we have no more appropriate default.
 #.
-#: src/nautilus-file.c:6865
+#: src/nautilus-file.c:6704
 msgid "Unknown"
 msgstr "Neznámy"
 
 # mime_type_map
-#: src/nautilus-file.c:6915 src/nautilus-file.c:6923 src/nautilus-file.c:6982
+#: src/nautilus-file.c:6754 src/nautilus-file.c:6762 src/nautilus-file.c:6821
 msgid "Program"
 msgstr "Program"
 
 # mime_type_map
-#: src/nautilus-file.c:6916
+#: src/nautilus-file.c:6755
 msgid "Audio"
 msgstr "Zvuk"
 
 # mime_type_map
-#: src/nautilus-file.c:6917
+#: src/nautilus-file.c:6756
 msgid "Font"
 msgstr "Písmo"
 
 # mime_type_map
-#: src/nautilus-file.c:6918
+#: src/nautilus-file.c:6757
 msgid "Image"
 msgstr "Obrázok"
 
 # mime_type_map
-#: src/nautilus-file.c:6919
+#: src/nautilus-file.c:6758
 msgid "Archive"
 msgstr "Archív"
 
 # mime_type_map
-#: src/nautilus-file.c:6920
+#: src/nautilus-file.c:6759
 msgid "Markup"
 msgstr "HTML"
 
-#: src/nautilus-file.c:6921 src/nautilus-file.c:6922
+#: src/nautilus-file.c:6760 src/nautilus-file.c:6761
 msgid "Text"
 msgstr "Text"
 
 # mime_type_map
-#: src/nautilus-file.c:6924 src/nautilus-mime-actions.c:283
+#: src/nautilus-file.c:6763 src/nautilus-mime-actions.c:285
 msgid "Video"
 msgstr "Video"
 
 # mime_type_map
-#: src/nautilus-file.c:6925
+#: src/nautilus-file.c:6764
 msgid "Contacts"
 msgstr "Kontakty"
 
 # mime_type_map
-#: src/nautilus-file.c:6926
+#: src/nautilus-file.c:6765
 msgid "Calendar"
 msgstr "Kalendár"
 
 # mime_type_map
-#: src/nautilus-file.c:6927
+#: src/nautilus-file.c:6766
 msgid "Document"
 msgstr "Dokument"
 
 # mime_type_map
-#: src/nautilus-file.c:6928 src/nautilus-mime-actions.c:244
+#: src/nautilus-file.c:6767 src/nautilus-mime-actions.c:246
 msgid "Presentation"
 msgstr "Prezentácia"
 
 # mime_type_map
-#: src/nautilus-file.c:6929 src/nautilus-mime-actions.c:256
+#: src/nautilus-file.c:6768 src/nautilus-mime-actions.c:258
 msgid "Spreadsheet"
 msgstr "Tabuľka"
 
 #. Refers to a file type which is known but not one of the basic types
-#: src/nautilus-file.c:6962
+#: src/nautilus-file.c:6801
 msgid "Other"
 msgstr "Iný"
 
-#: src/nautilus-file.c:6984
+#: src/nautilus-file.c:6823
 msgid "Binary"
 msgstr "Binárny súbor"
 
-#: src/nautilus-file.c:6989
+#: src/nautilus-file.c:6828
 msgid "Folder"
 msgstr "Priečinok"
 
-#: src/nautilus-file.c:7047
+#: src/nautilus-file.c:6886
 msgid "Link"
 msgstr "Odkaz"
 
@@ -1608,24 +1643,24 @@ msgstr "Odkaz"
 #. * to that kind of file (e.g. "link to folder").
 #.
 #. Translators: File name for new symlink. %s is target's name
-#: src/nautilus-file.c:7053 src/nautilus-filename-utilities.c:253
+#: src/nautilus-file.c:6892 src/nautilus-filename-utilities.c:253
 #, c-format
 msgid "Link to %s"
 msgstr "Odkaz na %s"
 
-#: src/nautilus-file.c:7069 src/nautilus-file.c:7085 src/nautilus-file.c:7101
+#: src/nautilus-file.c:6908 src/nautilus-file.c:6924 src/nautilus-file.c:6940
 msgid "Link (broken)"
 msgstr "Odkaz (neplatný)"
 
 #. Translators: This refers to available space in a folder; e.g.: 100 MB Free
-#: src/nautilus-file.c:7262
+#: src/nautilus-file.c:7101
 #, c-format
 msgid "%s Free"
 msgstr "Voľných: %s"
 
 #. Translators: This is the role for a folder icon when a screen reader is
 #. * used. If a folder is selected, it will say "XXXXXX. Folder"
-#: src/nautilus-file.c:8628
+#: src/nautilus-file.c:8438
 msgctxt "Role"
 msgid "Folder"
 msgstr "Priečinok"
@@ -1633,7 +1668,7 @@ msgstr "Priečinok"
 # desktop entry name
 #. Translators: This is the role for a file icon when a screen reader is
 #. * used. If a file is selected, it will say "XXXXXX. File"
-#: src/nautilus-file.c:8631
+#: src/nautilus-file.c:8441
 msgctxt "Role"
 msgid "File"
 msgstr "Súbor"
@@ -1643,16 +1678,16 @@ msgstr "Súbor"
 #. * screen reader, after the role
 #. * (e.g. "My documents. Folder. Starred")
 #.
-#: src/nautilus-file.c:8650
+#: src/nautilus-file.c:8460
 msgctxt "Role"
 msgid "Starred"
 msgstr "Označené hviezdičkou"
 
-#: src/nautilus-file-chooser.c:231
+#: src/nautilus-file-chooser.c:238
 msgid "Replace When Saving?"
 msgstr "Nahradiť pri ukladaní?"
 
-#: src/nautilus-file-chooser.c:237
+#: src/nautilus-file-chooser.c:244
 #, c-format
 msgid ""
 "“%s” already exists in “%s”. Saving will replace or overwrite its contents."
@@ -1660,7 +1695,7 @@ msgstr ""
 "Súbor „%s“ v priečinku „%s“ už existuje. Uloženie ho nahradí alebo prepíše "
 "jeho obsah."
 
-#: src/nautilus-file-operations.c:390
+#: src/nautilus-file-operations.c:393
 #, c-format
 msgid "%'d second"
 msgid_plural "%'d seconds"
@@ -1668,7 +1703,7 @@ msgstr[0] "%'d sekúnd"
 msgstr[1] "%'d sekunda"
 msgstr[2] "%'d sekundy"
 
-#: src/nautilus-file-operations.c:396 src/nautilus-file-operations.c:408
+#: src/nautilus-file-operations.c:399 src/nautilus-file-operations.c:411
 #, c-format
 msgid "%'d minute"
 msgid_plural "%'d minutes"
@@ -1676,7 +1711,7 @@ msgstr[0] "%'d minút"
 msgstr[1] "%'d minúta"
 msgstr[2] "%'d minúty"
 
-#: src/nautilus-file-operations.c:407 src/nautilus-file-operations.c:415
+#: src/nautilus-file-operations.c:410 src/nautilus-file-operations.c:418
 #, c-format
 msgid "%'d hour"
 msgid_plural "%'d hours"
@@ -1684,16 +1719,16 @@ msgstr[0] "%'d hodín"
 msgstr[1] "%'d hodina"
 msgstr[2] "%'d hodiny"
 
-#: src/nautilus-file-operations.c:475 src/nautilus-properties.c:921
+#: src/nautilus-file-operations.c:478 src/nautilus-properties.c:944
 msgid "unknown"
 msgstr "neznáme"
 
-#: src/nautilus-file-operations.c:967 src/nautilus-file-operations.c:1019
+#: src/nautilus-file-operations.c:970 src/nautilus-file-operations.c:1022
 #, c-format
 msgid "Permanently Delete “%s”?"
 msgstr "Trvalo odstrániť „%s“?"
 
-#: src/nautilus-file-operations.c:971 src/nautilus-file-operations.c:1024
+#: src/nautilus-file-operations.c:974 src/nautilus-file-operations.c:1027
 #, c-format
 msgid "Permanently Delete %'d Selected Item?"
 msgid_plural "Permanently Delete %'d Selected Items?"
@@ -1701,42 +1736,42 @@ msgstr[0] "Ste si istý, že chcete trvale odstrániť %'d vybraných položiek?
 msgstr[1] "Ste si istý, že chcete trvale odstrániť %'d vybranú položku?"
 msgstr[2] "Ste si istý, že chcete trvale odstrániť %'d vybrané položky?"
 
-#: src/nautilus-file-operations.c:979 src/nautilus-file-operations.c:1032
+#: src/nautilus-file-operations.c:982 src/nautilus-file-operations.c:1035
 msgid "Permanently deleted items can not be restored"
 msgstr "Trvalo odstránené položky nie je možné obnoviť z koša"
 
-#: src/nautilus-file-operations.c:990
+#: src/nautilus-file-operations.c:993
 msgid "Empty Trash?"
 msgstr "Vyprázdniť kôš?"
 
-#: src/nautilus-file-operations.c:991
+#: src/nautilus-file-operations.c:994
 msgid "All items in the Trash will be permanently deleted"
 msgstr "Všetky položky v koši budú trvale odstránené"
 
 #. Translators: This action removes a file from Recent
-#: src/nautilus-file-operations.c:1090
+#: src/nautilus-file-operations.c:1093
 #, c-format
 msgid "Cleared “%s”"
 msgstr "„%s“ odstránený"
 
-#: src/nautilus-file-operations.c:1094
+#: src/nautilus-file-operations.c:1097
 #, c-format
 msgid "Deleted “%s”"
 msgstr "„%s“ odstránený"
 
 #. Translators: This action removes a file from Recent
-#: src/nautilus-file-operations.c:1102
+#: src/nautilus-file-operations.c:1105
 #, c-format
 msgid "Clearing “%s”"
 msgstr "„%s“ sa odstraňuje"
 
-#: src/nautilus-file-operations.c:1106
+#: src/nautilus-file-operations.c:1109
 #, c-format
 msgid "Deleting “%s”"
 msgstr "„%s“ sa odstraňuje"
 
 #. Translators: This action removes file(s) from Recent
-#: src/nautilus-file-operations.c:1122
+#: src/nautilus-file-operations.c:1125
 #, c-format
 msgid "Cleared %'d file"
 msgid_plural "Cleared %'d files"
@@ -1744,7 +1779,7 @@ msgstr[0] "%'d súborov bolo odstránených"
 msgstr[1] "%'d súbor bol odstránený"
 msgstr[2] "%'d súbory bolo odstránené"
 
-#: src/nautilus-file-operations.c:1128
+#: src/nautilus-file-operations.c:1131
 #, c-format
 msgid "Deleted %'d file"
 msgid_plural "Deleted %'d files"
@@ -1753,7 +1788,7 @@ msgstr[1] "%'d súbor bol odstránený"
 msgstr[2] "%'d súbory bolo odstránené"
 
 #. Translators: This action removes file(s) from Recent
-#: src/nautilus-file-operations.c:1138
+#: src/nautilus-file-operations.c:1141
 #, c-format
 msgid "Clearing %'d file"
 msgid_plural "Clearing %'d files"
@@ -1761,7 +1796,7 @@ msgstr[0] "Odstraňuje sa %'d súborov"
 msgstr[1] "Odstraňuje sa %'d súbor"
 msgstr[2] "Odstraňujú sa %'d súbory"
 
-#: src/nautilus-file-operations.c:1144
+#: src/nautilus-file-operations.c:1147
 #, c-format
 msgid "Deleting %'d file"
 msgid_plural "Deleting %'d files"
@@ -1771,12 +1806,12 @@ msgstr[2] "Odstraňujú sa %'d súbory"
 
 #. To translators: %'d is the number of files completed for the operation,
 #. * so it will be something like 2/14.
-#: src/nautilus-file-operations.c:1174 src/nautilus-file-operations.c:1182
-#: src/nautilus-file-operations.c:1222 src/nautilus-file-operations.c:1559
-#: src/nautilus-file-operations.c:1567 src/nautilus-file-operations.c:1607
-#: src/nautilus-file-operations.c:3433 src/nautilus-file-operations.c:3441
-#: src/nautilus-file-operations.c:3512 src/nautilus-file-operations.c:8073
-#: src/nautilus-file-operations.c:8141
+#: src/nautilus-file-operations.c:1177 src/nautilus-file-operations.c:1185
+#: src/nautilus-file-operations.c:1225 src/nautilus-file-operations.c:1562
+#: src/nautilus-file-operations.c:1570 src/nautilus-file-operations.c:1610
+#: src/nautilus-file-operations.c:3561 src/nautilus-file-operations.c:3569
+#: src/nautilus-file-operations.c:3640 src/nautilus-file-operations.c:8200
+#: src/nautilus-file-operations.c:8268
 #, c-format
 msgid "%'d / %'d"
 msgstr "%'d / %'d"
@@ -1786,7 +1821,7 @@ msgstr "%'d / %'d"
 #. *
 #. * The singular/plural form will be used depending on the remaining time (i.e. the %s argument).
 #.
-#: src/nautilus-file-operations.c:1201 src/nautilus-file-operations.c:1586
+#: src/nautilus-file-operations.c:1204 src/nautilus-file-operations.c:1589
 #, c-format
 msgid "%'d / %'d — %s left"
 msgid_plural "%'d / %'d — %s left"
@@ -1794,7 +1829,7 @@ msgstr[0] "%'d / %'d — zostáva %s"
 msgstr[1] "%'d / %'d — zostáva %s"
 msgstr[2] "%'d / %'d — zostávajú %s"
 
-#: src/nautilus-file-operations.c:1205 src/nautilus-file-operations.c:1589
+#: src/nautilus-file-operations.c:1208 src/nautilus-file-operations.c:1592
 #, c-format
 msgid "(%d file/s)"
 msgid_plural "(%d files/s)"
@@ -1802,48 +1837,48 @@ msgstr[0] "(%d súborov/s)"
 msgstr[1] "(%d súbor/s)"
 msgstr[2] "(%d súbory/s)"
 
-#: src/nautilus-file-operations.c:1318
+#: src/nautilus-file-operations.c:1321
 #, c-format
 msgid "Failed to delete all child files"
 msgstr "Chyba pri odstraňovaní všetkých súborov potomka"
 
-#: src/nautilus-file-operations.c:1370 src/nautilus-file-operations.c:2597
+#: src/nautilus-file-operations.c:1373 src/nautilus-file-operations.c:2723
 msgid "Error while deleting."
 msgstr "Chyba pri odstraňovaní."
 
 # %s-nazov suboru
-#: src/nautilus-file-operations.c:1377
+#: src/nautilus-file-operations.c:1380
 #, c-format
 msgid "You do not have sufficient permissions to delete the folder “%s”."
 msgstr "Nemáte dostatočné oprávnenia na odstránenie priečinka „%s“."
 
-#: src/nautilus-file-operations.c:1380
+#: src/nautilus-file-operations.c:1383
 #, c-format
 msgid "There was an error deleting the folder “%s”."
 msgstr "Pri odstraňovaní priečinka „%s“ nastala chyba."
 
 # %s-nazov suboru
-#: src/nautilus-file-operations.c:1387
+#: src/nautilus-file-operations.c:1390
 #, c-format
 msgid "You do not have sufficient permissions to delete the file “%s”."
 msgstr "Nemáte dostatočné oprávnenia na odstránenie súboru „%s“."
 
-#: src/nautilus-file-operations.c:1390
+#: src/nautilus-file-operations.c:1393
 #, c-format
 msgid "There was an error deleting the file “%s”."
 msgstr "Pri odstraňovaní súboru „%s“ nastala chyba."
 
-#: src/nautilus-file-operations.c:1507
+#: src/nautilus-file-operations.c:1510
 #, c-format
 msgid "Trashing “%s”"
 msgstr "„%s“ sa vyhadzuje do koša"
 
-#: src/nautilus-file-operations.c:1511
+#: src/nautilus-file-operations.c:1514
 #, c-format
 msgid "Trashed “%s”"
 msgstr "„%s“ vyhodený do koša"
 
-#: src/nautilus-file-operations.c:1523
+#: src/nautilus-file-operations.c:1526
 #, c-format
 msgid "Trashing %'d file"
 msgid_plural "Trashing %'d files"
@@ -1851,7 +1886,7 @@ msgstr[0] "%'d súborov sa vyhadzuje do koša"
 msgstr[1] "%'d súbor sa vyhadzuje do koša"
 msgstr[2] "%'d súbory sa vyhadzujú do koša"
 
-#: src/nautilus-file-operations.c:1529
+#: src/nautilus-file-operations.c:1532
 #, c-format
 msgid "Trashed %'d file"
 msgid_plural "Trashed %'d files"
@@ -1860,41 +1895,41 @@ msgstr[1] "%'d súbor vyhodený do koša"
 msgstr[2] "%'d súbory vyhodené do koša"
 
 #. Translators: %s is a file name
-#: src/nautilus-file-operations.c:1676
+#: src/nautilus-file-operations.c:1679
 #, c-format
 msgid "“%s” can’t be put in the trash. Do you want to delete it immediately?"
 msgstr ""
 "Nie je možné presunúť súbor „%s“ do koša. Chcete ho odstrániť okamžite?"
 
-#: src/nautilus-file-operations.c:1686
+#: src/nautilus-file-operations.c:1689
 msgid "This remote location does not support sending items to the trash."
 msgstr "Toto vzdialené umiestnenie nepodporuje presúvanie položiek do koša."
 
-#: src/nautilus-file-operations.c:1978
+#: src/nautilus-file-operations.c:1981
 msgid "Trashing Files"
 msgstr "Vyhadzujú sa súbory do koša"
 
-#: src/nautilus-file-operations.c:1982
+#: src/nautilus-file-operations.c:1985
 msgid "Deleting Files"
 msgstr "Odstraňujú sa súbory"
 
 #. Translators: %s is a file name formatted for display
-#: src/nautilus-file-operations.c:2139 src/nautilus-files-view.c:6563
+#: src/nautilus-file-operations.c:2142 src/nautilus-files-view.c:6640
 #: src/nautilus-sidebar.c:2364 src/nautilus-sidebar.c:2393
 #, c-format
 msgid "Unable to eject “%s”"
 msgstr "Nepodarilo sa vysunúť „%s“"
 
-#: src/nautilus-file-operations.c:2144
+#: src/nautilus-file-operations.c:2147
 #, c-format
 msgid "Unable to unmount “%s”"
 msgstr "Nepodarilo sa odpojiť „%s“"
 
-#: src/nautilus-file-operations.c:2252
+#: src/nautilus-file-operations.c:2378
 msgid "Empty Trash Before Ejecting?"
 msgstr "Vyprázdniť kôš pred vysunutím?"
 
-#: src/nautilus-file-operations.c:2255
+#: src/nautilus-file-operations.c:2381
 #, c-format
 msgid ""
 "Empty the trash to free up space on “%s”. All trashed items will be "
@@ -1903,24 +1938,24 @@ msgstr ""
 "Ak chcete uvoľniť miesto na „%s“, vyprázdnite kôš. Všetky do koša presunuté "
 "súbory budú nevratne zmazané."
 
-#: src/nautilus-file-operations.c:2260
+#: src/nautilus-file-operations.c:2386
 msgid "Do _Not Empty"
 msgstr "_Nevyprázdňovať"
 
 #. Translators: This is an action in a dialog to
 #. * clear trashed items.
-#: src/nautilus-file-operations.c:2263
+#: src/nautilus-file-operations.c:2389
 msgid "_Empty"
 msgstr "Vyp_rázdniť"
 
 #. Translators: %s is a file name formatted for display
-#: src/nautilus-file-operations.c:2424 src/nautilus-files-view.c:6516
-#: src/nautilus-sidebar.c:1779
+#: src/nautilus-file-operations.c:2550 src/nautilus-files-view.c:6593
+#: src/nautilus-sidebar.c:1775
 #, c-format
 msgid "Unable to access “%s”"
 msgstr "Nepodarilo sa získať prístup k „%s“"
 
-#: src/nautilus-file-operations.c:2498
+#: src/nautilus-file-operations.c:2624
 #, c-format
 msgid "Preparing to copy %'d file (%s)"
 msgid_plural "Preparing to copy %'d files (%s)"
@@ -1928,7 +1963,7 @@ msgstr[0] "Príprava na kopírovanie %'d súborov (%s)"
 msgstr[1] "Príprava na kopírovanie %'d súboru (%s)"
 msgstr[2] "Príprava na kopírovanie %'d súborov (%s)"
 
-#: src/nautilus-file-operations.c:2511
+#: src/nautilus-file-operations.c:2637
 #, c-format
 msgid "Preparing to move %'d file (%s)"
 msgid_plural "Preparing to move %'d files (%s)"
@@ -1936,7 +1971,7 @@ msgstr[0] "Príprava na presunutie %'d súborov (%s)"
 msgstr[1] "Príprava na presunutie %'d súboru (%s)"
 msgstr[2] "Príprava na presunutie %'d súborov (%s)"
 
-#: src/nautilus-file-operations.c:2524
+#: src/nautilus-file-operations.c:2650
 #, c-format
 msgid "Preparing to delete %'d file (%s)"
 msgid_plural "Preparing to delete %'d files (%s)"
@@ -1944,7 +1979,7 @@ msgstr[0] "Príprava na odstránenie %'d súborov (%s)"
 msgstr[1] "Príprava na odstránenie %'d súboru (%s)"
 msgstr[2] "Príprava na odstránenie %'d súborov (%s)"
 
-#: src/nautilus-file-operations.c:2534
+#: src/nautilus-file-operations.c:2660
 #, c-format
 msgid "Preparing to trash %'d file"
 msgid_plural "Preparing to trash %'d files"
@@ -1952,7 +1987,7 @@ msgstr[0] "Príprava na vyhodenie %'d súborov do koša"
 msgstr[1] "Príprava na vyhodenie %'d súboru do koša"
 msgstr[2] "Príprava na vyhodenie %'d súborov do koša"
 
-#: src/nautilus-file-operations.c:2543
+#: src/nautilus-file-operations.c:2669
 #, c-format
 msgid "Preparing to compress %'d file"
 msgid_plural "Preparing to compress %'d files"
@@ -1960,26 +1995,26 @@ msgstr[0] "Príprava na skomprimovanie %'d súborov"
 msgstr[1] "Príprava na skomprimovanie %'d súboru"
 msgstr[2] "Príprava na skomprimovanie %'d súborov"
 
-#: src/nautilus-file-operations.c:2587 src/nautilus-file-operations.c:4034
-#: src/nautilus-file-operations.c:4203 src/nautilus-file-operations.c:4277
-#: src/nautilus-file-operations.c:4538
+#: src/nautilus-file-operations.c:2713 src/nautilus-file-operations.c:4169
+#: src/nautilus-file-operations.c:4342 src/nautilus-file-operations.c:4416
+#: src/nautilus-file-operations.c:4685
 msgid "Error while copying."
 msgstr "Chyba pri kopírovaní."
 
-#: src/nautilus-file-operations.c:2592 src/nautilus-file-operations.c:4199
-#: src/nautilus-file-operations.c:4273 src/nautilus-file-operations.c:4537
+#: src/nautilus-file-operations.c:2718 src/nautilus-file-operations.c:4338
+#: src/nautilus-file-operations.c:4412 src/nautilus-file-operations.c:4684
 msgid "Error while moving."
 msgstr "Chyba pri presune."
 
-#: src/nautilus-file-operations.c:2602
+#: src/nautilus-file-operations.c:2728
 msgid "Error while moving files to trash."
 msgstr "Chyba pri presune položiek do koša."
 
-#: src/nautilus-file-operations.c:2607
+#: src/nautilus-file-operations.c:2733
 msgid "Error while compressing files."
 msgstr "Chyba pri komprimovaní súborov."
 
-#: src/nautilus-file-operations.c:2694
+#: src/nautilus-file-operations.c:2820
 #, c-format
 msgid ""
 "Files in the folder “%s” cannot be handled because you do not have "
@@ -1988,13 +2023,13 @@ msgstr ""
 "Nie je možné spracovať súbory v priečinku „%s“, pretože nemáte oprávnenie "
 "vidieť ich."
 
-#: src/nautilus-file-operations.c:2700 src/nautilus-file-operations.c:4214
+#: src/nautilus-file-operations.c:2826 src/nautilus-file-operations.c:4353
 #, c-format
 msgid ""
 "There was an error getting information about the files in the folder “%s”."
 msgstr "Nastala chyba pri zisťovaní informácií o súboroch v priečinku „%s“."
 
-#: src/nautilus-file-operations.c:2747
+#: src/nautilus-file-operations.c:2873
 #, c-format
 msgid ""
 "The folder “%s” cannot be handled because you do not have permissions to "
@@ -2003,12 +2038,12 @@ msgstr ""
 "Nie je možné spracovať priečinok „%s“, pretože nemáte oprávnenia na jeho "
 "čítanie."
 
-#: src/nautilus-file-operations.c:2753 src/nautilus-file-operations.c:4288
+#: src/nautilus-file-operations.c:2879 src/nautilus-file-operations.c:4427
 #, c-format
 msgid "There was an error reading the folder “%s”."
 msgstr "Nastala chyba pri čítaní priečinka „%s“."
 
-#: src/nautilus-file-operations.c:2856
+#: src/nautilus-file-operations.c:2982
 #, c-format
 msgid ""
 "The file “%s” cannot be handled because you do not have permissions to read "
@@ -2016,104 +2051,104 @@ msgid ""
 msgstr ""
 "Nie je možné spracovať súbor „%s“, pretože nemáte oprávnenia na jeho čítanie."
 
-#: src/nautilus-file-operations.c:2861
+#: src/nautilus-file-operations.c:2987
 #, c-format
 msgid "There was an error getting information about “%s”."
 msgstr "Nastala chyba pri zisťovaní informácií o „%s“."
 
-#: src/nautilus-file-operations.c:2980 src/nautilus-file-operations.c:3037
-#: src/nautilus-file-operations.c:3083 src/nautilus-file-operations.c:3143
+#: src/nautilus-file-operations.c:3106 src/nautilus-file-operations.c:3163
+#: src/nautilus-file-operations.c:3209 src/nautilus-file-operations.c:3270
 #, c-format
 msgid "Error while copying to “%s”."
 msgstr "Chyba pri kopírovaní do „%s“."
 
-#: src/nautilus-file-operations.c:2986
+#: src/nautilus-file-operations.c:3112
 msgid "You do not have permissions to access the destination folder."
 msgstr "Nemáte oprávnenia na prístup do cieľového priečinka."
 
-#: src/nautilus-file-operations.c:2990
+#: src/nautilus-file-operations.c:3116
 msgid "There was an error getting information about the destination."
 msgstr "Nastala chyba pri zisťovaní informácií o cieli."
 
-#: src/nautilus-file-operations.c:3038
+#: src/nautilus-file-operations.c:3164
 msgid "The destination is not a folder."
 msgstr "Cieľ nie je priečinok."
 
-#: src/nautilus-file-operations.c:3088
+#: src/nautilus-file-operations.c:3214
 msgid ""
 "There is not enough space on the destination. Try to remove files to make "
 "space."
 msgstr "V cieli nie je dosť miesta. Skúste uvoľniť miesto odstránením súborov."
 
-#: src/nautilus-file-operations.c:3091
+#: src/nautilus-file-operations.c:3217
 #, c-format
 msgid "%s more space is required to copy to the destination."
 msgstr "Na kopírovanie do cieľa sa vyžaduje ešte %s voľného miesta."
 
-#: src/nautilus-file-operations.c:3127
+#: src/nautilus-file-operations.c:3254
 msgid "File too Large for Destination"
 msgstr "Súbor je pre cieľové umiestnenie príliš veľký"
 
-#: src/nautilus-file-operations.c:3128
+#: src/nautilus-file-operations.c:3255
 msgid "Files bigger than 4.3 GB cannot be copied onto a FAT filesystem."
 msgstr ""
 "Súbory väčšie ako 4.3 GB nie je možné skopírovať do systému súborov FAT."
 
-#: src/nautilus-file-operations.c:3144
+#: src/nautilus-file-operations.c:3271
 msgid "The destination is read-only."
 msgstr "Cieľ je len na čítanie."
 
-#: src/nautilus-file-operations.c:3215
+#: src/nautilus-file-operations.c:3343
 #, c-format
 msgid "Moving “%s”"
 msgstr "Presúva sa „%s“"
 
-#: src/nautilus-file-operations.c:3216
+#: src/nautilus-file-operations.c:3344
 #, c-format
 msgid "Moving “%s” to “%s”"
 msgstr "Presúva sa „%s“ do „%s“"
 
-#: src/nautilus-file-operations.c:3220
+#: src/nautilus-file-operations.c:3348
 #, c-format
 msgid "Moved “%s”"
 msgstr "Presunuté „%s“"
 
-#: src/nautilus-file-operations.c:3221
+#: src/nautilus-file-operations.c:3349
 #, c-format
 msgid "Moved “%s” to “%s”"
 msgstr "„%s“ bol presunutý do „%s“"
 
-#: src/nautilus-file-operations.c:3228
+#: src/nautilus-file-operations.c:3356
 #, c-format
 msgid "Copying “%s”"
 msgstr "Kopíruje sa „%s“"
 
-#: src/nautilus-file-operations.c:3229
+#: src/nautilus-file-operations.c:3357
 #, c-format
 msgid "Copying “%s” to “%s”"
 msgstr "Kopíruje sa „%s“ do „%s“"
 
-#: src/nautilus-file-operations.c:3233
+#: src/nautilus-file-operations.c:3361
 #, c-format
 msgid "Copied “%s”"
 msgstr "Skopírované „%s“"
 
-#: src/nautilus-file-operations.c:3234
+#: src/nautilus-file-operations.c:3362
 #, c-format
 msgid "Copied “%s” to “%s”"
 msgstr "„%s“ bol skopírovaný do „%s“"
 
-#: src/nautilus-file-operations.c:3271
+#: src/nautilus-file-operations.c:3399
 #, c-format
 msgid "Duplicating “%s”"
 msgstr "Duplikuje sa „%s“"
 
-#: src/nautilus-file-operations.c:3275
+#: src/nautilus-file-operations.c:3403
 #, c-format
 msgid "Duplicated “%s”"
 msgstr "„%s“ bol zduplikovaný"
 
-#: src/nautilus-file-operations.c:3294
+#: src/nautilus-file-operations.c:3422
 #, c-format
 msgid "Moving %'d file"
 msgid_plural "Moving %'d files"
@@ -2121,7 +2156,7 @@ msgstr[0] "Presúva sa %'d súborov"
 msgstr[1] "Presúva sa %'d súbor"
 msgstr[2] "Presúvajú sa %'d súbory"
 
-#: src/nautilus-file-operations.c:3297
+#: src/nautilus-file-operations.c:3425
 #, c-format
 msgid "Moving %'d file to “%s”"
 msgid_plural "Moving %'d files to “%s”"
@@ -2129,7 +2164,7 @@ msgstr[0] "Presúva sa %'d súborov do „%s“"
 msgstr[1] "Presúva sa %'d súbor do „%s“"
 msgstr[2] "Presúvajú sa %'d súbory do „%s“"
 
-#: src/nautilus-file-operations.c:3303
+#: src/nautilus-file-operations.c:3431
 #, c-format
 msgid "Copying %'d file"
 msgid_plural "Copying %'d files"
@@ -2137,7 +2172,7 @@ msgstr[0] "Kopíruje sa %'d súborov"
 msgstr[1] "Kopíruje sa %'d súbor"
 msgstr[2] "Kopírujú sa %'d súbory"
 
-#: src/nautilus-file-operations.c:3306
+#: src/nautilus-file-operations.c:3434
 #, c-format
 msgid "Copying %'d file to “%s”"
 msgid_plural "Copying %'d files to “%s”"
@@ -2145,7 +2180,7 @@ msgstr[0] "Kopíruje sa %'d súborov do „%s“"
 msgstr[1] "Kopíruje sa %'d súbor do „%s“"
 msgstr[2] "Kopírujú sa %'d súbory do „%s“"
 
-#: src/nautilus-file-operations.c:3327
+#: src/nautilus-file-operations.c:3455
 #, c-format
 msgid "Moved %'d file"
 msgid_plural "Moved %'d files"
@@ -2153,7 +2188,7 @@ msgstr[0] "%'d súborov bolo presunutých"
 msgstr[1] "%'d súbor bol presunutý"
 msgstr[2] "%'d súbory boli presunuté"
 
-#: src/nautilus-file-operations.c:3330
+#: src/nautilus-file-operations.c:3458
 #, c-format
 msgid "Moved %'d file to “%s”"
 msgid_plural "Moved %'d files to “%s”"
@@ -2161,7 +2196,7 @@ msgstr[0] "%'d súborov presunutých do „%s“"
 msgstr[1] "%'d súbor presunutý do „%s“"
 msgstr[2] "%'d súbory presunuté do „%s“"
 
-#: src/nautilus-file-operations.c:3336
+#: src/nautilus-file-operations.c:3464
 #, c-format
 msgid "Copied %'d file"
 msgid_plural "Copied %'d files"
@@ -2169,7 +2204,7 @@ msgstr[0] "%'d súborov bolo skopírovaných"
 msgstr[1] "%'d súbor bol skopírovaný"
 msgstr[2] "%'d súbory boli skopírované"
 
-#: src/nautilus-file-operations.c:3339
+#: src/nautilus-file-operations.c:3467
 #, c-format
 msgid "Copied %'d file to “%s”"
 msgid_plural "Copied %'d files to “%s”"
@@ -2177,7 +2212,7 @@ msgstr[0] "%'d súborov skopírovaných do „%s“"
 msgstr[1] "%'d súbor skopírovaný do „%s“"
 msgstr[2] "%'d súbory skopírované do „%s“"
 
-#: src/nautilus-file-operations.c:3364
+#: src/nautilus-file-operations.c:3492
 #, c-format
 msgid "Duplicating %'d file"
 msgid_plural "Duplicating %'d files"
@@ -2185,7 +2220,7 @@ msgstr[0] "Duplikuje sa %'d súborov"
 msgstr[1] "Duplikuje sa %'d súbor"
 msgstr[2] "Duplikujú sa %'d súbory"
 
-#: src/nautilus-file-operations.c:3367
+#: src/nautilus-file-operations.c:3495
 #, c-format
 msgid "Duplicating %'d file in “%s”"
 msgid_plural "Duplicating %'d files in “%s”"
@@ -2193,7 +2228,7 @@ msgstr[0] "Duplikuje sa %'d súborov v „%s“"
 msgstr[1] "Duplikuje sa %'d súbor v „%s“"
 msgstr[2] "Duplikujú sa %'d súbory v „%s“"
 
-#: src/nautilus-file-operations.c:3379
+#: src/nautilus-file-operations.c:3507
 #, c-format
 msgid "Duplicated %'d file"
 msgid_plural "Duplicated %'d files"
@@ -2201,7 +2236,7 @@ msgstr[0] "%'d súborov bolo zduplikovaných"
 msgstr[1] "%'d súbor bol zduplikovaný"
 msgstr[2] "%'d súbory boli zduplikované"
 
-#: src/nautilus-file-operations.c:3382
+#: src/nautilus-file-operations.c:3510
 #, c-format
 msgid "Duplicated %'d file in “%s”"
 msgid_plural "Duplicated %'d files in “%s”"
@@ -2216,9 +2251,9 @@ msgstr[2] "%'d súbory zduplikované v „%s“"
 #.
 #. To translators: %s will expand to a size like "2 bytes" or "3 MB", so something like "4 kB / 4 MB"
 #. To translators: %s will expand to a size like "2 bytes" or "3 MB".
-#: src/nautilus-file-operations.c:3423 src/nautilus-file-operations.c:3483
-#: src/nautilus-file-operations.c:7574 src/nautilus-file-operations.c:7801
-#: src/nautilus-file-operations.c:8068 src/nautilus-file-operations.c:8111
+#: src/nautilus-file-operations.c:3551 src/nautilus-file-operations.c:3611
+#: src/nautilus-file-operations.c:7701 src/nautilus-file-operations.c:7928
+#: src/nautilus-file-operations.c:8195 src/nautilus-file-operations.c:8238
 #, c-format
 msgid "%s / %s"
 msgstr "%s / %s"
@@ -2241,8 +2276,8 @@ msgstr "%s / %s"
 #. *
 #. * The singular/plural form will be used depending on the remaining time (i.e. the %s argument).
 #.
-#: src/nautilus-file-operations.c:3467 src/nautilus-file-operations.c:7592
-#: src/nautilus-file-operations.c:8100
+#: src/nautilus-file-operations.c:3595 src/nautilus-file-operations.c:7719
+#: src/nautilus-file-operations.c:8227
 #, c-format
 msgid "%s / %s — %s left (%s/s)"
 msgid_plural "%s / %s — %s left (%s/s)"
@@ -2255,7 +2290,7 @@ msgstr[2] "%s / %s — zostávajú %s (%s/s)"
 #. *
 #. * The singular/plural form will be used depending on the remaining time (i.e. the %s argument).
 #.
-#: src/nautilus-file-operations.c:3501 src/nautilus-file-operations.c:8130
+#: src/nautilus-file-operations.c:3629 src/nautilus-file-operations.c:8257
 #, c-format
 msgid "%'d / %'d — %s left (%s/s)"
 msgid_plural "%'d / %'d — %s left (%s/s)"
@@ -2263,7 +2298,7 @@ msgstr[0] "%'d / %'d — zostáva %s (%s/s)"
 msgstr[1] "%'d / %'d — zostáva %s (%s/s)"
 msgstr[2] "%'d / %'d — zostávajú %s (%s/s)"
 
-#: src/nautilus-file-operations.c:4022
+#: src/nautilus-file-operations.c:4157
 #, c-format
 msgid ""
 "The folder “%s” cannot be copied because you do not have permissions to "
@@ -2272,12 +2307,12 @@ msgstr ""
 "Nie je možné skopírovať priečinok „%s“, pretože nemáte oprávnenia na jeho "
 "vytvorenie v cieli."
 
-#: src/nautilus-file-operations.c:4028
+#: src/nautilus-file-operations.c:4163
 #, c-format
 msgid "There was an error creating the folder “%s”."
 msgstr "Pri vytváraní priečinka „%s“ nastala chyba."
 
-#: src/nautilus-file-operations.c:4209
+#: src/nautilus-file-operations.c:4348
 #, c-format
 msgid ""
 "Files in the folder “%s” cannot be copied because you do not have "
@@ -2286,7 +2321,7 @@ msgstr ""
 "Nie je možné skopírovať súbory v priečinku „%s“, pretože nemáte oprávnenie "
 "ich vidieť."
 
-#: src/nautilus-file-operations.c:4283
+#: src/nautilus-file-operations.c:4422
 #, c-format
 msgid ""
 "The folder “%s” cannot be copied because you do not have permissions to read "
@@ -2295,69 +2330,69 @@ msgstr ""
 "Nie je možné skopírovať priečinok „%s“, pretože nemáte oprávnenia na jeho "
 "čítanie."
 
-#: src/nautilus-file-operations.c:4348 src/nautilus-file-operations.c:4900
-#: src/nautilus-file-operations.c:5539
+#: src/nautilus-file-operations.c:4492 src/nautilus-file-operations.c:5050
+#: src/nautilus-file-operations.c:5709
 #, c-format
 msgid "Error while moving “%s”."
 msgstr "Chyba pri presúvaní „%s“."
 
-#: src/nautilus-file-operations.c:4349
+#: src/nautilus-file-operations.c:4493
 msgid "Could not remove the source folder."
 msgstr "Nepodarilo sa odstrániť zdrojový priečinok."
 
-#: src/nautilus-file-operations.c:4627 src/nautilus-file-operations.c:5348
+#: src/nautilus-file-operations.c:4777 src/nautilus-file-operations.c:5515
 msgid "You cannot move a folder into itself."
 msgstr "Nie je možné presunúť priečinok do seba samého."
 
-#: src/nautilus-file-operations.c:4628 src/nautilus-file-operations.c:5349
+#: src/nautilus-file-operations.c:4778 src/nautilus-file-operations.c:5516
 msgid "You cannot copy a folder into itself."
 msgstr "Nie je možné kopírovať priečinok do seba samého."
 
-#: src/nautilus-file-operations.c:4629 src/nautilus-file-operations.c:5350
+#: src/nautilus-file-operations.c:4779 src/nautilus-file-operations.c:5517
 msgid "The destination folder is inside the source folder."
 msgstr "Cieľový priečinok je vo vnútri zdrojového priečinka."
 
-#: src/nautilus-file-operations.c:4651 src/nautilus-file-operations.c:5372
+#: src/nautilus-file-operations.c:4801 src/nautilus-file-operations.c:5539
 msgid "You cannot move a file over itself."
 msgstr "Nie je možné presunúť súbor do seba samého."
 
-#: src/nautilus-file-operations.c:4652 src/nautilus-file-operations.c:5373
+#: src/nautilus-file-operations.c:4802 src/nautilus-file-operations.c:5540
 msgid "You cannot copy a file over itself."
 msgstr "Nie je možné kopírovať súbor do seba samého."
 
-#: src/nautilus-file-operations.c:4653 src/nautilus-file-operations.c:5374
+#: src/nautilus-file-operations.c:4803 src/nautilus-file-operations.c:5541
 msgid "The source file would be overwritten by the destination."
 msgstr "Zdrojový súbor by bol prepísaný cieľovým."
 
-#: src/nautilus-file-operations.c:4904 src/nautilus-file-operations.c:4963
+#: src/nautilus-file-operations.c:5054 src/nautilus-file-operations.c:5113
 #, c-format
 msgid "Error while copying “%s”."
 msgstr "Chyba pri kopírovaní „%s“."
 
-#: src/nautilus-file-operations.c:4907
+#: src/nautilus-file-operations.c:5057
 #, c-format
 msgid "Could not remove the already existing file with the same name in %s."
 msgstr "Nepodarilo sa odstrániť už existujúci súbor s rovnakým názvom v %s."
 
-#: src/nautilus-file-operations.c:4964
+#: src/nautilus-file-operations.c:5114
 #, c-format
 msgid "There was an error copying the file into %s."
 msgstr "Nastala chyba pri kopírovaní súboru do %s."
 
-#: src/nautilus-file-operations.c:5131
+#: src/nautilus-file-operations.c:5281
 msgid "Copying Files"
 msgstr "Kopírujú sa súbory"
 
-#: src/nautilus-file-operations.c:5249
+#: src/nautilus-file-operations.c:5399
 #, c-format
 msgid "Preparing to move to “%s”"
 msgstr "Pripravuje sa presun do „%s“"
 
-#: src/nautilus-file-operations.c:5251
+#: src/nautilus-file-operations.c:5401
 msgid "Preparing to move"
 msgstr "Príprava na presunutie"
 
-#: src/nautilus-file-operations.c:5254
+#: src/nautilus-file-operations.c:5404
 #, c-format
 msgid "Preparing to move %'d file"
 msgid_plural "Preparing to move %'d files"
@@ -2365,25 +2400,25 @@ msgstr[0] "Príprava na presunutie %'d súborov"
 msgstr[1] "Príprava na presunutie %'d súboru"
 msgstr[2] "Príprava na presunutie %'d súborov"
 
-#: src/nautilus-file-operations.c:5540
+#: src/nautilus-file-operations.c:5710
 #, c-format
 msgid "There was an error moving the file into %s."
 msgstr "Nastala chyba pri presúvaní súboru do %s."
 
-#: src/nautilus-file-operations.c:5748
+#: src/nautilus-file-operations.c:5920
 msgid "Moving Files"
 msgstr "Presúvajú sa súbory"
 
-#: src/nautilus-file-operations.c:5850
+#: src/nautilus-file-operations.c:6036
 #, c-format
 msgid "Creating links in “%s”"
 msgstr "Vytváranie odkazov v „%s“"
 
-#: src/nautilus-file-operations.c:5852
+#: src/nautilus-file-operations.c:6038
 msgid "Creating links"
 msgstr "Vytváranie odkazov"
 
-#: src/nautilus-file-operations.c:5855
+#: src/nautilus-file-operations.c:6041
 #, c-format
 msgid "Making link to %'d file"
 msgid_plural "Making links to %'d files"
@@ -2391,124 +2426,124 @@ msgstr[0] "Vytváranie odkazov na %'d súborov"
 msgstr[1] "Vytváranie odkazu na %'d súbor"
 msgstr[2] "Vytváranie odkazov na %'d súbory"
 
-#: src/nautilus-file-operations.c:5995
+#: src/nautilus-file-operations.c:6181
 #, c-format
 msgid "Error while creating link to %s."
 msgstr "Chyba pri vytváraní odkazu na %s."
 
-#: src/nautilus-file-operations.c:6002
+#: src/nautilus-file-operations.c:6188
 msgid "Symbolic links only supported for local files"
 msgstr "Symbolické odkazy sú podporované iba pre miestne súbory"
 
-#: src/nautilus-file-operations.c:6006
+#: src/nautilus-file-operations.c:6192
 msgid "The target doesn’t support symbolic links."
 msgstr "Cieľ nepodporuje symbolické odkazy."
 
-#: src/nautilus-file-operations.c:6013
+#: src/nautilus-file-operations.c:6199
 #, c-format
 msgid "There was an error creating the symlink in %s."
 msgstr "Nastala chyba pri tvorbe symbolického odkazu v %s."
 
-#: src/nautilus-file-operations.c:6321
+#: src/nautilus-file-operations.c:6457
 msgid "Setting permissions"
 msgstr "Nastavujú sa oprávnenia"
 
 #. localizers: the initial name of a new folder
-#: src/nautilus-file-operations.c:6610
+#: src/nautilus-file-operations.c:6715
 msgid "Untitled Folder"
 msgstr "Priečinok bez názvu"
 
 #. localizers: the initial name of a new empty document
-#: src/nautilus-file-operations.c:6625
+#: src/nautilus-file-operations.c:6730
 msgid "Untitled Document"
 msgstr "Dokument bez názvu"
 
-#: src/nautilus-file-operations.c:6849
+#: src/nautilus-file-operations.c:6959
 #, c-format
 msgid "Error while creating directory “%s”."
 msgstr "Chyba pri vytváraní adresára „%s“."
 
-#: src/nautilus-file-operations.c:6854
+#: src/nautilus-file-operations.c:6964
 #, c-format
 msgid "Error while creating file “%s”."
 msgstr "Chyba pri vytváraní súboru „%s“."
 
-#: src/nautilus-file-operations.c:6858
+#: src/nautilus-file-operations.c:6968
 #, c-format
 msgid "There was an error creating the directory in %s."
 msgstr "Nastala chyba pri vytváraní adresára v „%s“."
 
-#: src/nautilus-file-operations.c:6947
+#: src/nautilus-file-operations.c:7057
 msgid "Saving image"
 msgstr "Ukladá sa obrázok"
 
-#: src/nautilus-file-operations.c:6962
+#: src/nautilus-file-operations.c:7072
 msgid "Saved image"
 msgstr "Obrázok bol uložený"
 
-#: src/nautilus-file-operations.c:6992
+#: src/nautilus-file-operations.c:7102
 msgid "Failed to save image"
 msgstr "Chyba pri ukladaní obrázka"
 
 #. Start the timed wait to cancel the rename.
-#: src/nautilus-file-operations.c:7145
+#: src/nautilus-file-operations.c:7255
 #, c-format
 msgid "Renaming “%s” to “%s”."
 msgstr "Premenováva sa „%s“ na „%s“."
 
 #. Translators: This is used to auto-generate a file name for pasted images from
 #. * the clipboard i.e. "Pasted image.png", "Pasted image 1.png", ...
-#: src/nautilus-file-operations.c:7177
+#: src/nautilus-file-operations.c:7287
 msgid "Pasted image"
 msgstr "Vložený obrázok"
 
-#: src/nautilus-file-operations.c:7184
+#: src/nautilus-file-operations.c:7294
 msgid "Retrieving clipboard data"
 msgstr "Prijímajú sa údaje zo schránky"
 
-#: src/nautilus-file-operations.c:7216
+#: src/nautilus-file-operations.c:7326
 msgid "Retrieving image data"
 msgstr "Získavajú sa údaje obrázka"
 
-#: src/nautilus-file-operations.c:7434
+#: src/nautilus-file-operations.c:7561
 msgid "Emptying Trash"
 msgstr "Vyprázdňuje sa kôš"
 
-#: src/nautilus-file-operations.c:7477
+#: src/nautilus-file-operations.c:7604
 msgid "Verifying destination"
 msgstr "Overuje sa cieľ"
 
-#: src/nautilus-file-operations.c:7531
+#: src/nautilus-file-operations.c:7658
 #, c-format
 msgid "Extracting “%s”"
 msgstr "Rozbaľuje sa „%s“"
 
-#: src/nautilus-file-operations.c:7658 src/nautilus-file-operations.c:7746
+#: src/nautilus-file-operations.c:7785 src/nautilus-file-operations.c:7873
 #, c-format
 msgid "Error extracting “%s”"
 msgstr "Chyba pri rozbaľovaní „%s“."
 
-#: src/nautilus-file-operations.c:7666
+#: src/nautilus-file-operations.c:7793
 #, c-format
 msgid "There was an error while extracting “%s”."
 msgstr "Pri rozbaľovaní archívu „%s“ nastala chyba."
 
-#: src/nautilus-file-operations.c:7741
+#: src/nautilus-file-operations.c:7868
 #, c-format
 msgid "Not enough free space to extract “%s”"
 msgstr "Nedostatok voľného miesta na rozbalenie „%s“"
 
-#: src/nautilus-file-operations.c:7778
+#: src/nautilus-file-operations.c:7905
 #, c-format
 msgid "Extracted “%s”"
 msgstr "Rozbalené „%s“"
 
-#: src/nautilus-file-operations.c:7780
+#: src/nautilus-file-operations.c:7907
 #, c-format
 msgid "Extracted “%s” to “%s”"
 msgstr "Archív „%s“ bol rozbalený do „%s“"
 
-#: src/nautilus-file-operations.c:7786
+#: src/nautilus-file-operations.c:7913
 #, c-format
 msgid "Extracted %'d file"
 msgid_plural "Extracted %'d files"
@@ -2516,7 +2551,7 @@ msgstr[0] "%'d súborov bolo rozbalených"
 msgstr[1] "%'d súbor bol rozbalený"
 msgstr[2] "%'d súbory boli rozbalené"
 
-#: src/nautilus-file-operations.c:7790
+#: src/nautilus-file-operations.c:7917
 #, c-format
 msgid "Extracted %'d file to “%s”"
 msgid_plural "Extracted %'d files to “%s”"
@@ -2524,25 +2559,25 @@ msgstr[0] "%'d súborov rozbalených do „%s“"
 msgstr[1] "%'d súbor rozbalený do „%s“"
 msgstr[2] "%'d súbory rozbalené do „%s“"
 
-#: src/nautilus-file-operations.c:7824
+#: src/nautilus-file-operations.c:7951
 msgid "Preparing to extract"
 msgstr "Príprava na rozbalenie"
 
-#: src/nautilus-file-operations.c:7952
+#: src/nautilus-file-operations.c:8079
 msgid "Extracting Files"
 msgstr "Rozbaľujú sa súbory"
 
-#: src/nautilus-file-operations.c:8018
+#: src/nautilus-file-operations.c:8145
 #, c-format
 msgid "Compressing “%s”"
 msgstr "Komprimuje sa „%s“"
 
-#: src/nautilus-file-operations.c:8020
+#: src/nautilus-file-operations.c:8147
 #, c-format
 msgid "Compressing “%s” into “%s”"
 msgstr "Komprimuje sa „%s“ do „%s“"
 
-#: src/nautilus-file-operations.c:8026
+#: src/nautilus-file-operations.c:8153
 #, c-format
 msgid "Compressing %'d file"
 msgid_plural "Compressing %'d files"
@@ -2550,7 +2585,7 @@ msgstr[0] "Komprimuje sa %'d súborov"
 msgstr[1] "Komprimuje sa %'d súbor"
 msgstr[2] "Komprimujú sa %'d súbory"
 
-#: src/nautilus-file-operations.c:8030
+#: src/nautilus-file-operations.c:8157
 #, c-format
 msgid "Compressing %'d file into “%s”"
 msgid_plural "Compressing %'d files into “%s”"
@@ -2558,17 +2593,17 @@ msgstr[0] "Komprimuje sa %'d súborov do „%s“"
 msgstr[1] "Komprimuje sa %'d súbor do „%s“"
 msgstr[2] "Komprimujú sa %'d súbory do „%s“"
 
-#: src/nautilus-file-operations.c:8181
+#: src/nautilus-file-operations.c:8308
 #, c-format
 msgid "Error compressing “%s”"
 msgstr "Chyba pri komprimovaní „%s“"
 
-#: src/nautilus-file-operations.c:8183
+#: src/nautilus-file-operations.c:8310
 #, c-format
 msgid "Error compressing “%s” into “%s”"
 msgstr "Chyba pri komprimovaní „%s“ do „%s“"
 
-#: src/nautilus-file-operations.c:8189
+#: src/nautilus-file-operations.c:8316
 #, c-format
 msgid "Error compressing %'d file"
 msgid_plural "Error compressing %'d files"
@@ -2576,7 +2611,7 @@ msgstr[0] "Chyba pri komprimovaní %'d súborov"
 msgstr[1] "Chyba pri komprimovaní %'d súboru"
 msgstr[2] "Chyba pri komprimovaní %'d súborov"
 
-#: src/nautilus-file-operations.c:8193
+#: src/nautilus-file-operations.c:8320
 #, c-format
 msgid "Error compressing %'d file into “%s”"
 msgid_plural "Error compressing %'d files into “%s”"
@@ -2584,21 +2619,21 @@ msgstr[0] "Chyba pri komprimovaní %'d súborov do „%s“"
 msgstr[1] "Chyba pri komprimovaní %'d súboru do „%s“"
 msgstr[2] "Chyba pri komprimovaní %'d súborov do „%s“"
 
-#: src/nautilus-file-operations.c:8202
+#: src/nautilus-file-operations.c:8329
 msgid "There was an error while compressing files."
 msgstr "Nastala chyba pri komprimovaní súborov."
 
-#: src/nautilus-file-operations.c:8225
+#: src/nautilus-file-operations.c:8352
 #, c-format
 msgid "Compressed “%s”"
 msgstr "Skomprimované „%s“"
 
-#: src/nautilus-file-operations.c:8227
+#: src/nautilus-file-operations.c:8354
 #, c-format
 msgid "Compressed “%s” into “%s”"
 msgstr "„%s“ skomprimovaný do „%s“"
 
-#: src/nautilus-file-operations.c:8233
+#: src/nautilus-file-operations.c:8360
 #, c-format
 msgid "Compressed %'d file"
 msgid_plural "Compressed %'d files"
@@ -2606,7 +2641,7 @@ msgstr[0] "%'d súborov bolo skomprimovaných"
 msgstr[1] "%'d súbor bol skomprimovaný"
 msgstr[2] "%'d súbory boli skomprimované"
 
-#: src/nautilus-file-operations.c:8237
+#: src/nautilus-file-operations.c:8364
 #, c-format
 msgid "Compressed %'d file into “%s”"
 msgid_plural "Compressed %'d files into “%s”"
@@ -2614,11 +2649,11 @@ msgstr[0] "%'d súborov skomprimovaných do „%s“"
 msgstr[1] "%'d súbor skomprimovaný do „%s“"
 msgstr[2] "%'d súbory skomprimované do „%s“"
 
-#: src/nautilus-file-operations.c:8354
+#: src/nautilus-file-operations.c:8481
 msgid "Compressing Files"
 msgstr "Komprimujú sa súbory"
 
-#: src/nautilus-file-undo-operations.c:176 src/nautilus-window.c:897
+#: src/nautilus-file-undo-operations.c:176 src/nautilus-window.c:931
 msgid "Undo"
 msgstr "Vrátiť"
 
@@ -2697,7 +2732,7 @@ msgstr "_Zopakovať obnovenie z koša"
 msgid "Move %d item back to trash"
 msgid_plural "Move %d items back to trash"
 msgstr[0] "Presunúť %d položiek späť do koša"
-msgstr[1] "Presunúť jednu položku späť do koša"
+msgstr[1] "Presunúť %d položku späť do koša"
 msgstr[2] "Presunúť %d položky späť do koša"
 
 #: src/nautilus-file-undo-operations.c:484
@@ -2754,8 +2789,8 @@ msgstr[2] "_Zopakovať skopírovanie %d položiek"
 #: src/nautilus-file-undo-operations.c:514
 #: src/nautilus-file-undo-operations.c:541
 #: src/nautilus-file-undo-operations.c:825
-#: src/nautilus-file-undo-operations.c:2352
-#: src/nautilus-file-undo-operations.c:2515
+#: src/nautilus-file-undo-operations.c:2343
+#: src/nautilus-file-undo-operations.c:2506
 #, c-format
 msgid "Delete “%s”"
 msgstr "Odstrániť súbor „%s“"
@@ -2922,8 +2957,8 @@ msgstr "_Vrátiť hromadné premenovanie"
 msgid "_Redo Batch Rename"
 msgstr "_Zopakovať hromadné premenovanie"
 
-#: src/nautilus-file-undo-operations.c:1389
-#: src/nautilus-file-undo-operations.c:1406
+#: src/nautilus-file-undo-operations.c:1391
+#: src/nautilus-file-undo-operations.c:1408
 #, c-format
 msgid "Unstar %d file"
 msgid_plural "Unstar %d files"
@@ -2931,8 +2966,8 @@ msgstr[0] "Zrušiť označenie hviezdičkou pre %d súborov"
 msgstr[1] "Zrušiť označenie hviezdičkou pre %d súbor"
 msgstr[2] "Zrušiť označenie hviezdičkou pre %d súbory"
 
-#: src/nautilus-file-undo-operations.c:1393
-#: src/nautilus-file-undo-operations.c:1402
+#: src/nautilus-file-undo-operations.c:1395
+#: src/nautilus-file-undo-operations.c:1404
 #, c-format
 msgid "Star %d file"
 msgid_plural "Star %d files"
@@ -2940,19 +2975,19 @@ msgstr[0] "Označiť hviezdičkou %d súborov"
 msgstr[1] "Označiť hviezdičkou %d súbor"
 msgstr[2] "Označiť hviezdičkou %d súbory"
 
-#: src/nautilus-file-undo-operations.c:1397
+#: src/nautilus-file-undo-operations.c:1399
 msgid "_Undo Starring"
 msgstr "_Vrátiť označenie hviezdičkou"
 
-#: src/nautilus-file-undo-operations.c:1398
+#: src/nautilus-file-undo-operations.c:1400
 msgid "_Redo Starring"
 msgstr "_Zopakovať označenie hviezdičkou"
 
-#: src/nautilus-file-undo-operations.c:1410
+#: src/nautilus-file-undo-operations.c:1412
 msgid "_Undo Unstarring"
 msgstr "_Vrátiť zrušenie označenia hviezdičkou"
 
-#: src/nautilus-file-undo-operations.c:1411
+#: src/nautilus-file-undo-operations.c:1413
 msgid "_Redo Unstarring"
 msgstr "_Zopakovať zrušenie označenia hviezdičkou"
 
@@ -2982,81 +3017,81 @@ msgstr "_Vrátiť presunutie do koša"
 msgid "_Redo Trash"
 msgstr "_Zopakovať presunutie do koša"
 
-#: src/nautilus-file-undo-operations.c:1922
+#: src/nautilus-file-undo-operations.c:1889
 #, c-format
 msgid "Restore original permissions of items enclosed in “%s”"
 msgstr "Obnoviť pôvodné oprávnenia položiek obsiahnutých v priečinku „%s“"
 
-#: src/nautilus-file-undo-operations.c:1923
+#: src/nautilus-file-undo-operations.c:1890
 #, c-format
 msgid "Set permissions of items enclosed in “%s”"
 msgstr "Nastaviť oprávnenia položiek obsiahnutých v priečinku „%s“"
 
-#: src/nautilus-file-undo-operations.c:1925
-#: src/nautilus-file-undo-operations.c:2076
+#: src/nautilus-file-undo-operations.c:1892
+#: src/nautilus-file-undo-operations.c:2067
 msgid "_Undo Change Permissions"
 msgstr "_Vrátiť zmenu oprávnení"
 
-#: src/nautilus-file-undo-operations.c:1926
-#: src/nautilus-file-undo-operations.c:2077
+#: src/nautilus-file-undo-operations.c:1893
+#: src/nautilus-file-undo-operations.c:2068
 msgid "_Redo Change Permissions"
 msgstr "_Zopakovať zmenu oprávnení"
 
-#: src/nautilus-file-undo-operations.c:2073
+#: src/nautilus-file-undo-operations.c:2064
 #, c-format
 msgid "Restore original permissions of “%s”"
 msgstr "Obnoviť pôvodné oprávnenia pre „%s“"
 
-#: src/nautilus-file-undo-operations.c:2074
+#: src/nautilus-file-undo-operations.c:2065
 #, c-format
 msgid "Set permissions of “%s”"
 msgstr "Nastaviť oprávnenia pre „%s“"
 
-#: src/nautilus-file-undo-operations.c:2186
+#: src/nautilus-file-undo-operations.c:2177
 #, c-format
 msgid "Restore group of “%s” to “%s”"
 msgstr "Obnoviť skupinu „%s“ na „%s“"
 
-#: src/nautilus-file-undo-operations.c:2188
+#: src/nautilus-file-undo-operations.c:2179
 #, c-format
 msgid "Set group of “%s” to “%s”"
 msgstr "Nastaviť skupinu „%s“ na „%s“"
 
-#: src/nautilus-file-undo-operations.c:2191
+#: src/nautilus-file-undo-operations.c:2182
 msgid "_Undo Change Group"
 msgstr "_Vrátiť zmenu skupiny"
 
-#: src/nautilus-file-undo-operations.c:2192
+#: src/nautilus-file-undo-operations.c:2183
 msgid "_Redo Change Group"
 msgstr "_Zopakovať zmenu skupiny"
 
-#: src/nautilus-file-undo-operations.c:2196
+#: src/nautilus-file-undo-operations.c:2187
 #, c-format
 msgid "Restore owner of “%s” to “%s”"
 msgstr "Obnoviť vlastníka „%s“ na „%s“"
 
-#: src/nautilus-file-undo-operations.c:2198
+#: src/nautilus-file-undo-operations.c:2189
 #, c-format
 msgid "Set owner of “%s” to “%s”"
 msgstr "Nastaviť vlastníka „%s“ na „%s“"
 
-#: src/nautilus-file-undo-operations.c:2201
+#: src/nautilus-file-undo-operations.c:2192
 msgid "_Undo Change Owner"
 msgstr "_Vrátiť zmenu vlastníka"
 
-#: src/nautilus-file-undo-operations.c:2202
+#: src/nautilus-file-undo-operations.c:2193
 msgid "_Redo Change Owner"
 msgstr "_Zopakovať zmenu vlastníka"
 
-#: src/nautilus-file-undo-operations.c:2338
+#: src/nautilus-file-undo-operations.c:2329
 msgid "_Undo Extract"
 msgstr "_Vrátiť rozbaľovanie"
 
-#: src/nautilus-file-undo-operations.c:2339
+#: src/nautilus-file-undo-operations.c:2330
 msgid "_Redo Extract"
 msgstr "_Zopakovať rozbaľovanie"
 
-#: src/nautilus-file-undo-operations.c:2356
+#: src/nautilus-file-undo-operations.c:2347
 #, c-format
 msgid "Delete %d extracted file"
 msgid_plural "Delete %d extracted files"
@@ -3064,12 +3099,12 @@ msgstr[0] "Odstrániť %d rozbalených súborov"
 msgstr[1] "Odstrániť %d rozbalený súbor"
 msgstr[2] "Odstrániť %d rozbalené súbory"
 
-#: src/nautilus-file-undo-operations.c:2370
+#: src/nautilus-file-undo-operations.c:2361
 #, c-format
 msgid "Extract “%s”"
 msgstr "Rozbaliť súbor „%s“"
 
-#: src/nautilus-file-undo-operations.c:2374
+#: src/nautilus-file-undo-operations.c:2365
 #, c-format
 msgid "Extract %d file"
 msgid_plural "Extract %d files"
@@ -3077,12 +3112,12 @@ msgstr[0] "Rozbaliť %d súborov"
 msgstr[1] "Rozbaliť %d súbor"
 msgstr[2] "Rozbaliť %d súbory"
 
-#: src/nautilus-file-undo-operations.c:2526
+#: src/nautilus-file-undo-operations.c:2517
 #, c-format
 msgid "Compress “%s”"
 msgstr "Komprimovať „%s“"
 
-#: src/nautilus-file-undo-operations.c:2530
+#: src/nautilus-file-undo-operations.c:2521
 #, c-format
 msgid "Compress %d file"
 msgid_plural "Compress %d files"
@@ -3090,55 +3125,55 @@ msgstr[0] "Komprimovať %d súborov"
 msgstr[1] "Komprimovať %d súbor"
 msgstr[2] "Komprimovať %d súbory"
 
-#: src/nautilus-file-undo-operations.c:2536
+#: src/nautilus-file-undo-operations.c:2527
 msgid "_Undo Compress"
 msgstr "_Vrátiť komprimovanie"
 
-#: src/nautilus-file-undo-operations.c:2537
+#: src/nautilus-file-undo-operations.c:2528
 msgid "_Redo Compress"
 msgstr "_Zopakovať komprimovanie"
 
-#: src/nautilus-file-utilities.c:642
+#: src/nautilus-file-utilities.c:643
 #, c-format
 msgid "Could not determine original location of “%s” "
 msgstr "Nepodarilo sa určiť pôvodné umiestnenie pre „%s“ "
 
-#: src/nautilus-file-utilities.c:646
+#: src/nautilus-file-utilities.c:647
 msgid "The item cannot be restored from trash"
 msgstr "Položku nie je možné obnoviť z koša"
 
 #. translators: these describe the contents of removable media
-#: src/nautilus-file-utilities.c:768
+#: src/nautilus-file-utilities.c:769
 msgid "Photo CD"
 msgstr "Photo CD"
 
-#: src/nautilus-file-utilities.c:772 src/nautilus-file-utilities.c:819
+#: src/nautilus-file-utilities.c:773 src/nautilus-file-utilities.c:820
 msgid "Contains digital photos"
 msgstr "Obsahuje digitálne fotografie"
 
-#: src/nautilus-file-utilities.c:776
+#: src/nautilus-file-utilities.c:777
 msgid "Contains music"
 msgstr "Obsahuje hudbu"
 
-#: src/nautilus-file-utilities.c:780
+#: src/nautilus-file-utilities.c:781
 msgid "Contains software to run"
 msgstr "Obsahuje softvér na spustenie"
 
-#: src/nautilus-file-utilities.c:784
+#: src/nautilus-file-utilities.c:785
 msgid "Contains software to install"
 msgstr "Obsahuje softvér na inštaláciu"
 
-#: src/nautilus-file-utilities.c:790
+#: src/nautilus-file-utilities.c:791
 #, c-format
 msgid "Detected as “%s”"
 msgstr "Rozpoznané ako „%s“"
 
 #. translators: these describe the contents of removable media
-#: src/nautilus-file-utilities.c:811
+#: src/nautilus-file-utilities.c:812
 msgid "Contains music and photos"
 msgstr "Obsahuje hudbu a fotografie"
 
-#: src/nautilus-file-utilities.c:815
+#: src/nautilus-file-utilities.c:816
 msgid "Contains photos and music"
 msgstr "Obsahuje fotografie a hudbu"
 
@@ -3173,43 +3208,35 @@ msgid "File names cannot contain “/”"
 msgstr "Názvy súborov nemôžu obsahovať znak „/“"
 
 #: src/nautilus-filename-validator.c:142
-msgid "A folder cannot be called “.”"
-msgstr "Priečinok nemôže byť nazvaný „.“"
+msgid "A folder cannot be called “.” or “..”"
+msgstr "Priečinok sa nemôže nazývať „.“ ani „..“"
 
 #: src/nautilus-filename-validator.c:143
-msgid "A file cannot be called “.”"
-msgstr "Súbor nemôže byť nazvaný „.“"
+msgid "A file cannot be called “.” or “..”"
+msgstr "Súbor sa nemôže nazývať „.“ ani „..“"
 
 #: src/nautilus-filename-validator.c:148
-msgid "A folder cannot be called “..”"
-msgstr "Priečinok nemôže byť nazvaný „..“"
-
-#: src/nautilus-filename-validator.c:149
-msgid "A file cannot be called “..”"
-msgstr "Súbor nemôže byť nazvaný „..“"
-
-#: src/nautilus-filename-validator.c:154
 msgid "Folder name is too long"
 msgstr "Názov priečinka je príliš dlhý"
 
-#: src/nautilus-filename-validator.c:155
+#: src/nautilus-filename-validator.c:149
 msgid "File name is too long"
 msgstr "Názov súboru je príliš dlhý"
 
 #. We must warn about the side effect
-#: src/nautilus-filename-validator.c:161
+#: src/nautilus-filename-validator.c:155
 msgid "Folders with “.” at the beginning of their name are hidden"
 msgstr "Priečinky s názvami začínajúcimi znakom „.“ sú skryté"
 
-#: src/nautilus-filename-validator.c:162
+#: src/nautilus-filename-validator.c:156
 msgid "Files with “.” at the beginning of their name are hidden"
 msgstr "Súbory s názvami začínajúcimi znakom „.“ sú skryté"
 
-#: src/nautilus-filename-validator.c:171
+#: src/nautilus-filename-validator.c:199
 msgid "A folder with that name already exists"
 msgstr "Priečinok s takým názvom už existuje"
 
-#: src/nautilus-filename-validator.c:172
+#: src/nautilus-filename-validator.c:200
 msgid "A file with that name already exists"
 msgstr "Súbor s takým názvom už existuje"
 
@@ -3217,43 +3244,47 @@ msgstr "Súbor s takým názvom už existuje"
 msgid "Searching…"
 msgstr "Hľadá sa…"
 
-#: src/nautilus-files-view.c:367 src/nautilus-window-slot.c:912
+#: src/nautilus-files-view.c:367 src/nautilus-window-slot.c:900
 #: src/resources/ui/nautilus-properties-widget.blp:12
 msgid "Loading…"
 msgstr "Načítava sa…"
 
-#: src/nautilus-files-view.c:1808
+#: src/nautilus-files-view.c:955
+msgid "Empty Text File"
+msgstr "Prázdny textový súbor"
+
+#: src/nautilus-files-view.c:1813
 msgid "Examples: "
 msgstr "Príklady: "
 
-#: src/nautilus-files-view.c:2835 src/nautilus-files-view.c:2841
-#: src/nautilus-files-view.c:2847 src/nautilus-files-view.c:2853
+#: src/nautilus-files-view.c:2860 src/nautilus-files-view.c:2866
+#: src/nautilus-files-view.c:2872 src/nautilus-files-view.c:2878
 msgid "Could not paste files"
 msgstr "Nepodarilo sa vložiť súbory"
 
-#: src/nautilus-files-view.c:2836
+#: src/nautilus-files-view.c:2861
 msgid "Cannot paste files into Starred"
 msgstr "Nie je možné vložiť súbory do Označené hviezdičkou"
 
-#: src/nautilus-files-view.c:2842
+#: src/nautilus-files-view.c:2867
 msgid "Cannot paste files into Recent"
 msgstr "Nie je možné vložiť súbory do Nedávnych"
 
-#: src/nautilus-files-view.c:2848
+#: src/nautilus-files-view.c:2873
 msgid "Cannot paste files into Trash"
 msgstr "Nie je možné vložiť súbory do koša"
 
-#: src/nautilus-files-view.c:2854
+#: src/nautilus-files-view.c:2879
 msgid "Permissions do not allow pasting files in this directory"
 msgstr "Oprávnenia neumožňujú vkladanie súborov do tohto adresára"
 
-#: src/nautilus-files-view.c:3447 src/nautilus-files-view.c:3494
+#: src/nautilus-files-view.c:3459 src/nautilus-files-view.c:3506
 #, c-format
 msgid "“%s” selected"
 msgstr "„%s“ vybraný"
 
 # je na začiatku vety v stavovej lište
-#: src/nautilus-files-view.c:3451
+#: src/nautilus-files-view.c:3463
 #, c-format
 msgid "%'d folder selected"
 msgid_plural "%'d folders selected"
@@ -3261,7 +3292,7 @@ msgstr[0] "Vybraných %'d priečinkov"
 msgstr[1] "Vybraný %'d priečinok"
 msgstr[2] "Vybrané %'d priečinky"
 
-#: src/nautilus-files-view.c:3465
+#: src/nautilus-files-view.c:3477
 #, c-format
 msgid "(containing %'d item)"
 msgid_plural "(containing %'d items)"
@@ -3270,7 +3301,7 @@ msgstr[1] "(obsahujúci %'d položku)"
 msgstr[2] "(obsahujúci %'d položky)"
 
 #. translators: this is preceded with a string of form 'N folders' (N more than 1)
-#: src/nautilus-files-view.c:3480
+#: src/nautilus-files-view.c:3492
 #, c-format
 msgid "(containing a total of %'d item)"
 msgid_plural "(containing a total of %'d items)"
@@ -3278,7 +3309,7 @@ msgstr[0] "(obsahujúce celkom %'d položiek)"
 msgstr[1] "(obsahujúce celkom %'d položku)"
 msgstr[2] "(obsahujúce celkom %'d položky)"
 
-#: src/nautilus-files-view.c:3499
+#: src/nautilus-files-view.c:3511
 #, c-format
 msgid "%'d item selected"
 msgid_plural "%'d items selected"
@@ -3288,7 +3319,7 @@ msgstr[2] "Vybrané %'d položky"
 
 # nasleduje za čiarkou, preto malé písmeno
 #. Folders selected also, use "other" terminology
-#: src/nautilus-files-view.c:3508
+#: src/nautilus-files-view.c:3520
 #, c-format
 msgid "%'d other item selected"
 msgid_plural "%'d other items selected"
@@ -3300,7 +3331,7 @@ msgstr[2] "vybrané %'d iné položky"
 #. * needs to use something other than parentheses. The
 #. * the message in parentheses is the size of the selected items.
 #.
-#: src/nautilus-files-view.c:3523
+#: src/nautilus-files-view.c:3535
 #, c-format
 msgid "(%s)"
 msgstr "(%s)"
@@ -3312,102 +3343,101 @@ msgstr "(%s)"
 #. * message about the number of other items and the
 #. * total size of those items.
 #.
-#: src/nautilus-files-view.c:3573
+#: src/nautilus-files-view.c:3585
 #, c-format
 msgid "%s, %s"
 msgstr "%s, %s"
 
-#: src/nautilus-files-view.c:3649
+#: src/nautilus-files-view.c:3661
 msgid "Search _Settings"
 msgstr "Nastavenia _vyhľadávania"
 
-#: src/nautilus-files-view.c:3661
+#: src/nautilus-files-view.c:3673
 msgid "Search _Everywhere"
 msgstr "Hľa_dať všade"
 
-#: src/nautilus-files-view.c:3691
+#: src/nautilus-files-view.c:3703
 msgid "More locations can be added to search in the settings"
 msgstr "Viac prehľadávaných umiestnení pridáte v nastaveniach"
 
 #. Translators: %s is the name of the search location formatted for display
-#: src/nautilus-files-view.c:3699
+#: src/nautilus-files-view.c:3711
 #, c-format
 msgid "No matches in “%s”"
 msgstr "Žiadna zhoda s „%s“"
 
-#: src/nautilus-files-view.c:3707
+#: src/nautilus-files-view.c:3719
 #: src/resources/ui/nautilus-search-types-dialog.blp:66
 msgid "No Results Found"
 msgstr "Nenašli sa žiadne výsledky"
 
-#: src/nautilus-files-view.c:3712
+#: src/nautilus-files-view.c:3724
 msgid "Trash is Empty"
 msgstr "Kôš je prázdny"
 
-#: src/nautilus-files-view.c:3718
+#: src/nautilus-files-view.c:3730
 msgid "No Starred Files"
 msgstr "Žiadne súbory označené hviezdičkou"
 
-#: src/nautilus-files-view.c:3724
+#: src/nautilus-files-view.c:3736
 msgid "No Recent Files"
 msgstr "Žiadne nedávne súbory"
 
-#: src/nautilus-files-view.c:3730
+#: src/nautilus-files-view.c:3742
 msgid "No Known Connections"
 msgstr "Žiadne známe pripojenia"
 
-#: src/nautilus-files-view.c:3731
+#: src/nautilus-files-view.c:3743
 msgid "Enter an address to connect to a network location."
 msgstr "Ak sa chcete pripojiť k sieťovému umiestneniu, zadajte jeho adresu."
 
-#: src/nautilus-files-view.c:3736
+#: src/nautilus-files-view.c:3748
 msgid "Folder is Empty"
 msgstr "Priečinok je prázdny"
 
 # dialog title
-#: src/nautilus-files-view.c:5787
+#: src/nautilus-files-view.c:5861
 msgid "Select Move Destination"
 msgstr "Výber cieľa pre presun"
 
 # dialog title
-#: src/nautilus-files-view.c:5791
+#: src/nautilus-files-view.c:5865
 msgid "Select Copy Destination"
 msgstr "Výber cieľa pre kopírovanie"
 
-#: src/nautilus-files-view.c:5802 src/nautilus-files-view.c:6167
-#: src/nautilus-portal.c:477 src/nautilus-properties.c:3935
+#: src/nautilus-files-view.c:5876 src/nautilus-files-view.c:6244
+#: src/nautilus-portal.c:480 src/nautilus-properties.c:3998
 #: src/resources/ui/nautilus-files-view-select-items.blp:24
 msgid "_Select"
 msgstr "_Vybrať"
 
 # dialog title
-#: src/nautilus-files-view.c:6166
+#: src/nautilus-files-view.c:6243
 msgid "Select Extract Destination"
 msgstr "Výber cieľa rozbaľovania"
 
-#: src/nautilus-files-view.c:6242
+#: src/nautilus-files-view.c:6319
 msgid "Error sending email."
 msgstr "Chyba počas odosielania emailu."
 
 #. Translators: %s is a file name formatted for display
-#: src/nautilus-files-view.c:6541
+#: src/nautilus-files-view.c:6618
 #, c-format
 msgid "Unable to remove “%s”"
 msgstr "Nepodarilo sa odstrániť „%s“"
 
-#: src/nautilus-files-view.c:6584
+#: src/nautilus-files-view.c:6661
 msgid "Unable to stop drive"
 msgstr "Nie je možné zastaviť jednotku"
 
 #. Translators: %s is a file name formatted for display
-#: src/nautilus-files-view.c:6694 src/nautilus-sidebar.c:1730
-#: src/nautilus-sidebar.c:2608
+#: src/nautilus-files-view.c:6771 src/nautilus-sidebar.c:1726
 #, c-format
 msgid "Unable to start “%s”"
 msgstr "Nepodarilo sa spustiť „%s“"
 
 # https://bugzilla.gnome.org/show_bug.cgi?id=743557
-#: src/nautilus-files-view.c:7795
+#: src/nautilus-files-view.c:7877
 #, c-format
 msgid "New Folder with Selection (%'d Item)"
 msgid_plural "New Folder with Selection (%'d Items)"
@@ -3415,98 +3445,108 @@ msgstr[0] "Nový priečinok s výberom (%'d položiek)"
 msgstr[1] "Nový priečinok s výberom (jedna položka)"
 msgstr[2] "Nový priečinok s výberom (%'d položky)"
 
-#: src/nautilus-files-view.c:7850
+#: src/nautilus-files-view.c:7932
 #, c-format
 msgid "Open With %s"
 msgstr "Otvoriť aplikáciou %s"
 
-#: src/nautilus-files-view.c:7861
+#: src/nautilus-files-view.c:7943
 msgid "Run"
 msgstr "Spustiť"
 
-#: src/nautilus-files-view.c:7866
+#: src/nautilus-files-view.c:7948
 #: src/resources/ui/nautilus-operations-ui-manager-request-passphrase.blp:17
 msgid "Extract"
 msgstr "Rozbaliť"
 
-#: src/nautilus-files-view.c:7867
+#: src/nautilus-files-view.c:7949
 msgid "Extract to…"
 msgstr "Rozbaliť do…"
 
-#: src/nautilus-files-view.c:7871
-#: src/resources/menu/nautilus-files-view-context-menus.ui:98
+#: src/nautilus-files-view.c:7953
+#: src/resources/menu/nautilus-files-view-context-menus.ui:88
 msgid "Open"
 msgstr "Otvoriť"
 
-#: src/nautilus-files-view.c:7950 src/nautilus-sidebar.c:3054
-#: src/resources/menu/nautilus-files-view-context-menus.ui:164
+#: src/nautilus-files-view.c:8029 src/nautilus-sidebar.c:3025
+#: src/resources/menu/nautilus-files-view-context-menus.ui:154
 msgid "_Start"
 msgstr "_Spustiť"
 
-#: src/nautilus-files-view.c:7956
+#: src/nautilus-files-view.c:8035
 msgid "_Connect"
 msgstr "P_ripojiť"
 
-#: src/nautilus-files-view.c:7962
+#: src/nautilus-files-view.c:8041
 msgid "_Start Multi-disk Drive"
 msgstr "_Spustiť viacdiskovú jednotku"
 
-#: src/nautilus-files-view.c:7968
+#: src/nautilus-files-view.c:8047
 msgid "U_nlock Drive"
 msgstr "Odomk_núť jednotku"
 
-#: src/nautilus-files-view.c:7986
+#: src/nautilus-files-view.c:8065
 msgid "Stop Drive"
 msgstr "Zastaviť jednotku"
 
-#: src/nautilus-files-view.c:7992 src/nautilus-sidebar.c:3085
+#: src/nautilus-files-view.c:8071 src/nautilus-sidebar.c:3056
 msgid "_Safely Remove Drive"
 msgstr "_Bezpečne odobrať vybranú jednotku"
 
-#: src/nautilus-files-view.c:7998
+#: src/nautilus-files-view.c:8077
 msgid "_Disconnect"
 msgstr "O_dpojiť"
 
-#: src/nautilus-files-view.c:8004
+#: src/nautilus-files-view.c:8083
 msgid "_Stop Multi-disk Drive"
 msgstr "Za_staviť viacdiskovú jednotku"
 
-#: src/nautilus-files-view.c:8010
+#: src/nautilus-files-view.c:8089
 msgid "_Lock Drive"
 msgstr "_Zamknúť jednotku"
 
+# tooltip
+#: src/nautilus-files-view.c:9737
+msgid "View items as a grid of icons"
+msgstr "Zobrazí položky ako mriežku ikôn"
+
+# tooltip
+#: src/nautilus-files-view.c:9748
+msgid "View items as a list"
+msgstr "Zobrazí položky ako zoznam"
+
 #. Translator: This is the filename used for when you dnd text to a directory
-#: src/nautilus-files-view-dnd.c:100
+#: src/nautilus-files-view-dnd.c:45
 msgid "Dropped Text.txt"
 msgstr "Pustený text.txt"
 
-#: src/nautilus-files-view-dnd.c:183
+#: src/nautilus-files-view-dnd.c:189
 msgid "Drag and drop is not supported."
 msgstr "Funkcia „Ťahaj a pusť“ nie je podporovaná."
 
-#: src/nautilus-files-view-dnd.c:184
+#: src/nautilus-files-view-dnd.c:190
 msgid "An invalid drag type was used."
 msgstr "Bol použitý neplatný typ ťahania."
 
 # tooltip
-#: src/nautilus-floating-bar.c:391
+#: src/nautilus-floating-bar.c:390
 msgctxt "Stop an ongoing operation"
 msgid "Stop"
 msgstr "Zastaví"
 
-#: src/nautilus-grid-view.c:521 src/nautilus-list-view.c:385
-#: src/nautilus-network-view.c:350
+#: src/nautilus-grid-view.c:514 src/nautilus-list-view.c:385
+#: src/nautilus-network-view.c:349
 msgid "Content View"
 msgstr "Zobrazenie obsahu"
 
-#: src/nautilus-grid-view.c:523 src/nautilus-list-view.c:387
-#: src/nautilus-network-view.c:352
+#: src/nautilus-grid-view.c:516 src/nautilus-list-view.c:387
+#: src/nautilus-network-view.c:351
 msgid "View of the current location"
 msgstr "Zobrazenie aktuálneho umiestnenia"
 
 #. Translators: this refers to captions under icons.
 #. Translators: this is referred to the permissions the user has in a directory.
-#: src/nautilus-grid-view-captions-dialog.c:36 src/nautilus-properties.c:403
+#: src/nautilus-grid-view-captions-dialog.c:36 src/nautilus-properties.c:418
 msgid "None"
 msgstr "Žiadne"
 
@@ -3558,7 +3598,7 @@ msgstr ""
 msgid "_Learn More"
 msgstr "_Zistiť viac"
 
-#: src/nautilus-location-banner.c:272 src/nautilus-sidebar.c:3008
+#: src/nautilus-location-banner.c:272 src/nautilus-sidebar.c:2979
 msgid "_Empty Trash…"
 msgstr "_Vyprázdniť kôš…"
 
@@ -3567,11 +3607,11 @@ msgid "_Trash Settings"
 msgstr "Nas_tavenia koša"
 
 # tooltip
-#: src/nautilus-location-entry.c:811 src/nautilus-query-editor.c:680
+#: src/nautilus-location-entry.c:808 src/nautilus-query-editor.c:684
 msgid "Clear Entry"
 msgstr "Vymazať vstup"
 
-#: src/nautilus-location-entry.c:820
+#: src/nautilus-location-entry.c:817
 msgid "Go to Location"
 msgstr "Prejsť do umiestnenia"
 
@@ -3611,39 +3651,39 @@ msgstr "PDF / PostScript"
 msgid "Picture"
 msgstr "Obrázok"
 
-#: src/nautilus-mime-actions.c:275
+#: src/nautilus-mime-actions.c:277
 msgid "Text File"
 msgstr "Textový súbor"
 
-#: src/nautilus-mime-actions.c:659
+#: src/nautilus-mime-actions.c:661
 msgid "This link cannot be used because it has no target."
 msgstr "Tento odkaz nie je možné použiť, pretože nemá cieľ."
 
-#: src/nautilus-mime-actions.c:663
+#: src/nautilus-mime-actions.c:665
 #, c-format
 msgid "This link cannot be used because its target “%s” doesn’t exist."
 msgstr "Tento odkaz nie je možné použiť, pretože jeho cieľ „%s“ neexistuje."
 
-#: src/nautilus-mime-actions.c:671
+#: src/nautilus-mime-actions.c:673
 #, c-format
 msgid "The link “%s” is broken. Move it to Trash?"
 msgstr "Odkaz „%s“ je poškodený. Presunúť ho do koša?"
 
-#: src/nautilus-mime-actions.c:675
-#: src/resources/menu/nautilus-files-view-context-menus.ui:231
+#: src/nautilus-mime-actions.c:677
+#: src/resources/menu/nautilus-files-view-context-menus.ui:221
 msgid "Mo_ve to Trash"
 msgstr "Presunúť do _koša"
 
-#: src/nautilus-mime-actions.c:682
+#: src/nautilus-mime-actions.c:684
 #, c-format
 msgid "The link “%s” is broken."
 msgstr "Odkaz „%s“ je poškodený."
 
-#: src/nautilus-mime-actions.c:1104
+#: src/nautilus-mime-actions.c:1106
 msgid "Are you sure you want to open all files?"
 msgstr "Naozaj chcete otvoriť všetky súbory?"
 
-#: src/nautilus-mime-actions.c:1108
+#: src/nautilus-mime-actions.c:1110
 #, c-format
 msgid "This will open %d separate tab and window."
 msgid_plural "This will open %d separate tabs and windows."
@@ -3651,7 +3691,7 @@ msgstr[0] "Týmto sa otvorí %d samostatných kariet a okien."
 msgstr[1] "Týmto sa otvorí %d samostatná karta a okno."
 msgstr[2] "Týmto sa otvoria %d samostatné karty a okná."
 
-#: src/nautilus-mime-actions.c:1113
+#: src/nautilus-mime-actions.c:1115
 #, c-format
 msgid "This will open %d separate tab."
 msgid_plural "This will open %d separate tabs."
@@ -3659,7 +3699,7 @@ msgstr[0] "Týmto sa otvorí %d samostatných kariet."
 msgstr[1] "Týmto sa otvorí %d samostatná karta."
 msgstr[2] "Týmto sa otvoria %d samostatné karty."
 
-#: src/nautilus-mime-actions.c:1118
+#: src/nautilus-mime-actions.c:1120
 #, c-format
 msgid "This will open %d separate window."
 msgid_plural "This will open %d separate windows."
@@ -3667,42 +3707,42 @@ msgstr[0] "Týmto sa otvorí %d samostatných okien."
 msgstr[1] "Týmto sa otvorí %d samostatné okno."
 msgstr[2] "Týmto sa otvoria %d samostatné okná."
 
-#: src/nautilus-mime-actions.c:1125
+#: src/nautilus-mime-actions.c:1127
 msgid "_Open All"
 msgstr "_Otvoriť všetko"
 
-#: src/nautilus-mime-actions.c:1186
+#: src/nautilus-mime-actions.c:1188
 #, c-format
 msgid "Could Not Display “%s”"
 msgstr "Nepodarilo sa zobraziť „%s“"
 
-#: src/nautilus-mime-actions.c:1280
+#: src/nautilus-mime-actions.c:1282
 msgid "The file is of an unknown type"
 msgstr "Súbor je neznámeho typu"
 
-#: src/nautilus-mime-actions.c:1285
+#: src/nautilus-mime-actions.c:1287
 #, c-format
 msgid "There is no app installed for “%s” files"
 msgstr "Pre súbory „%s“ nie je nainštalovaná žiadna aplikácia"
 
-#: src/nautilus-mime-actions.c:1290
+#: src/nautilus-mime-actions.c:1292
 msgid "_Select App"
 msgstr "_Vybrať aplikáciu"
 
-#: src/nautilus-mime-actions.c:1326
+#: src/nautilus-mime-actions.c:1328
 msgid "There was an internal error trying to search for apps:"
 msgstr "Pri pokuse vyhľadať aplikácie nastala vnútorná chyba:"
 
-#: src/nautilus-mime-actions.c:1328
+#: src/nautilus-mime-actions.c:1330
 msgid "Unable to search for app"
 msgstr "Nie je možné vyhľadať aplikáciu"
 
 # desktop entry name
-#: src/nautilus-mime-actions.c:1432
+#: src/nautilus-mime-actions.c:1434
 msgid "_Search in Software"
 msgstr "Vy_hľadať v aplikácii Softvér"
 
-#: src/nautilus-mime-actions.c:1435
+#: src/nautilus-mime-actions.c:1437
 #, c-format
 msgid ""
 "There is no app installed for “%s” files. Do you want to search for an app "
@@ -3712,21 +3752,21 @@ msgstr ""
 "aplikáciu, ktorá otvorí tento súbor?"
 
 #. if it wasn't cancelled show a dialog
-#: src/nautilus-mime-actions.c:1810 src/nautilus-mime-actions.c:2108
+#: src/nautilus-mime-actions.c:1812 src/nautilus-mime-actions.c:2110
 #: src/nautilus-network-address-bar.c:80
 msgid "Unable to access location"
 msgstr "Nepodarilo sa získať prístup k umiestneniu"
 
-#: src/nautilus-mime-actions.c:2198
+#: src/nautilus-mime-actions.c:2200
 msgid "Unable to start location"
 msgstr "Nepodarilo sa spustiť umiestnenie"
 
-#: src/nautilus-mime-actions.c:2290
+#: src/nautilus-mime-actions.c:2292
 #, c-format
 msgid "Opening “%s”."
 msgstr "Otvára sa „%s“."
 
-#: src/nautilus-mime-actions.c:2294
+#: src/nautilus-mime-actions.c:2296
 #, c-format
 msgid "Opening %d item."
 msgid_plural "Opening %d items."
@@ -3753,42 +3793,42 @@ msgstr "_Zrušiť"
 msgid "Unable to get remote server location"
 msgstr "Nepodarilo sa získať umiestnenie vzdialeného servera"
 
-#: src/nautilus-network-address-bar.c:296
+#: src/nautilus-network-address-bar.c:304
 msgid "AppleTalk"
 msgstr "AppleTalk"
 
-#: src/nautilus-network-address-bar.c:302
+#: src/nautilus-network-address-bar.c:310
 msgid "File Transfer Protocol"
 msgstr "Protokol prenosu súborov (FTP)"
 
 #. Translators: do not translate ftp:// and ftps://
-#: src/nautilus-network-address-bar.c:304
+#: src/nautilus-network-address-bar.c:312
 msgid "ftp:// or ftps://"
 msgstr "ftp:// alebo ftps://"
 
-#: src/nautilus-network-address-bar.c:310
+#: src/nautilus-network-address-bar.c:318
 msgid "Network File System"
 msgstr "Systém sieťových súborov (NFS)"
 
-#: src/nautilus-network-address-bar.c:316
+#: src/nautilus-network-address-bar.c:324
 msgid "Samba"
 msgstr "Samba"
 
-#: src/nautilus-network-address-bar.c:322
+#: src/nautilus-network-address-bar.c:330
 msgid "SSH File Transfer Protocol"
 msgstr "Protokol prenosu súborov SSH"
 
 #. Translators: do not translate sftp:// and ssh://
-#: src/nautilus-network-address-bar.c:324
+#: src/nautilus-network-address-bar.c:332
 msgid "sftp:// or ssh://"
 msgstr "sftp:// alebo ssh://"
 
-#: src/nautilus-network-address-bar.c:330
+#: src/nautilus-network-address-bar.c:338
 msgid "WebDAV"
 msgstr "WebDAV"
 
 #. Translators: do not translate dav:// and davs://
-#: src/nautilus-network-address-bar.c:332
+#: src/nautilus-network-address-bar.c:340
 msgid "dav:// or davs://"
 msgstr "dav:// alebo davs://"
 
@@ -3798,16 +3838,16 @@ msgid "Online Account"
 msgstr "Online účet"
 
 #. Translators: This refers to network places which are currently mounted
-#: src/nautilus-network-view.c:264
+#: src/nautilus-network-view.c:263
 msgid "Connected"
 msgstr "Pripojené"
 
 #. Translators: This refers to network servers the user has previously connected to
-#: src/nautilus-network-view.c:271
+#: src/nautilus-network-view.c:270
 msgid "Previous"
 msgstr "Naposledy použité"
 
-#: src/nautilus-network-view.c:277
+#: src/nautilus-network-view.c:276
 msgid "Available on Current Network"
 msgstr "Dostupné v súčasnej sieti"
 
@@ -3895,59 +3935,59 @@ msgstr "Novší súbor s rovnakým názvom v „%s“ už existuje."
 msgid "Another file with the same name already exists in “%s”."
 msgstr "Ďalší súbor s rovnakým názvom v „%s“ už existuje."
 
-#: src/nautilus-operations-ui-manager.c:282
-#: src/resources/ui/nautilus-properties-widget.blp:404
+#: src/nautilus-operations-ui-manager.c:264
+#: src/resources/ui/nautilus-properties-widget.blp:429
 msgid "Original Folder"
 msgstr "Pôvodný priečinok"
 
-#: src/nautilus-operations-ui-manager.c:283
-#: src/nautilus-operations-ui-manager.c:315
+#: src/nautilus-operations-ui-manager.c:265
+#: src/nautilus-operations-ui-manager.c:297
 msgid "Contents:"
 msgstr "Obsah:"
 
-#: src/nautilus-operations-ui-manager.c:287
+#: src/nautilus-operations-ui-manager.c:269
 msgid "Original File"
 msgstr "Pôvodný súbor"
 
-#: src/nautilus-operations-ui-manager.c:288
-#: src/nautilus-operations-ui-manager.c:320
+#: src/nautilus-operations-ui-manager.c:270
+#: src/nautilus-operations-ui-manager.c:302
 msgid "Size:"
 msgstr "Veľkosť:"
 
-#: src/nautilus-operations-ui-manager.c:293
-#: src/nautilus-operations-ui-manager.c:325
+#: src/nautilus-operations-ui-manager.c:275
+#: src/nautilus-operations-ui-manager.c:307
 msgid "Type:"
 msgstr "Typ:"
 
-#: src/nautilus-operations-ui-manager.c:296
-#: src/nautilus-operations-ui-manager.c:328
+#: src/nautilus-operations-ui-manager.c:278
+#: src/nautilus-operations-ui-manager.c:310
 msgid "Last modified:"
 msgstr "Posledná zmena:"
 
-#: src/nautilus-operations-ui-manager.c:314
+#: src/nautilus-operations-ui-manager.c:296
 msgid "Merge With"
 msgstr "Zlúčiť s"
 
-#: src/nautilus-operations-ui-manager.c:314
-#: src/nautilus-operations-ui-manager.c:319
+#: src/nautilus-operations-ui-manager.c:296
+#: src/nautilus-operations-ui-manager.c:301
 #: src/resources/ui/nautilus-batch-rename-dialog.blp:294
 msgid "Replace With"
 msgstr "Nahradiť s"
 
-#: src/nautilus-operations-ui-manager.c:393
+#: src/nautilus-operations-ui-manager.c:368
 msgid "Merge Folder"
 msgstr "Zlúčenie priečinka"
 
-#: src/nautilus-operations-ui-manager.c:394
-#: src/nautilus-operations-ui-manager.c:399
+#: src/nautilus-operations-ui-manager.c:369
+#: src/nautilus-operations-ui-manager.c:374
 msgid "File and Folder Conflict"
 msgstr "Konflikt súborov a priečinkov"
 
-#: src/nautilus-operations-ui-manager.c:400
+#: src/nautilus-operations-ui-manager.c:375
 msgid "File Conflict"
 msgstr "Konflikt súborov"
 
-#: src/nautilus-operations-ui-manager.c:586
+#: src/nautilus-operations-ui-manager.c:562
 msgid ""
 "Password-protected archives are not yet supported. This list contains apps "
 "that can open the archive."
@@ -3955,39 +3995,39 @@ msgstr ""
 "Archívy chránené heslom zatiaľ nie sú podporované. Tento zoznam obsahuje "
 "aplikácie, ktoré dokážu archív otvoriť."
 
-#: src/nautilus-operations-ui-manager.c:655
+#: src/nautilus-operations-ui-manager.c:631
 #, c-format
 msgid "“%s” is password-protected."
 msgstr "„%s“ je chránený heslom."
 
-#: src/nautilus-pathbar.c:314
+#: src/nautilus-pathbar.c:316
 msgid "Current Folder Menu"
 msgstr "Ponuka aktuálneho priečinka"
 
 #. Translators: This is the label used in the pathbar when seeing
 #. * the root directory (also known as /)
-#: src/nautilus-pathbar.c:406 src/nautilus-properties.c:868
+#: src/nautilus-pathbar.c:408 src/nautilus-properties.c:891
 msgid "Operating System"
 msgstr "Operačný systém"
 
 #. Translators: This is the filesystem root directory (also known
 #. * as /) when seen as administrator
-#: src/nautilus-pathbar.c:413
+#: src/nautilus-pathbar.c:415
 msgid "Administrator Root"
 msgstr "Koreňový adresár správcu"
 
-#: src/nautilus-portal.c:477 src/nautilus-sidebar.c:2836
-#: src/nautilus-sidebar.c:2949
-#: src/resources/menu/nautilus-files-view-context-menus.ui:92
-#: src/resources/ui/nautilus-app-chooser.blp:25
+#: src/nautilus-portal.c:480 src/nautilus-sidebar.c:2807
+#: src/nautilus-sidebar.c:2920
+#: src/resources/menu/nautilus-files-view-context-menus.ui:82
+#: src/resources/ui/nautilus-app-chooser.blp:27
 msgid "_Open"
 msgstr "_Otvoriť"
 
-#: src/nautilus-portal.c:481
+#: src/nautilus-portal.c:484
 msgid "_Save"
 msgstr "_Uložiť"
 
-#: src/nautilus-portal.c:565
+#: src/nautilus-portal.c:568
 msgid "Open Read-Only"
 msgstr "Otvoriť iba na čítanie"
 
@@ -3997,33 +4037,25 @@ msgstr "Otvoriť iba na čítanie"
 msgid "Examples: “%s”, “%s”"
 msgstr "Príklady: „%s“, „%s“"
 
-#: src/nautilus-preferences-dialog.c:166
-msgid "Single-Click"
-msgstr "Jednoduché kliknutie"
-
-#: src/nautilus-preferences-dialog.c:166
-msgid "Double-Click"
-msgstr "Dvojité kliknutie"
-
-#: src/nautilus-preferences-dialog.c:168 src/nautilus-preferences-dialog.c:170
-#: src/nautilus-preferences-dialog.c:172
+#: src/nautilus-preferences-dialog.c:179 src/nautilus-preferences-dialog.c:181
+#: src/nautilus-preferences-dialog.c:183
 msgid "On This Device Only"
 msgstr "Iba na tomto zariadení"
 
-#: src/nautilus-preferences-dialog.c:168
+#: src/nautilus-preferences-dialog.c:179
 msgid "All Locations"
 msgstr "Všetky umiestnenia"
 
-#: src/nautilus-preferences-dialog.c:168 src/nautilus-preferences-dialog.c:170
-#: src/nautilus-preferences-dialog.c:172
+#: src/nautilus-preferences-dialog.c:179 src/nautilus-preferences-dialog.c:181
+#: src/nautilus-preferences-dialog.c:183
 msgid "Never"
 msgstr "Nikdy"
 
-#: src/nautilus-preferences-dialog.c:170
+#: src/nautilus-preferences-dialog.c:181
 msgid "All Files"
 msgstr "Všetky súbory"
 
-#: src/nautilus-preferences-dialog.c:172
+#: src/nautilus-preferences-dialog.c:183
 msgid "All Folders"
 msgstr "Všetky priečinky"
 
@@ -4041,16 +4073,16 @@ msgstr "Pripravuje sa"
 msgid "Operation Completed"
 msgstr "Operácia bola dokončená"
 
-#: src/nautilus-progress-persistence-handler.c:106
+#: src/nautilus-progress-persistence-handler.c:108
 #: src/nautilus-progress-persistence-handler.c:146
 msgid "File Operations"
 msgstr "Operácie so súbormi"
 
-#: src/nautilus-progress-persistence-handler.c:108
+#: src/nautilus-progress-persistence-handler.c:110
 msgid "Show Details"
 msgstr "Zobraziť podrobnosti"
 
-#: src/nautilus-progress-persistence-handler.c:111
+#: src/nautilus-progress-persistence-handler.c:113
 #, c-format
 msgid "%'d file operation active"
 msgid_plural "%'d file operations active"
@@ -4062,88 +4094,88 @@ msgstr[2] "%'d operácie so súbormi aktívne"
 msgid "All file operations have been completed"
 msgstr "Všetky operácie so súbormi boli dokončené"
 
-#: src/nautilus-properties.c:354
+#: src/nautilus-properties.c:369
 msgid "Read and Write"
 msgstr "Čítanie a zápis"
 
-#: src/nautilus-properties.c:358
+#: src/nautilus-properties.c:373
 msgid "Create and Delete Files"
 msgstr "Vytváranie a odstraňovanie súborov"
 
-#: src/nautilus-properties.c:362
+#: src/nautilus-properties.c:377
 msgid "Read and Write, No Access"
 msgstr "Čítanie/zápis, bez prístupu"
 
-#: src/nautilus-properties.c:369
+#: src/nautilus-properties.c:384
 msgid "Read-Only"
 msgstr "Iba na čítanie"
 
-#: src/nautilus-properties.c:373
+#: src/nautilus-properties.c:388
 msgid "Access Files"
 msgstr "Prístup k súborom"
 
-#: src/nautilus-properties.c:377
+#: src/nautilus-properties.c:392
 msgid "List Files Only"
 msgstr "Iba zobrazenie súborov"
 
-#: src/nautilus-properties.c:387
+#: src/nautilus-properties.c:402
 msgid "Write-Only"
 msgstr "Iba na zápis"
 
-#: src/nautilus-properties.c:391
+#: src/nautilus-properties.c:406
 msgid "Write-Only, No Access"
 msgstr "Iba na zápis, bez prístupu"
 
-#: src/nautilus-properties.c:398
+#: src/nautilus-properties.c:413
 msgid "Access-Only"
 msgstr "Iba na prístup"
 
-#: src/nautilus-properties.c:631
+#: src/nautilus-properties.c:611
 msgid "Custom icon removed"
 msgstr "Vlastná ikona bola odstránená"
 
-#: src/nautilus-properties.c:632 src/nautilus-window.c:813
-#: src/resources/ui/nautilus-window.blp:25
+#: src/nautilus-properties.c:612 src/nautilus-window.c:848
+#: src/resources/ui/nautilus-window.blp:30
 msgid "_Undo"
 msgstr "_Späť"
 
-#: src/nautilus-properties.c:666
+#: src/nautilus-properties.c:633
+msgid "Cannot Use This File"
+msgstr "Nie je možné použiť tento súbor"
+
+#: src/nautilus-properties.c:634 src/nautilus-properties.c:713
+msgid "You can only use local images as custom icons."
+msgstr "Ako vlastné ikony môžete použiť iba miestne obrázky."
+
+#: src/nautilus-properties.c:698
 msgid "You cannot assign more than one custom icon at a time!"
 msgstr "Nie je možné naraz priradiť viac ako jednu vlastnú ikonu!"
 
 # * Bug: https://bugzilla.gnome.org/show_bug.cgi?id=622384
-#: src/nautilus-properties.c:667
+#: src/nautilus-properties.c:699
 msgid "Please drop just one image to set a custom icon."
 msgstr ""
 "Aby ste nastavili vlastnú ikonu, pretiahnite a pusťte iba jeden obrázok, "
 "prosím."
 
-#: src/nautilus-properties.c:682
+#: src/nautilus-properties.c:712
 msgid "The file that you dropped is not local."
 msgstr "Súbor, ktorý ste pustili, nie je miestny."
 
-#: src/nautilus-properties.c:683 src/nautilus-properties.c:689
-msgid "You can only use local images as custom icons."
-msgstr "Ako vlastné ikony môžete použiť iba miestne obrázky."
-
-#: src/nautilus-properties.c:688
-msgid "The file that you dropped is not an image."
-msgstr "Súbor, ktorý ste pustili, nie je obrázok."
-
 # tooltip
 #. Unmarks a file as starred (starred)
-#: src/nautilus-properties.c:737 src/nautilus-star-cell.c:72
-#: src/resources/menu/nautilus-files-view-context-menus.ui:261
+#: src/nautilus-properties.c:760 src/nautilus-star-cell.c:72
+#: src/resources/menu/nautilus-files-view-context-menus.ui:251
 msgid "Unstar"
 msgstr "Zruší označenie hviezdičkou"
 
 # tooltip
-#: src/nautilus-properties.c:737 src/nautilus-star-cell.c:72
+#: src/nautilus-properties.c:760 src/nautilus-star-cell.c:72
 msgctxt "Verb"
 msgid "Star"
 msgstr "Označí hviezdičkou"
 
-#: src/nautilus-properties.c:833
+#: src/nautilus-properties.c:856
 #, c-format
 msgid "%d Selected Item"
 msgid_plural "%d Selected Items"
@@ -4155,23 +4187,23 @@ msgstr[2] "%d vybrané položky"
 msgid "Cancel Group Change?"
 msgstr "Zrušiť zmenu skupiny?"
 
-#: src/nautilus-properties.c:1750
+#: src/nautilus-properties.c:1748
 msgid "Cancel Owner Change?"
 msgstr "Zrušiť zmenu vlastníka?"
 
-#: src/nautilus-properties.c:1900 src/nautilus-properties.c:1947
+#: src/nautilus-properties.c:1896 src/nautilus-properties.c:1943
 msgid "Multiple"
 msgstr "Viacero"
 
-#: src/nautilus-properties.c:2081
+#: src/nautilus-properties.c:2077
 msgid "Empty folder"
 msgstr "Prázdny priečinok"
 
-#: src/nautilus-properties.c:2085
+#: src/nautilus-properties.c:2081
 msgid "Contents unreadable"
 msgstr "Obsah nie je čitateľný"
 
-#: src/nautilus-properties.c:2097
+#: src/nautilus-properties.c:2093
 #, c-format
 msgid "%'d item, with size %s"
 msgid_plural "%'d items, totalling %s"
@@ -4179,55 +4211,55 @@ msgstr[0] "%'d položiek s veľkosťou %s"
 msgstr[1] "%'d položka s veľkosťou %s"
 msgstr[2] "%'d položky s veľkosťou %s"
 
-#: src/nautilus-properties.c:2107
+#: src/nautilus-properties.c:2103
 msgid "(some contents unreadable)"
 msgstr "(niektorý obsah nečitateľný)"
 
 #. Translators: %s will be filled with a filesystem type, such as 'ext4' or 'msdos'.
-#: src/nautilus-properties.c:2439
+#: src/nautilus-properties.c:2432
 #, c-format
 msgid "%s Filesystem"
 msgstr "Systém súborov %s"
 
-#: src/nautilus-properties.c:3545
+#: src/nautilus-properties.c:3540
 #, c-format
 msgid "The permissions of “%s” could not be determined."
 msgstr "Oprávnenia pre „%s“ nie je možné určiť."
 
-#: src/nautilus-properties.c:3934
+#: src/nautilus-properties.c:3997
 msgid "Select Custom Icon"
 msgstr "Vybrať vlastnú ikonu"
 
-#: src/nautilus-query-editor.c:138
+#: src/nautilus-query-editor.c:140
 msgid "Search may be slow and will not include subfolders or file contents"
 msgstr ""
 "Vyhľadávanie môže byť pomalé a nebude zahŕňať podpriečinky ani obsah súborov"
 
-#: src/nautilus-query-editor.c:145
+#: src/nautilus-query-editor.c:147
 msgid "Search may be slow and will not include file contents"
 msgstr "Vyhľadávanie môže byť pomalé a nebude zahŕňať obsah súborov"
 
-#: src/nautilus-query-editor.c:153
+#: src/nautilus-query-editor.c:155
 msgid "Remote Location"
 msgstr "Vzdialené umiestnenie"
 
-#: src/nautilus-query-editor.c:159
+#: src/nautilus-query-editor.c:161
 msgid "External Drive"
 msgstr "Externý disk"
 
-#: src/nautilus-query-editor.c:165
+#: src/nautilus-query-editor.c:167
 msgid "Folder Not in Search Locations"
 msgstr "Priečinok nie je v prehľadávaných umiestneniach"
 
-#: src/nautilus-query-editor.c:172
-msgid "Subfolders Not in Search Locations"
-msgstr "Podpriečinky nie sú v prehľadávaných umiestneniach"
+#: src/nautilus-query-editor.c:174
+msgid "Limited Search in this Folder"
+msgstr "Obmedzené vyhľadávanie v tomto priečinku"
 
-#: src/nautilus-query-editor.c:181
+#: src/nautilus-query-editor.c:183
 msgid "Some subfolders will not be included in search results"
 msgstr "Niektoré podpriečinky nebudú zahrnuté vo výsledkoch vyhľadávania"
 
-#: src/nautilus-query-editor.c:188
+#: src/nautilus-query-editor.c:190
 msgid ""
 "Search will be slower and will not include file contents for some folders"
 msgstr ""
@@ -4235,23 +4267,23 @@ msgstr ""
 "niektorých priečinkoch"
 
 #. translators: This opens the search panel in the Settings app.
-#: src/nautilus-query-editor.c:700
+#: src/nautilus-query-editor.c:704
 msgid "_Search Settings"
 msgstr "Na_stavenia vyhľadávania"
 
-#: src/nautilus-query-editor.c:713
+#: src/nautilus-query-editor.c:717
 msgid "Filter Search Results"
 msgstr "Filtrovať výsledky hľadania"
 
-#: src/nautilus-query-editor.c:720
+#: src/nautilus-query-editor.c:724
 msgid "Search Information"
 msgstr "Informácie o hľadaní"
 
-#: src/nautilus-query-editor.c:800
+#: src/nautilus-query-editor.c:804
 msgid "Search current folder"
 msgstr "Prehľadať aktuálny priečinok"
 
-#: src/nautilus-query-editor.c:801
+#: src/nautilus-query-editor.c:805
 msgid "Search everywhere"
 msgstr "Hľadať všade"
 
@@ -4270,15 +4302,15 @@ msgstr "Premenovanie súboru"
 msgid "Search for “%s”"
 msgstr "Hľadať „%s“"
 
-#: src/nautilus-search-popover.c:633
+#: src/nautilus-search-popover.c:638
 msgid "Date Used"
 msgstr "Dátum použitia"
 
-#: src/nautilus-search-popover.c:637
+#: src/nautilus-search-popover.c:642
 msgid "Date Created"
 msgstr "Dátum vytvorenia"
 
-#: src/nautilus-search-popover.c:641
+#: src/nautilus-search-popover.c:646
 msgid "Date Modified"
 msgstr "Dátum zmeny"
 
@@ -4361,7 +4393,7 @@ msgstr "Pridať novú záložku"
 #. Translators: This means that unlocking an encrypted storage
 #. * device failed. %s is the name of the device.
 #.
-#: src/nautilus-sidebar.c:1775
+#: src/nautilus-sidebar.c:1771
 #, c-format
 msgid "Error unlocking “%s”"
 msgstr "Chyba pri odomykaní zariadenia „%s“."
@@ -4370,7 +4402,7 @@ msgstr "Chyba pri odomykaní zariadenia „%s“."
 msgid "This name is already taken"
 msgstr "Tento názov je už zadaný"
 
-#: src/nautilus-sidebar.c:2010 src/nautilus-sidebar.c:2983
+#: src/nautilus-sidebar.c:2010 src/nautilus-sidebar.c:2954
 #: src/resources/ui/nautilus-batch-rename-dialog.blp:147
 #: src/resources/ui/nautilus-file-conflict-dialog.blp:31
 #: src/resources/ui/nautilus-rename-file-popover.blp:44
@@ -4387,138 +4419,145 @@ msgstr "Nie je možné zastaviť jednotku „%s“"
 msgid "Unable to poll “%s” for media changes"
 msgstr "Nepodarilo sa skontrolovať jednotku „%s“ na zmeny nosiča"
 
-#: src/nautilus-sidebar.c:2844 src/nautilus-sidebar.c:2957
-#: src/resources/menu/nautilus-files-view-context-menus.ui:103
+#: src/nautilus-sidebar.c:2815 src/nautilus-sidebar.c:2928
+#: src/resources/menu/nautilus-files-view-context-menus.ui:93
 #: src/resources/menu/nautilus-pathbar-context-menu.ui:10
 msgid "Open in New _Tab"
 msgstr "Otvoriť na novej _karte"
 
 # accelerator conflict
-#: src/nautilus-sidebar.c:2851 src/nautilus-sidebar.c:2966
-#: src/resources/menu/nautilus-files-view-context-menus.ui:108
+#: src/nautilus-sidebar.c:2822 src/nautilus-sidebar.c:2937
+#: src/resources/menu/nautilus-files-view-context-menus.ui:98
 #: src/resources/menu/nautilus-pathbar-context-menu.ui:6
 msgid "Open in New _Window"
 msgstr "Otvoriť v novom _okne"
 
 # label
-#: src/nautilus-sidebar.c:2978
+#: src/nautilus-sidebar.c:2949
 msgid "_Remove from Bookmarks"
 msgstr "Odst_rániť zo záložiek"
 
-#: src/nautilus-sidebar.c:2996
+#: src/nautilus-sidebar.c:2967
 msgid "File History _Settings…"
 msgstr "Nas_tavenia histórie súborov…"
 
-#: src/nautilus-sidebar.c:3006
+#: src/nautilus-sidebar.c:2977
 msgid "Trash _Settings…"
 msgstr "Nas_tavenia koša…"
 
-#: src/nautilus-sidebar.c:3019
-#: src/resources/menu/nautilus-files-view-context-menus.ui:149
+#: src/nautilus-sidebar.c:2990
+#: src/resources/menu/nautilus-files-view-context-menus.ui:139
 msgid "_Mount"
 msgstr "_Pripojiť"
 
-#: src/nautilus-sidebar.c:3028
-#: src/resources/menu/nautilus-files-view-context-menus.ui:154
+#: src/nautilus-sidebar.c:2999
+#: src/resources/menu/nautilus-files-view-context-menus.ui:144
 msgid "_Unmount"
 msgstr "Od_pojiť"
 
-#: src/nautilus-sidebar.c:3035
-#: src/resources/menu/nautilus-files-view-context-menus.ui:159
+#: src/nautilus-sidebar.c:3006
+#: src/resources/menu/nautilus-files-view-context-menus.ui:149
 msgid "_Eject"
 msgstr "Vy_sunúť"
 
-#: src/nautilus-sidebar.c:3045
-#: src/resources/menu/nautilus-files-view-context-menus.ui:174
+#: src/nautilus-sidebar.c:3016
+#: src/resources/menu/nautilus-files-view-context-menus.ui:164
 msgid "_Detect Media"
 msgstr "_Rozpoznať médium"
 
-#: src/nautilus-sidebar.c:3058
+#: src/nautilus-sidebar.c:3029
 msgid "_Power On"
 msgstr "_Zapnúť"
 
-#: src/nautilus-sidebar.c:3062
+#: src/nautilus-sidebar.c:3033
 msgid "_Connect Drive"
 msgstr "P_ripojiť jednotku"
 
-#: src/nautilus-sidebar.c:3066
+#: src/nautilus-sidebar.c:3037
 msgid "_Start Multi-disk Device"
 msgstr "_Spustiť zariadenia s viacerými diskami"
 
-#: src/nautilus-sidebar.c:3070
+#: src/nautilus-sidebar.c:3041
 msgid "_Unlock Device"
 msgstr "_Odomknúť zariadenie"
 
-#: src/nautilus-sidebar.c:3081
-#: src/resources/menu/nautilus-files-view-context-menus.ui:169
+#: src/nautilus-sidebar.c:3052
+#: src/resources/menu/nautilus-files-view-context-menus.ui:159
 msgid "_Stop"
 msgstr "_Stop"
 
-#: src/nautilus-sidebar.c:3089
+#: src/nautilus-sidebar.c:3060
 msgid "_Disconnect Drive"
 msgstr "O_dpojiť jednotku"
 
-#: src/nautilus-sidebar.c:3093
+#: src/nautilus-sidebar.c:3064
 msgid "_Stop Multi-disk Device"
 msgstr "Za_staviť zariadenie s viacerými diskami"
 
-#: src/nautilus-sidebar.c:3097
+#: src/nautilus-sidebar.c:3068
 msgid "_Lock Device"
 msgstr "_Uzamknúť zariadenie"
 
 # menu item
-#: src/nautilus-sidebar.c:3107
+#: src/nautilus-sidebar.c:3078
 msgid "Format…"
 msgstr "Formátovať…"
 
-#: src/nautilus-sidebar.c:3118
-#: src/resources/ui/nautilus-properties-widget.blp:36
+#: src/nautilus-sidebar.c:3089
+#: src/resources/ui/nautilus-properties-widget.blp:37
 msgid "Properties"
 msgstr "Vlastnosti"
 
-#: src/nautilus-sidebar.c:3646
+#: src/nautilus-sidebar.c:3610
 msgid "Device"
 msgstr "Zariadenie"
 
-#: src/nautilus-sidebar.c:3688
+#: src/nautilus-sidebar.c:3652
 msgid "Sidebar"
 msgstr "Postranný panel"
 
-#: src/nautilus-sidebar.c:3690
+#: src/nautilus-sidebar.c:3654
 msgid "List of common shortcuts, mountpoints, and bookmarks."
 msgstr "Zoznam spoločných skratiek, bodov pripojení a záložiek."
 
-#: src/nautilus-tag-manager.c:218
+#: src/nautilus-tag-manager.c:216
 msgid "starred"
 msgstr "označené hviezdičkou"
 
-#: src/nautilus-tag-manager.c:228
+#: src/nautilus-tag-manager.c:226
 msgid "unstarred"
 msgstr "zrušené označenie hviezdičkou"
 
-#: src/nautilus-ui-utilities.c:538
+#: src/nautilus-ui-utilities.c:537
 msgid "You can stop this operation by clicking cancel."
 msgstr "Túto operáciu môžete prerušiť kliknutím na Zrušiť."
 
+#. Translators: This refers to a capped amount of items
+#: src/nautilus-ui-utilities.c:973
+#, c-format
+msgctxt "badge_count"
+msgid "%u+"
+msgstr "%u+"
+
 # tooltip
-#: src/nautilus-window.c:151
+#: src/nautilus-window.c:149
 msgid "New tab"
 msgstr "Nová karta"
 
 # summary
-#: src/nautilus-window.c:152
+#: src/nautilus-window.c:150
 msgid "Close current view"
 msgstr "Zavrieť aktuálne zobrazenie"
 
 #. Translators: only one item has been moved to trash and %s is its name.
-#: src/nautilus-window.c:736
+#: src/nautilus-window.c:773
 #, c-format
 msgid "“%s” moved to trash"
 msgstr "Súbor „%s“ bol presunutý do koša"
 
 #. Translators: one or more items might have been moved to trash, and %d
 #. * is the count.
-#: src/nautilus-window.c:743
+#: src/nautilus-window.c:779
 #, c-format
 msgid "%d file moved to trash"
 msgid_plural "%d files moved to trash"
@@ -4527,14 +4566,14 @@ msgstr[1] "%d súbor bol presunutý do koša"
 msgstr[2] "%d súbory boli presunuté do koša"
 
 #. Translators: one item has been unstarred and %s is its name.
-#: src/nautilus-window.c:762
+#: src/nautilus-window.c:798
 #, c-format
 msgid "“%s” unstarred"
 msgstr "Zrušené označenie hviezdičkou položky „%s“"
 
 #. Translators: one or more items have been unstarred, and %d
 #. * is the count.
-#: src/nautilus-window.c:768
+#: src/nautilus-window.c:804
 #, c-format
 msgid "%d file unstarred"
 msgid_plural "%d files unstarred"
@@ -4542,30 +4581,25 @@ msgstr[0] "%d súborom zrušené označenie hviezdičkou"
 msgstr[1] "%d súboru zrušené označenie hviezdičkou"
 msgstr[2] "%d súborom zrušené označenie hviezdičkou"
 
-#: src/nautilus-window.c:823 src/resources/ui/nautilus-window.blp:30
+#: src/nautilus-window.c:857 src/resources/ui/nautilus-window.blp:35
 msgid "_Redo"
 msgstr "_Zopakovať"
 
-#: src/nautilus-window.c:1733 src/nautilus-window.c:1738
-#: src/nautilus-window.c:1743
-msgid "The GNOME Project"
-msgstr "Projekt GNOME"
-
-#: src/nautilus-window.c:1750
+#: src/nautilus-window.c:1746
 msgid "No plugins currently installed."
 msgstr "Momentálne nie sú nainštalované žiadne zásuvné moduly."
 
-#: src/nautilus-window.c:1754
+#: src/nautilus-window.c:1750
 msgid "Currently installed plugins:"
 msgstr "Aktuálne nainštalované zásuvné moduly:"
 
-#: src/nautilus-window.c:1756
+#: src/nautilus-window.c:1752
 msgid "For bug testing only, the following command can be used:"
 msgstr "Len pre testovanie chýb môže byť použitý nasledovný príkaz:"
 
 #. Translators should localize the following string which will be displayed at the bottom of
 #. * the about box to give credit to the translator(s).
-#: src/nautilus-window.c:1771
+#: src/nautilus-window.c:1767
 msgid "translator-credits"
 msgstr ""
 "Stanislav Višňovský\n"
@@ -4579,69 +4613,69 @@ msgstr ""
 "Matej Mrenica <matejm98mthw@gmail.com>\n"
 "Jose Riha <jose1711@gmail.com>"
 
-#: src/nautilus-window-slot.c:167
+#: src/nautilus-window-slot.c:164
 msgid "Parent folder"
 msgstr "Nadradený priečinok"
 
-#: src/nautilus-window-slot.c:168
+#: src/nautilus-window-slot.c:165
 #: src/resources/ui/nautilus-history-controls.blp:13
 msgid "Back"
 msgstr "Späť"
 
-#: src/nautilus-window-slot.c:169
+#: src/nautilus-window-slot.c:166
 #: src/resources/ui/nautilus-history-controls.blp:20
 msgid "Forward"
 msgstr "Dopredu"
 
-#: src/nautilus-window-slot.c:898 src/resources/ui/nautilus-file-chooser.blp:25
-#: src/resources/ui/nautilus-window.blp:128
+#: src/nautilus-window-slot.c:886 src/resources/ui/nautilus-file-chooser.blp:23
+#: src/resources/ui/nautilus-window.blp:154
 msgid "Search Everywhere"
 msgstr "Hľadať všade"
 
-#: src/nautilus-window-slot.c:899
+#: src/nautilus-window-slot.c:887
 msgid "Find files and folders in all search locations"
 msgstr "Hľadať súbory a priečinky vo všetkých umiestneniach vyhľadávania"
 
-#: src/nautilus-window-slot.c:902
+#: src/nautilus-window-slot.c:890
 msgid "Search Settings"
 msgstr "Nastavenia vyhľadávania"
 
-#: src/nautilus-window-slot.c:1833
+#: src/nautilus-window-slot.c:1727
 msgid "Unable to display the contents of this folder."
 msgstr "Nepodarilo sa zobraziť obsah tohto priečinka."
 
-#: src/nautilus-window-slot.c:1837
+#: src/nautilus-window-slot.c:1731
 msgid "This location doesn’t appear to be a folder."
 msgstr "Zdá sa, že toto umiestnenie nie je priečinkom."
 
-#: src/nautilus-window-slot.c:1850
+#: src/nautilus-window-slot.c:1744
 #, c-format
 msgid "Unable to find “%s”. Please check the spelling and try again."
 msgstr ""
 "Nepodarilo sa nájsť súbor „%s“. Prosím, skontrolujte preklepy a skúste to "
 "znovu."
 
-#: src/nautilus-window-slot.c:1855
+#: src/nautilus-window-slot.c:1749
 msgid ""
 "Unable to find the requested file. Please check the spelling and try again."
 msgstr ""
 "Nepodarilo sa nájsť požadovaný súbor. Prosím, skontrolujte preklepy a skúste "
 "to znovu."
 
-#: src/nautilus-window-slot.c:1866
+#: src/nautilus-window-slot.c:1760
 #, c-format
 msgid "“%s” locations are not supported."
 msgstr "Umiestnenia „%s“ nie sú podporované."
 
-#: src/nautilus-window-slot.c:1871
+#: src/nautilus-window-slot.c:1765
 msgid "Unable to handle this kind of location."
 msgstr "Nautilus nedokáže pracovať s týmto typom umiestnenia."
 
-#: src/nautilus-window-slot.c:1878
+#: src/nautilus-window-slot.c:1772
 msgid "Unable to access the requested location."
 msgstr "Nepodarilo sa otvoriť požadované umiestnenie."
 
-#: src/nautilus-window-slot.c:1884
+#: src/nautilus-window-slot.c:1778
 msgid "Don’t have permission to access the requested location."
 msgstr "Nemáte oprávnenia na prístup do cieľového umiestnenia."
 
@@ -4650,7 +4684,7 @@ msgstr "Nemáte oprávnenia na prístup do cieľového umiestnenia."
 #. * But this case is also hit for legitimate web addresses when
 #. * the proxy is set up wrong.
 #.
-#: src/nautilus-window-slot.c:1895
+#: src/nautilus-window-slot.c:1789
 msgid ""
 "Unable to find the requested location. Please check the spelling or the "
 "network settings."
@@ -4661,7 +4695,7 @@ msgstr ""
 #. This case can be hit when server application is not installed
 #. * or is inactive in the system user is trying to connect to.
 #.
-#: src/nautilus-window-slot.c:1904
+#: src/nautilus-window-slot.c:1798
 msgid ""
 "The server has refused the connection. Typically this means that the "
 "firewall is blocking access or that the remote service is not running."
@@ -4669,12 +4703,12 @@ msgstr ""
 "Server odmietol pripojenie. Obvykle to znamená, že brána firewall blokuje "
 "prístup, alebo vzdialená služba nie je spustená."
 
-#: src/nautilus-window-slot.c:1916 src/nautilus-window-slot.c:1924
+#: src/nautilus-window-slot.c:1810 src/nautilus-window-slot.c:1818
 #, c-format
 msgid "Unhandled error message: %s"
 msgstr "Neobslúžená chybová správa: %s"
 
-#: src/nautilus-x-content-bar.c:141
+#: src/nautilus-x-content-bar.c:144
 msgid "Open with:"
 msgstr "Otvoriť pomocou:"
 
@@ -4689,14 +4723,14 @@ msgid "New _Document"
 msgstr "Nový _dokument"
 
 #: src/resources/menu/nautilus-files-view-context-menus.ui:16
-#: src/resources/menu/nautilus-files-view-context-menus.ui:81
-#: src/resources/menu/nautilus-files-view-context-menus.ui:115
+#: src/resources/menu/nautilus-files-view-context-menus.ui:71
+#: src/resources/menu/nautilus-files-view-context-menus.ui:105
 #: src/resources/menu/nautilus-pathbar-context-menu.ui:30
 msgid "Open _With…"
 msgstr "Otvoriť _pomocou…"
 
 #: src/resources/menu/nautilus-files-view-context-menus.ui:21
-#: src/resources/menu/nautilus-files-view-context-menus.ui:120
+#: src/resources/menu/nautilus-files-view-context-menus.ui:110
 #: src/resources/menu/nautilus-pathbar-context-menu.ui:34
 msgid "Open in Consol_e"
 msgstr "Otvoriť v aplikácii _Konzola"
@@ -4715,116 +4749,107 @@ msgstr "Vložiť ako o_dkaz"
 msgid "Select _All"
 msgstr "Vybr_ať všetko"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:41
-#: src/resources/ui/nautilus-view-controls.blp:36
-msgid "_Visible Columns…"
-msgstr "V_iditeľné stĺpce…"
-
-#: src/resources/menu/nautilus-files-view-context-menus.ui:46
-msgid "_Captions…"
-msgstr "_Popisy…"
-
-#: src/resources/menu/nautilus-files-view-context-menus.ui:53
+#: src/resources/menu/nautilus-files-view-context-menus.ui:43
 #: src/resources/menu/nautilus-pathbar-context-menu.ui:99
 msgid "Empty _Trash…"
 msgstr "Vyprázdniť _kôš…"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:61
-#: src/resources/menu/nautilus-files-view-context-menus.ui:281
+#: src/resources/menu/nautilus-files-view-context-menus.ui:51
+#: src/resources/menu/nautilus-files-view-context-menus.ui:271
 #: src/resources/menu/nautilus-pathbar-context-menu.ui:106
 msgid "P_roperties"
 msgstr "_Vlastnosti"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:71
+#: src/resources/menu/nautilus-files-view-context-menus.ui:61
 msgid "_Extract"
 msgstr "_Rozbaliť"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:76
+#: src/resources/menu/nautilus-files-view-context-menus.ui:66
 msgid "E_xtract to…"
 msgstr "Roz_baliť do…"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:87
+#: src/resources/menu/nautilus-files-view-context-menus.ui:77
 msgid "_Run as a Program"
 msgstr "_Spustiť ako program"
 
 # DK: ide o polozku v ponuke aplikacie
-#: src/resources/menu/nautilus-files-view-context-menus.ui:128
+#: src/resources/menu/nautilus-files-view-context-menus.ui:118
 msgid "_Open Item Location"
 msgstr "_Otvoriť umiestnenie položky"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:135
+#: src/resources/menu/nautilus-files-view-context-menus.ui:125
 msgid "_Scripts"
 msgstr "_Skripty"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:140
+#: src/resources/menu/nautilus-files-view-context-menus.ui:130
 msgid "_Open Scripts Folder"
 msgstr "_Otvoriť priečinok skriptov"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:183
+#: src/resources/menu/nautilus-files-view-context-menus.ui:173
 msgid "Cu_t"
 msgstr "Vys_trihnúť"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:187
+#: src/resources/menu/nautilus-files-view-context-menus.ui:177
 msgid "_Copy"
 msgstr "_Kopírovať"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:191
+#: src/resources/menu/nautilus-files-view-context-menus.ui:181
 msgid "Move to…"
 msgstr "Presunúť do…"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:195
+#: src/resources/menu/nautilus-files-view-context-menus.ui:185
 msgid "Copy to…"
 msgstr "Skopírovať do…"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:202
+#: src/resources/menu/nautilus-files-view-context-menus.ui:192
 msgid "Rena_me…"
 msgstr "Pre_menovať…"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:206
+#: src/resources/menu/nautilus-files-view-context-menus.ui:196
 msgid "_Paste Into Folder"
 msgstr "V_ložiť do priečinka"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:211
-#: src/resources/ui/nautilus-preferences-dialog.blp:36
+#: src/resources/menu/nautilus-files-view-context-menus.ui:201
+#: src/resources/ui/nautilus-preferences-dialog.blp:51
 msgid "Create _Link"
 msgstr "Vytvoriť o_dkaz"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:216
+#: src/resources/menu/nautilus-files-view-context-menus.ui:206
 msgid "C_ompress…"
 msgstr "Sk_omprimovať…"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:221
+#: src/resources/menu/nautilus-files-view-context-menus.ui:211
 msgid "Set as Background…"
 msgstr "Nastaviť ako pozadie…"
 
 #. Translators: This is the transitive verb meaning 'to send via email' (e.g. 'email this document to Angela).
-#: src/resources/menu/nautilus-files-view-context-menus.ui:226
+#: src/resources/menu/nautilus-files-view-context-menus.ui:216
 msgid "Email…"
 msgstr "Email…"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:236
+#: src/resources/menu/nautilus-files-view-context-menus.ui:226
 msgid "_Delete From Trash…"
 msgstr "Odstrániť z _koša…"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:241
-#: src/resources/menu/nautilus-files-view-context-menus.ui:246
+#: src/resources/menu/nautilus-files-view-context-menus.ui:231
+#: src/resources/menu/nautilus-files-view-context-menus.ui:236
 msgid "_Delete Permanently…"
 msgstr "Trvale o_dstrániť…"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:251
+#: src/resources/menu/nautilus-files-view-context-menus.ui:241
 msgid "_Restore From Trash"
 msgstr "O_bnoviť z koša"
 
 # label
-#: src/resources/menu/nautilus-files-view-context-menus.ui:256
+#: src/resources/menu/nautilus-files-view-context-menus.ui:246
 msgid "_Remove From Recent"
 msgstr "Odstrániť z _Nedávnych"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:269
+#: src/resources/menu/nautilus-files-view-context-menus.ui:259
 msgid "_Copy Address"
 msgstr "_Kopírovať adresu"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:273
+#: src/resources/menu/nautilus-files-view-context-menus.ui:263
 msgid "_Remove"
 msgstr "O_dstrániť"
 
@@ -4901,13 +4926,17 @@ msgstr "_Typ"
 msgid "Last _Trashed"
 msgstr "Posledný presun do _koša"
 
-#: src/resources/ui/nautilus-app-chooser.blp:51
+#: src/resources/ui/nautilus-app-chooser.blp:66
 msgid "Choose an app to open the selected files"
 msgstr "Zvoľte aplikáciu na otvorenie vybraných súborov"
 
-#: src/resources/ui/nautilus-app-chooser.blp:61
+#: src/resources/ui/nautilus-app-chooser.blp:76
 msgid "Always use for this file type"
 msgstr "Použiť vždy pre tento typ súboru"
+
+#: src/resources/ui/nautilus-app-chooser-widget.blp:43
+msgid "No applications found"
+msgstr "Nenašli sa žiadne aplikácie"
 
 #: src/resources/ui/nautilus-batch-rename-dialog.blp:7
 msgid "Automatic Numbers"
@@ -5024,23 +5053,23 @@ msgstr "Presunúť _dole"
 msgid "Compress Files and Folders"
 msgstr "Komprimovať súbory a priečinky"
 
-#: src/resources/ui/nautilus-compress-dialog.blp:26
+#: src/resources/ui/nautilus-compress-dialog.blp:27
 msgid "C_ompress"
 msgstr "K_omprimovať"
 
-#: src/resources/ui/nautilus-compress-dialog.blp:45
+#: src/resources/ui/nautilus-compress-dialog.blp:46
 msgid "Archive _Name"
 msgstr "_Názov archívu"
 
-#: src/resources/ui/nautilus-compress-dialog.blp:69
+#: src/resources/ui/nautilus-compress-dialog.blp:70
 msgid "Co_mpression Method"
 msgstr "_Metóda komprimovania"
 
-#: src/resources/ui/nautilus-compress-dialog.blp:76
+#: src/resources/ui/nautilus-compress-dialog.blp:77
 msgid "Encryption"
 msgstr "Šifrovanie"
 
-#: src/resources/ui/nautilus-compress-dialog.blp:78
+#: src/resources/ui/nautilus-compress-dialog.blp:79
 msgid ""
 "Encrypt contents of the archive with a password when the compression method "
 "supports password-protection."
@@ -5048,11 +5077,11 @@ msgstr ""
 "Keď metóda komprimovania podporuje ochranu pomocou hesla, môžete zašifrovať "
 "obsah archívu."
 
-#: src/resources/ui/nautilus-compress-dialog.blp:82
+#: src/resources/ui/nautilus-compress-dialog.blp:83
 msgid "_Password"
 msgstr "_Heslo"
 
-#: src/resources/ui/nautilus-compress-dialog.blp:88
+#: src/resources/ui/nautilus-compress-dialog.blp:89
 msgid "_Confirm Password"
 msgstr "_Potvrďte heslo"
 
@@ -5116,49 +5145,49 @@ msgstr "_Do"
 msgid "_Filter"
 msgstr "_Filtrovať"
 
-#: src/resources/ui/nautilus-file-chooser.blp:126
-#: src/resources/ui/nautilus-toolbar.blp:72
+#: src/resources/ui/nautilus-file-chooser.blp:124
+#: src/resources/ui/nautilus-toolbar.blp:73
 msgid "Show Sidebar"
 msgstr "Zobraziť bočný panel"
 
-#: src/resources/ui/nautilus-file-chooser.blp:161
+#: src/resources/ui/nautilus-file-chooser.blp:159
 #: src/resources/ui/nautilus-new-folder-dialog.blp:5
-#: src/resources/ui/nautilus-toolbar.blp:99
+#: src/resources/ui/nautilus-toolbar.blp:100
 msgid "New Folder"
 msgstr "Nový priečinok"
 
-#: src/resources/ui/nautilus-file-chooser.blp:185
+#: src/resources/ui/nautilus-file-chooser.blp:183
 msgid "Edit File Name"
 msgstr "_Upraviť názov súboru"
 
-#: src/resources/ui/nautilus-file-chooser.blp:217
+#: src/resources/ui/nautilus-file-chooser.blp:215
 msgid "Reset File Name"
 msgstr "Obnoviť názov súboru"
 
-#: src/resources/ui/nautilus-file-chooser.blp:230
+#: src/resources/ui/nautilus-file-chooser.blp:228
 msgid "File Name"
 msgstr "Názov súboru"
 
 # tooltip
 #. Translators: 'Show' is a verb
-#: src/resources/ui/nautilus-file-chooser.blp:263
+#: src/resources/ui/nautilus-file-chooser.blp:261
 msgctxt "File Chooser tooltips"
 msgid "Show Options"
 msgstr "Zobrazí možnosti"
 
-#: src/resources/ui/nautilus-file-chooser.blp:269
+#: src/resources/ui/nautilus-file-chooser.blp:267
 msgid "Visible Files Filter"
 msgstr "Filter zobrazených súborov"
 
-#: src/resources/ui/nautilus-file-conflict-dialog.blp:102
+#: src/resources/ui/nautilus-file-conflict-dialog.blp:120
 msgid "Select a _new name for the destination"
 msgstr "_Vybrať nový názov cieľa"
 
-#: src/resources/ui/nautilus-file-conflict-dialog.blp:120
+#: src/resources/ui/nautilus-file-conflict-dialog.blp:138
 msgid "R_eset"
 msgstr "_Obnoviť"
 
-#: src/resources/ui/nautilus-file-conflict-dialog.blp:129
+#: src/resources/ui/nautilus-file-conflict-dialog.blp:147
 msgid "_Apply this action to all files and folders"
 msgstr "Použiť túto akciu na _všetky súbory a priečinky"
 
@@ -5301,11 +5330,19 @@ msgstr "Rozbaliteľné pri_ečinky v zobrazení zoznamu"
 msgid "_Action to Open Items"
 msgstr "_Akcia na otvorenie položiek"
 
-#: src/resources/ui/nautilus-preferences-dialog.blp:30
+#: src/resources/ui/nautilus-preferences-dialog.blp:32
+msgid "Single-Click"
+msgstr "Jednoduché kliknutie"
+
+#: src/resources/ui/nautilus-preferences-dialog.blp:37
+msgid "Double-Click"
+msgstr "Dvojité kliknutie"
+
+#: src/resources/ui/nautilus-preferences-dialog.blp:45
 msgid "Optional Context Menu Actions"
 msgstr "Voliteľné akcie kontextovej ponuky"
 
-#: src/resources/ui/nautilus-preferences-dialog.blp:32
+#: src/resources/ui/nautilus-preferences-dialog.blp:47
 msgid ""
 "Show more actions in the menus. Keyboard shortcuts can be used even if the "
 "actions are not shown."
@@ -5313,15 +5350,15 @@ msgstr ""
 "Zobraziť viac akcií v ponukách. Klávesové skratky je možné použiť, aj keď "
 "akcie nie sú zobrazené."
 
-#: src/resources/ui/nautilus-preferences-dialog.blp:41
+#: src/resources/ui/nautilus-preferences-dialog.blp:56
 msgid "_Delete Permanently"
 msgstr "Trvale o_dstrániť"
 
-#: src/resources/ui/nautilus-preferences-dialog.blp:47
+#: src/resources/ui/nautilus-preferences-dialog.blp:62
 msgid "Performance"
 msgstr "Výkon"
 
-#: src/resources/ui/nautilus-preferences-dialog.blp:49
+#: src/resources/ui/nautilus-preferences-dialog.blp:64
 msgid ""
 "These features may cause slowdowns and excess network usage, especially when "
 "browsing files outside this device, such as on a remote server."
@@ -5329,32 +5366,32 @@ msgstr ""
 "Tieto funkcie môžu spôsobiť spomalenie a nadmerné využitie siete, najmä pri "
 "prehliadaní súborov mimo tohto zariadenia, napríklad na vzdialenom serveri."
 
-#: src/resources/ui/nautilus-preferences-dialog.blp:53
+#: src/resources/ui/nautilus-preferences-dialog.blp:68
 msgid "Search in Su_bfolders"
 msgstr "Hľadať v _podpriečinkoch"
 
-#: src/resources/ui/nautilus-preferences-dialog.blp:58
+#: src/resources/ui/nautilus-preferences-dialog.blp:73
 msgid "Show _Thumbnails"
 msgstr "Zobrazovať _miniatúry"
 
-#: src/resources/ui/nautilus-preferences-dialog.blp:63
+#: src/resources/ui/nautilus-preferences-dialog.blp:78
 msgid "_Count Number of Files in Folders"
 msgstr "P_očítať počet súborov v priečinkoch"
 
-#: src/resources/ui/nautilus-preferences-dialog.blp:69
+#: src/resources/ui/nautilus-preferences-dialog.blp:84
 msgid "Date and Time Format"
 msgstr "Formát dátumu a času"
 
-#: src/resources/ui/nautilus-preferences-dialog.blp:70
+#: src/resources/ui/nautilus-preferences-dialog.blp:85
 msgid "Choose how dates and times are displayed in list and grid views."
 msgstr ""
 "Vyberte, ako sa bude zobrazovať čas a dátum v zobrazení zoznamu a mriežky."
 
-#: src/resources/ui/nautilus-preferences-dialog.blp:73
+#: src/resources/ui/nautilus-preferences-dialog.blp:88
 msgid "_Simple"
 msgstr "_Jednoduchý"
 
-#: src/resources/ui/nautilus-preferences-dialog.blp:87
+#: src/resources/ui/nautilus-preferences-dialog.blp:102
 msgid "Deta_iled"
 msgstr "Po_drobný"
 
@@ -5362,114 +5399,118 @@ msgstr "Po_drobný"
 msgid "Show File Operations"
 msgstr "Zobraziť operácie so súbormi"
 
-#: src/resources/ui/nautilus-properties-widget.blp:121
+#: src/resources/ui/nautilus-properties-widget.blp:60
+msgid "Detach Window"
+msgstr "Oddeliť okno"
+
+#: src/resources/ui/nautilus-properties-widget.blp:146
 msgid "Set Custom Icon"
 msgstr "Nastaviť vlastnú ikonu"
 
-#: src/resources/ui/nautilus-properties-widget.blp:143
+#: src/resources/ui/nautilus-properties-widget.blp:168
 msgid "Remove Custom Icon"
 msgstr "Odstrániť vlastnú ikonu"
 
-#: src/resources/ui/nautilus-properties-widget.blp:184
+#: src/resources/ui/nautilus-properties-widget.blp:209
 msgid "Unknown Filesystem"
 msgstr "Neznámy systém súborov"
 
-#: src/resources/ui/nautilus-properties-widget.blp:262
+#: src/resources/ui/nautilus-properties-widget.blp:287
 msgid "total"
 msgstr "celkom"
 
 #. Translators: Refers to the capacity of the filesystem
-#: src/resources/ui/nautilus-properties-widget.blp:291
+#: src/resources/ui/nautilus-properties-widget.blp:316
 msgid "used"
 msgstr "použitých"
 
 #. Translators: Refers to the capacity of the filesystem
-#: src/resources/ui/nautilus-properties-widget.blp:321
+#: src/resources/ui/nautilus-properties-widget.blp:346
 msgid "free"
 msgstr "voľných"
 
 #. Translators: Disks refers to GNOME Disks.
-#: src/resources/ui/nautilus-properties-widget.blp:335
+#: src/resources/ui/nautilus-properties-widget.blp:360
 msgid "_Open in Disks"
 msgstr "Otvoriť v aplikácii _Disky"
 
-#: src/resources/ui/nautilus-properties-widget.blp:346
+#: src/resources/ui/nautilus-properties-widget.blp:371
 msgid "_Link Target"
 msgstr "_Cieľ odkazu"
 
 # DK: ide o polozku v ponuke aplikacie
-#: src/resources/ui/nautilus-properties-widget.blp:361
+#: src/resources/ui/nautilus-properties-widget.blp:386
 msgid "Open the Target's Location"
 msgstr "Otvoriť umiestnenie cieľa"
 
-#: src/resources/ui/nautilus-properties-widget.blp:373
+#: src/resources/ui/nautilus-properties-widget.blp:398
 msgid "Parent _Folder"
 msgstr "_Nadradený priečinok"
 
-#: src/resources/ui/nautilus-properties-widget.blp:388
+#: src/resources/ui/nautilus-properties-widget.blp:413
 msgid "Open Parent Folder"
 msgstr "Otvoriť na_dradený priečinok"
 
-#: src/resources/ui/nautilus-properties-widget.blp:478
+#: src/resources/ui/nautilus-properties-widget.blp:503
 msgid "_Permissions"
 msgstr "O_právnenia"
 
-#: src/resources/ui/nautilus-properties-widget.blp:498
+#: src/resources/ui/nautilus-properties-widget.blp:523
 msgid "_Executable as Program"
 msgstr "Spustit_eľný ako program"
 
-#: src/resources/ui/nautilus-properties-widget.blp:520
+#: src/resources/ui/nautilus-properties-widget.blp:545
 msgid "Set Custom Permissions"
 msgstr "Nastavenie vlastných oprávnení"
 
-#: src/resources/ui/nautilus-properties-widget.blp:532
+#: src/resources/ui/nautilus-properties-widget.blp:557
 msgid "Unknown Permissions"
 msgstr "Neznáme oprávnenia"
 
-#: src/resources/ui/nautilus-properties-widget.blp:533
+#: src/resources/ui/nautilus-properties-widget.blp:558
 msgid "The permissions of the selected files could not be determined"
 msgstr "Oprávnenia pre vybrané súbory nie je možné zistiť"
 
-#: src/resources/ui/nautilus-properties-widget.blp:544
+#: src/resources/ui/nautilus-properties-widget.blp:569
 msgid "Only the owner can edit these permissions"
 msgstr "Tieto oprávnenia môže upravovať iba vlastník"
 
-#: src/resources/ui/nautilus-properties-widget.blp:551
+#: src/resources/ui/nautilus-properties-widget.blp:576
 msgid "_Owner"
 msgstr "_Vlastník"
 
-#: src/resources/ui/nautilus-properties-widget.blp:560
-#: src/resources/ui/nautilus-properties-widget.blp:592
+#: src/resources/ui/nautilus-properties-widget.blp:585
 #: src/resources/ui/nautilus-properties-widget.blp:617
+#: src/resources/ui/nautilus-properties-widget.blp:642
 msgid "Access"
 msgstr "Prístup"
 
-#: src/resources/ui/nautilus-properties-widget.blp:567
-#: src/resources/ui/nautilus-properties-widget.blp:599
+#: src/resources/ui/nautilus-properties-widget.blp:592
 #: src/resources/ui/nautilus-properties-widget.blp:624
+#: src/resources/ui/nautilus-properties-widget.blp:649
 msgid "Folder Access"
 msgstr "Prístup k priečinku"
 
-#: src/resources/ui/nautilus-properties-widget.blp:574
-#: src/resources/ui/nautilus-properties-widget.blp:606
+#: src/resources/ui/nautilus-properties-widget.blp:599
 #: src/resources/ui/nautilus-properties-widget.blp:631
+#: src/resources/ui/nautilus-properties-widget.blp:656
 msgid "File Access"
 msgstr "Prístup k súborom"
 
-#: src/resources/ui/nautilus-properties-widget.blp:583
+#: src/resources/ui/nautilus-properties-widget.blp:608
 msgid "_Group"
 msgstr "_Skupina"
 
-#: src/resources/ui/nautilus-properties-widget.blp:612
+#: src/resources/ui/nautilus-properties-widget.blp:637
 msgid "Other Users"
 msgstr "Ostatní používatelia"
 
-#: src/resources/ui/nautilus-properties-widget.blp:640
+#: src/resources/ui/nautilus-properties-widget.blp:665
 msgid "Security Context"
 msgstr "Bezpečnostný kontext"
 
 # button
-#: src/resources/ui/nautilus-properties-widget.blp:656
+#: src/resources/ui/nautilus-properties-widget.blp:681
 msgid "Change Permissions for _Enclosed Files…"
 msgstr "Zmeniť oprávnenia k _obsiahnutým súborom…"
 
@@ -5603,7 +5644,7 @@ msgstr "Hľadajte podľa typu, názvu alebo popisu"
 msgid "Try a different search"
 msgstr "Skúste vyhľadať niečo iné"
 
-#: src/resources/ui/nautilus-toolbar.blp:56
+#: src/resources/ui/nautilus-toolbar.blp:57
 msgid "Search Current Folder"
 msgstr "Prehľadať aktuálny priečinok"
 
@@ -5623,6 +5664,10 @@ msgstr "Usporiadať"
 #: src/resources/ui/nautilus-view-controls.blp:28
 msgid "Show _Hidden Files"
 msgstr "Zobraziť _skryté súbory"
+
+#: src/resources/ui/nautilus-view-controls.blp:36
+msgid "_Visible Columns…"
+msgstr "V_iditeľné stĺpce…"
 
 #: src/resources/ui/nautilus-view-controls.blp:44
 msgid "Captions…"
@@ -5645,6 +5690,7 @@ msgid "Zoom In"
 msgstr "Zväčší"
 
 #: src/resources/ui/nautilus-window.blp:7
+#: src/resources/ui/nautilus-window.blp:111
 msgid "New _Window"
 msgstr "Nové _okno"
 
@@ -5652,54 +5698,59 @@ msgstr "Nové _okno"
 msgid "New _Tab"
 msgstr "Nová kar_ta"
 
-#: src/resources/ui/nautilus-window.blp:37
+#: src/resources/ui/nautilus-window.blp:19
+msgid "Show All Ta_bs"
+msgstr "Zobraziť všetky _karty"
+
+#: src/resources/ui/nautilus-window.blp:42
 msgid "_Preferences"
 msgstr "_Predvoľby"
 
-#: src/resources/ui/nautilus-window.blp:42
+#: src/resources/ui/nautilus-window.blp:47
 msgid "_Keyboard Shortcuts"
 msgstr "_Klávesové skratky"
 
-#: src/resources/ui/nautilus-window.blp:47
+#: src/resources/ui/nautilus-window.blp:52
 msgid "_Help"
 msgstr "_Pomocník"
 
-#: src/resources/ui/nautilus-window.blp:52
+#: src/resources/ui/nautilus-window.blp:57
 msgid "_About Files"
 msgstr "_O aplikácii Súbory"
 
-#: src/resources/ui/nautilus-window.blp:61
+#: src/resources/ui/nautilus-window.blp:66
 msgid "_New Tab"
 msgstr "_Nová karta"
 
-#: src/resources/ui/nautilus-window.blp:66
+#: src/resources/ui/nautilus-window.blp:71
+#: src/resources/ui/nautilus-window.blp:116
 msgid "Re_store Closed Tab"
 msgstr "O_bnoviť zavretú kartu"
 
 # accelerator conflict
-#: src/resources/ui/nautilus-window.blp:73
+#: src/resources/ui/nautilus-window.blp:78
 msgid "Move Tab to New _Window"
 msgstr "Presunúť kartu do _nového okna"
 
 #. Translators: use “Move Tab _Right” for RTL languages
-#: src/resources/ui/nautilus-window.blp:79
+#: src/resources/ui/nautilus-window.blp:84
 msgid "Move Tab _Left"
 msgstr "Presunúť kartu _vľavo"
 
 #. Translators: use “Move Tab _Left” for RTL languages
-#: src/resources/ui/nautilus-window.blp:85
+#: src/resources/ui/nautilus-window.blp:90
 msgid "Move Tab _Right"
 msgstr "Presunúť kartu vp_ravo"
 
-#: src/resources/ui/nautilus-window.blp:92
+#: src/resources/ui/nautilus-window.blp:97
 msgid "_Close Tab"
 msgstr "_Zatvoriť kartu"
 
-#: src/resources/ui/nautilus-window.blp:97
+#: src/resources/ui/nautilus-window.blp:102
 msgid "Close _Other Tabs"
 msgstr "Zatvoriť _ostatné karty"
 
-#: src/resources/ui/nautilus-window.blp:139
+#: src/resources/ui/nautilus-window.blp:165
 msgid "Main Menu"
 msgstr "Hlavná ponuka"
 
@@ -5982,72 +6033,78 @@ msgstr "Zavrieť okno alebo kartu"
 
 #: src/resources/ui/shortcuts-dialog.blp:316
 msgctxt "shortcuts dialog"
+msgid "Show All Tabs"
+msgstr "Zobraziť všetky karty"
+
+#: src/resources/ui/shortcuts-dialog.blp:321
+msgctxt "shortcuts dialog"
 msgid "Restore Closed Tab"
 msgstr "Obnoviť zavretú kartu"
 
-#: src/resources/ui/shortcuts-dialog.blp:323
+#: src/resources/ui/shortcuts-dialog.blp:328
 msgctxt "shortcuts dialog"
 msgid "Go to Previous Tab"
 msgstr "Prejsť na predchádzajúcu kartu"
 
-#: src/resources/ui/shortcuts-dialog.blp:328
+#: src/resources/ui/shortcuts-dialog.blp:333
 msgctxt "shortcuts dialog"
 msgid "Go to Next Tab"
 msgstr "Prejsť na nasledujúcu kartu"
 
-#: src/resources/ui/shortcuts-dialog.blp:333
+#: src/resources/ui/shortcuts-dialog.blp:338
 msgctxt "shortcuts dialog"
 msgid "Open Tab"
 msgstr "Otvoriť kartu"
 
-#: src/resources/ui/shortcuts-dialog.blp:340
+#: src/resources/ui/shortcuts-dialog.blp:345
 msgctxt "shortcuts dialog"
 msgid "Move Tab Left"
 msgstr "Presunúť kartu doľava"
 
-#: src/resources/ui/shortcuts-dialog.blp:345
+#: src/resources/ui/shortcuts-dialog.blp:350
 msgctxt "shortcuts dialog"
 msgid "Move Tab Right"
 msgstr "Presunúť kartu doprava"
 
-#: src/resources/ui/shortcuts-dialog.blp:351
+#: src/resources/ui/shortcuts-dialog.blp:356
 msgctxt "shortcuts dialog"
 msgid "App"
 msgstr "Aplikácia"
 
-#: src/resources/ui/shortcuts-dialog.blp:354
+#: src/resources/ui/shortcuts-dialog.blp:359
 msgctxt "shortcuts dialog"
 msgid "Show Preferences"
 msgstr "Zobraziť predvoľby"
 
-#: src/resources/ui/shortcuts-dialog.blp:359
+#: src/resources/ui/shortcuts-dialog.blp:364
 msgctxt "shortcuts dialog"
 msgid "Shortcuts"
 msgstr "Klávesové skratky"
 
-#: src/resources/ui/shortcuts-dialog.blp:364
+#: src/resources/ui/shortcuts-dialog.blp:369
 msgctxt "shortcuts dialog"
 msgid "Show Help"
 msgstr "Zobraziť pomocníka"
 
-#: src/resources/ui/shortcuts-dialog.blp:369
+#: src/resources/ui/shortcuts-dialog.blp:374
 msgctxt "shortcuts dialog"
 msgid "Quit"
 msgstr "Ukončiť"
 
-# tooltip
-#~ msgid "View items as a grid of icons"
-#~ msgstr "Zobrazí položky ako mriežku ikôn"
+#~ msgid "A folder cannot be called “.”"
+#~ msgstr "Priečinok nemôže byť nazvaný „.“"
 
-# tooltip
-#~ msgid "View items as a list"
-#~ msgstr "Zobrazí položky ako zoznam"
+#~ msgid "A file cannot be called “.”"
+#~ msgstr "Súbor nemôže byť nazvaný „.“"
 
-#~ msgid "Cannot Use This File"
-#~ msgstr "Nie je možné použiť tento súbor"
+#~ msgid "The file that you dropped is not an image."
+#~ msgstr "Súbor, ktorý ste pustili, nie je obrázok."
 
-#~ msgid "Limited Search in this Folder"
-#~ msgstr "Obmedzené vyhľadávanie v tomto priečinku"
+#~ msgid "Subfolders Not in Search Locations"
+#~ msgstr "Podpriečinky nie sú v prehľadávaných umiestneniach"
+
+#~ msgid "_Captions…"
+#~ msgstr "_Popisy…"
 
 #~ msgid "Show the package installer for unknown MIME types"
 #~ msgstr "Pri neznámych typoch MIME zobraziť inštalátor balíka"
@@ -6455,9 +6512,6 @@ msgstr "Ukončiť"
 
 #~ msgid "Searching for network locations"
 #~ msgstr "Vyhľadávajú sa sieťové umiestnenia"
-
-#~ msgid "No network locations found"
-#~ msgstr "Nenašli sa žiadne sieťové umiestnenia"
 
 #~ msgid "Unable to unmount volume"
 #~ msgstr "Nepodarilo sa odpojiť zväzok"
@@ -7134,9 +7188,6 @@ msgstr "Ukončiť"
 #~ msgid "Show grid"
 #~ msgstr "Zobrazí mriežku"
 
-#~ msgid "Show list"
-#~ msgstr "Zobrazí zoznam"
-
 #~ msgid "Show List"
 #~ msgstr "Zobrazí zoznam"
 
@@ -7210,9 +7261,6 @@ msgstr "Ukončiť"
 
 #~ msgid "No recent servers found"
 #~ msgstr "Nenašli sa žiadne nedávne servery"
-
-#~ msgid "No results found"
-#~ msgstr "Nenašli sa žiadne výsledky"
 
 #~ msgid "%f N / %f W (%.0f m)"
 #~ msgstr "%f S / %f Z (%.0f m)"
@@ -7967,9 +8015,6 @@ msgstr "Ukončiť"
 
 #~ msgid "Files Preferences"
 #~ msgstr "Nastavenia programu Súbory"
-
-#~ msgid "Default View"
-#~ msgstr "Predvolené zobrazenie"
 
 #~ msgid "_Arrange items:"
 #~ msgstr "_Usporiadať položky:"
