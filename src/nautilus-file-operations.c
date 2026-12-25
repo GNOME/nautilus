@@ -4245,10 +4245,7 @@ test_dir_is_parent (GFile *child,
         f = g_file_get_parent (f);
         g_object_unref (tmp);
     }
-    if (f)
-    {
-        g_object_unref (f);
-    }
+
     return FALSE;
 }
 
