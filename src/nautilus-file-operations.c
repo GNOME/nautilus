@@ -4934,6 +4934,8 @@ copy_job_setup (GList                          *files,
     nautilus_progress_info_set_destination (((CommonJob *) job)->progress, target_dir);
     job->debuting_files = g_hash_table_new_full (g_file_hash, (GEqualFunc) g_file_equal, g_object_unref, NULL);
 
+    inhibit_power_manager ((CommonJob *) job, _("Copying Files"));
+
     return job;
 }
 
@@ -4952,8 +4954,6 @@ nautilus_file_operations_copy (GTask        *task,
 
     job = task_data;
     common = &job->common;
-
-    inhibit_power_manager ((CommonJob *) job, _("Copying Files"));
 
     if (!nautilus_file_undo_manager_is_operating ())
     {
@@ -5507,6 +5507,8 @@ move_job_setup (GList                          *files,
     nautilus_progress_info_set_destination (((CommonJob *) job)->progress, job->destination);
     job->debuting_files = g_hash_table_new_full (g_file_hash, (GEqualFunc) g_file_equal, g_object_unref, NULL);
 
+    inhibit_power_manager ((CommonJob *) job, _("Moving Files"));
+
     return job;
 }
 
@@ -5567,8 +5569,6 @@ nautilus_file_operations_move (GTask        *task,
     GList *fallback_files;
 
     job = task_data;
-
-    inhibit_power_manager ((CommonJob *) job, _("Moving Files"));
 
     if (!nautilus_file_undo_manager_is_operating ())
     {
@@ -6036,6 +6036,8 @@ nautilus_file_operations_duplicate (GList                          *files,
                                              g_list_length (files),
                                              src_dir, src_dir);
     }
+
+    inhibit_power_manager ((CommonJob *) job, _("Copying Files"));
 
     task = g_task_new (NULL, job->common.cancellable, copy_task_done, job);
     g_task_set_task_data (task, job, NULL);
