@@ -7426,7 +7426,7 @@ extract_job_on_error (AutoarExtractor *extractor,
     ExtractJob *extract_job = user_data;
     GFile *source_file;
     GFile *destination;
-    gint remaining_files;
+    gint remaining_files = 0;
     g_autofree gchar *basename = NULL;
     g_autofree gchar *heading = NULL;
 
@@ -7458,9 +7458,16 @@ extract_job_on_error (AutoarExtractor *extractor,
                                                          basename),
                                         NULL);
 
-    remaining_files = g_list_length (g_list_find_custom (extract_job->source_files,
-                                                         source_file,
-                                                         (GCompareFunc) g_file_equal)) - 1;
+    for (GList *source_link = extract_job->source_files;
+         source_link != NULL;
+         source_link = source_link->next)
+    {
+        if (g_file_equal (source_link->data, source_file))
+        {
+            remaining_files = g_list_length (source_link) - 1;
+            break;
+        }
+    }
 
     heading = g_strdup_printf (_("Failed to Extract “%s”"),
                                basename);
