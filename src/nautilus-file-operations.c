@@ -6703,21 +6703,14 @@ create_task_thread_func (GTask        *task,
             else if (!IS_IO_ERROR (error, CANCELLED))
             {
                 /* Other error */
-                g_autofree gchar *basename = get_basename (dest);
-                g_autofree gchar *parse_name = NULL;
+                g_autofree gchar *parse_name = get_truncated_parse_name (job->dest_dir);
                 g_autofree char *primary =
-                    get_formatted_failure_dialog_primary (common->op, basename, FALSE);
-                g_autofree char *secondary = NULL;
-                const char *details = error->message;
-
-                parse_name = get_truncated_parse_name (job->dest_dir);
-                secondary = g_strdup_printf (_("There was an error creating the directory in %s."),
-                                             parse_name);
+                    get_formatted_failure_dialog_primary (common->op, parse_name, TRUE);
 
                 show_skip_dialog (common,
                                   primary,
-                                  secondary,
-                                  details,
+                                  error->message,
+                                  NULL,
                                   1,
                                   FALSE);
             }
