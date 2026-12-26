@@ -7043,14 +7043,11 @@ nautilus_file_operations_paste_image_from_clipboard (GtkWidget                  
                                                      NautilusCopyCallback            done_callback,
                                                      gpointer                        done_callback_data)
 {
-    SaveImageJob *job;
-    GtkWindow *parent_window = NULL;
-    GdkClipboard *clipboard = gtk_widget_get_clipboard (parent_view);
+    g_return_if_fail (GTK_IS_WIDGET (parent_view));
 
-    if (parent_view)
-    {
-        parent_window = (GtkWindow *) gtk_widget_get_ancestor (parent_view, GTK_TYPE_WINDOW);
-    }
+    SaveImageJob *job;
+    GtkWindow *parent_window = (GtkWindow *) gtk_widget_get_ancestor (parent_view, GTK_TYPE_WINDOW);
+    GdkClipboard *clipboard = gtk_widget_get_clipboard (parent_view);
 
     job = op_job_new (SaveImageJob, OP_KIND_SAVE_IMAGE, parent_window, dbus_data);
     /* Translators: This is used to auto-generate a file name for pasted images from
