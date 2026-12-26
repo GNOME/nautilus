@@ -267,6 +267,8 @@ static void scan_sources (GList      *files,
                           SourceInfo *source_info,
                           CommonJob  *job);
 
+static const char *get_failure_dialog_primary (OpKind kind);
+
 static void
 abort_job (CommonJob *job);
 
@@ -1346,7 +1348,6 @@ file_deleted_callback (GFile    *file,
     CommonJob *job;
     SourceInfo *source_info;
     TransferInfo *transfer_info;
-    const char *primary;
     g_autofree char *secondary = NULL;
     char *details = NULL;
     g_autofree gchar *basename = NULL;
@@ -1372,8 +1373,6 @@ file_deleted_callback (GFile    *file,
     {
         return;
     }
-
-    primary = _("Failed to Delete Files");
 
     basename = get_basename (file);
 
@@ -1401,7 +1400,7 @@ file_deleted_callback (GFile    *file,
     details = error->message;
 
     show_skip_dialog (job,
-                      primary,
+                      get_failure_dialog_primary (job->op),
                       secondary,
                       details,
                       source_info->num_files,
@@ -2413,35 +2412,127 @@ count_file (GFileInfo     *info,
     }
 }
 
-static char *
-get_scan_primary (OpKind kind)
+static const char *
+get_failure_dialog_primary (OpKind kind)
 {
     switch (kind)
     {
         case OP_KIND_COPY:
         case OP_KIND_DUPLICATE:
         {
-            return g_strdup (_("Failed to Copy Files"));
+            return _("Failed to Copy Files");
         }
 
         case OP_KIND_MOVE:
         {
-            return g_strdup (_("Failed to Move Files"));
+            return _("Failed to Move Files");
         }
 
         case OP_KIND_DELETE:
         {
-            return g_strdup (_("Failed to Delete Files"));
+            return _("Failed to Delete Files");
         }
 
         case OP_KIND_TRASH:
         {
-            return g_strdup (_("Failed to Move Files to Trash"));
+            return _("Failed to Move Files to Trash");
         }
 
         case OP_KIND_COMPRESS:
         {
-            return g_strdup (_("Failed to Compress Files"));
+            return _("Failed to Compress Files");
+        }
+
+        case OP_KIND_LINK:
+        {
+            return _("Failed to Create Links");
+        }
+
+        case OP_KIND_CREATE_FOLDER:
+        {
+            return _("Failed to Create Folder");
+        }
+
+        case OP_KIND_CREATE_FILE:
+        {
+            return _("Failed to Create File");
+        }
+
+        case OP_KIND_SAVE_IMAGE:
+        {
+            return _("Failed to save image");
+        }
+
+        default:
+        {
+            g_assert_not_reached ();
+        }
+    }
+}
+
+static char *
+get_formatted_failure_dialog_primary (OpKind      kind,
+                                      const char *basename,
+                                      gboolean    is_destination)
+{
+    g_assert (basename != NULL);
+
+    switch (kind)
+    {
+        case OP_KIND_COPY:
+        case OP_KIND_DUPLICATE:
+        {
+            if (!is_destination)
+            {
+                return g_strdup_printf (_("Failed to Copy “%s”"), basename);
+            }
+
+            return g_strdup_printf (_("Failed to Copy Files to “%s”"), basename);
+        }
+
+        case OP_KIND_MOVE:
+        {
+            if (!is_destination)
+            {
+                return g_strdup_printf (_("Failed to Move “%s”"), basename);
+            }
+
+            return g_strdup_printf (_("Failed to Move Files to “%s”"), basename);
+        }
+
+        case OP_KIND_LINK:
+        {
+            if (!is_destination)
+            {
+                return g_strdup_printf (_("Failed to Create Link to %s"), basename);
+            }
+
+            return g_strdup_printf (_("Failed to Create Links in “%s”"), basename);
+        }
+
+        case OP_KIND_CREATE_FOLDER:
+        {
+            if (!is_destination)
+            {
+                return g_strdup_printf (_("Failed to Create Directory “%s”"), basename);
+            }
+
+            return g_strdup_printf (_("Failed to Create Folder in “%s”"), basename);
+        }
+
+        case OP_KIND_CREATE_FILE:
+        {
+            if (!is_destination)
+            {
+                return g_strdup_printf (_("Failed to Create File “%s”"), basename);
+            }
+
+            return g_strdup_printf (_("Failed to Create File in “%s”"), basename);
+        }
+
+        case OP_KIND_EXTRACT:
+        {
+            return g_strdup_printf (_("Failed to Extract “%s”"), basename);
         }
 
         default:
@@ -2525,7 +2616,6 @@ scan_dir (GFile      *dir,
             if (error != NULL && !IS_IO_ERROR (error, CANCELLED))
             {
                 g_autofree gchar *basename = NULL;
-                g_autofree gchar *primary = get_scan_primary (job->op);
                 g_autofree gchar *secondary = NULL;
                 const char *details = NULL;
 
@@ -2545,7 +2635,7 @@ scan_dir (GFile      *dir,
                 }
 
                 response = run_dialog (job,
-                                       primary,
+                                       get_failure_dialog_primary (job->op),
                                        secondary,
                                        details,
                                        RESPONSE_SKIP | RESPONSE_RETRY);
@@ -2579,7 +2669,6 @@ scan_dir (GFile      *dir,
         else if (!IS_IO_ERROR (error, CANCELLED))
         {
             g_autofree gchar *basename = NULL;
-            g_autofree gchar *primary = get_scan_primary (job->op);
             g_autofree gchar *secondary = NULL;
             const char *details = NULL;
 
@@ -2600,7 +2689,7 @@ scan_dir (GFile      *dir,
              * files we'll end up processing yet.
              */
             response = run_dialog (job,
-                                   primary,
+                                   get_failure_dialog_primary (job->op),
                                    secondary,
                                    details,
                                    RESPONSE_SKIP | RESPONSE_SKIP_ALL | RESPONSE_RETRY);
@@ -2687,7 +2776,6 @@ scan_file (GFile      *file,
         else if (!IS_IO_ERROR (error, CANCELLED))
         {
             g_autofree gchar *basename = NULL;
-            g_autofree gchar *primary = get_scan_primary (job->op);
             g_autofree gchar *secondary = NULL;
             const char *details = NULL;
 
@@ -2708,7 +2796,7 @@ scan_file (GFile      *file,
              * files we'll end up processing yet.
              */
             response = run_dialog (job,
-                                   primary,
+                                   get_failure_dialog_primary (job->op),
                                    secondary,
                                    details,
                                    RESPONSE_SKIP | RESPONSE_SKIP_ALL | RESPONSE_RETRY);
@@ -2817,7 +2905,7 @@ verify_destination (CommonJob   *job,
             }
 
             g_autofree gchar *basename = get_basename (dest);
-            g_autofree gchar *primary = g_strdup_printf (_("Failed to Copy Files to “%s”"), basename);
+            g_autofree gchar *primary = get_formatted_failure_dialog_primary (job->op, basename, TRUE);
             const char *secondary;
             const char *details = NULL;
 
@@ -2875,7 +2963,7 @@ verify_destination (CommonJob   *job,
         if (file_type != G_FILE_TYPE_DIRECTORY)
         {
             g_autofree gchar *basename = get_basename (dest);
-            g_autofree char *heading = g_strdup_printf (_("Failed to Copy Files to “%s”"), basename);
+            g_autofree char *heading = get_formatted_failure_dialog_primary (job->op, basename, TRUE);
             const char *body = _("The destination is not a folder.");
 
             run_dialog (job, heading, body, NULL, RESPONSE_OK);
@@ -2921,7 +3009,7 @@ verify_destination (CommonJob   *job,
             {
                 g_autofree gchar *basename = get_basename (dest);
                 g_autofree gchar *formatted_size = NULL;
-                g_autofree gchar *primary = g_strdup_printf (_("Failed to Copy Files to “%s”"), basename);
+                g_autofree gchar *primary = get_formatted_failure_dialog_primary (job->op, basename, TRUE);
                 const char *secondary;
                 g_autofree char *details = NULL;
 
@@ -2929,7 +3017,9 @@ verify_destination (CommonJob   *job,
                 secondary = _("There is not enough space on the destination. Try to remove files to make space.");
 
                 formatted_size = g_format_size (size_difference);
-                details = g_strdup_printf (_("%s more space is required to copy to the destination."),
+                details = g_strdup_printf (job->op == OP_KIND_MOVE
+                                           ? _("%s more space is required to move to the destination.")
+                                           : _("%s more space is required to copy to the destination."),
                                            formatted_size);
 
                 response = run_dialog (job,
@@ -2982,7 +3072,7 @@ verify_destination (CommonJob   *job,
                                            G_FILE_ATTRIBUTE_FILESYSTEM_READONLY))
     {
         g_autofree gchar *basename = get_basename (dest);
-        g_autofree gchar *heading = g_strdup_printf (_("Failed to Copy Files to “%s”"), basename);
+        g_autofree gchar *heading = get_formatted_failure_dialog_primary (job->op, basename, TRUE);
         const char *body = _("The destination is read-only.");
 
         run_dialog (job, heading, body, NULL, RESPONSE_OK);
@@ -3864,7 +3954,7 @@ create_dest_dir (CommonJob  *job,
             }
 
             response = run_dialog (job,
-                                   _("Failed to Copy Files"),
+                                   get_failure_dialog_primary (job->op),
                                    secondary,
                                    details,
                                    RESPONSE_SKIP | RESPONSE_RETRY);
@@ -4027,18 +4117,9 @@ copy_move_directory (CopyMoveJob   *copy_job,
             if (error != NULL && !IS_IO_ERROR (error, CANCELLED))
             {
                 g_autofree gchar *basename = NULL;
-                const char *primary;
                 g_autofree char *secondary = NULL;
                 const char *details = NULL;
 
-                if (job->op == OP_KIND_MOVE)
-                {
-                    primary = _("Failed to Move Files");
-                }
-                else
-                {
-                    primary = _("Failed to Copy Files");
-                }
                 basename = get_basename (src);
 
                 if (IS_IO_ERROR (error, PERMISSION_DENIED))
@@ -4055,7 +4136,7 @@ copy_move_directory (CopyMoveJob   *copy_job,
                 }
 
                 response = run_dialog (job,
-                                       primary,
+                                       get_failure_dialog_primary (job->op),
                                        secondary,
                                        details,
                                        RESPONSE_SKIP_FILES);
@@ -4101,18 +4182,9 @@ copy_move_directory (CopyMoveJob   *copy_job,
         else if (!IS_IO_ERROR (error, CANCELLED))
         {
             g_autofree gchar *basename = NULL;
-            const char *primary;
             g_autofree char *secondary = NULL;
             const char *details = NULL;
 
-            if (job->op == OP_KIND_MOVE)
-            {
-                primary = _("Failed to Move Files");
-            }
-            else
-            {
-                primary = _("Failed to Copy Files");
-            }
             basename = get_basename (src);
 
             if (IS_IO_ERROR (error, PERMISSION_DENIED))
@@ -4129,7 +4201,7 @@ copy_move_directory (CopyMoveJob   *copy_job,
             }
 
             response = run_dialog (job,
-                                   primary,
+                                   get_failure_dialog_primary (job->op),
                                    secondary,
                                    details,
                                    RESPONSE_SKIP | RESPONSE_RETRY);
@@ -4191,7 +4263,7 @@ copy_move_directory (CopyMoveJob   *copy_job,
             }
 
             g_autofree gchar *basename = get_basename (src);
-            g_autofree char *primary = g_strdup_printf (_("Failed to Move “%s”"), basename);
+            g_autofree char *primary = get_formatted_failure_dialog_primary (job->op, basename, FALSE);
             const char *secondary = _("Could not remove the source folder.");
             const char *details = error->message;
 
@@ -4372,11 +4444,11 @@ get_target_file_from_source_display_name (CopyMoveJob *copy_job,
                               NULL, &error);
     if (info == NULL)
     {
-        const char *heading = job->op == OP_KIND_MOVE ?
-                              _("Failed to Move Files") :
-                              _("Failed to Copy Files");
-
-        run_dialog (job, heading, error->message, NULL, RESPONSE_OK);
+        run_dialog (job,
+                    get_failure_dialog_primary (job->op),
+                    error->message,
+                    NULL,
+                    RESPONSE_OK);
 
         abort_job (job);
     }
@@ -4733,18 +4805,11 @@ copy_move_file (CopyMoveJob   *copy_job,
 
                     g_autofree gchar *basename = get_basename (src);
                     g_autofree gchar *filename = NULL;
-                    g_autofree char *primary = NULL;
+                    g_autofree char *primary =
+                        get_formatted_failure_dialog_primary (job->op, basename, FALSE);
                     g_autofree char *secondary = NULL;
                     const char *details = NULL;
 
-                    if (job->op == OP_KIND_MOVE)
-                    {
-                        primary = g_strdup_printf (_("Failed to Move “%s”"), basename);
-                    }
-                    else
-                    {
-                        primary = g_strdup_printf (_("Failed to Copy “%s”"), basename);
-                    }
                     filename = get_truncated_parse_name (dest_dir);
                     secondary = g_strdup_printf (_("Could not remove the already existing file "
                                                    "with the same name in %s."),
@@ -4802,8 +4867,10 @@ copy_move_file (CopyMoveJob   *copy_job,
 
             g_autofree gchar *basename = get_basename (src);
             g_autofree gchar *filename = get_truncated_parse_name (dest_dir);
-            g_autofree char *primary = g_strdup_printf (_("Failed to Copy “%s”"), basename);
-            g_autofree char *secondary = g_strdup_printf (_("There was an error copying the file into %s."),
+            g_autofree char *primary = get_formatted_failure_dialog_primary (job->op, basename, FALSE);
+            g_autofree char *secondary = g_strdup_printf (job->op == OP_KIND_MOVE
+                                                          ? _("There was an error moving the file into %s.")
+                                                          : _("There was an error copying the file into %s."),
                                                           filename);
             const char *details = error->message;
 
@@ -5363,7 +5430,7 @@ move_file_prepare (CopyMoveJob  *move_job,
 
             g_autofree gchar *basename = get_basename (src);
             g_autofree gchar *filename = get_truncated_parse_name (dest_dir);
-            g_autofree char *primary = g_strdup_printf (_("Failed to Move “%s”"), basename);
+            g_autofree char *primary = get_formatted_failure_dialog_primary (job->op, basename, FALSE);
             g_autofree char *secondary = g_strdup_printf (_("There was an error moving the file into %s."),
                                                           filename);
             const char *details = error->message;
@@ -5864,8 +5931,7 @@ link_file (CopyMoveJob  *job,
                 return;
             }
             g_autofree gchar *basename = get_basename (src);
-            g_autofree char *primary = g_strdup_printf (_("Failed to Create Link to %s"),
-                                                        basename);
+            g_autofree char *primary = get_formatted_failure_dialog_primary (common->op, basename, FALSE);
             g_autofree char *secondary = NULL;
             const char *details = NULL;
 
@@ -6639,20 +6705,11 @@ create_task_thread_func (GTask        *task,
                 /* Other error */
                 g_autofree gchar *basename = get_basename (dest);
                 g_autofree gchar *parse_name = NULL;
-                g_autofree char *primary = NULL;
+                g_autofree char *primary =
+                    get_formatted_failure_dialog_primary (common->op, basename, FALSE);
                 g_autofree char *secondary = NULL;
                 const char *details = error->message;
 
-                if (common->op == OP_KIND_CREATE_FOLDER)
-                {
-                    primary = g_strdup_printf (_("Failed to Create Directory “%s”"),
-                                               basename);
-                }
-                else
-                {
-                    primary = g_strdup_printf (_("Failed to Create File “%s”"),
-                                               basename);
-                }
                 parse_name = get_truncated_parse_name (job->dest_dir);
                 secondary = g_strdup_printf (_("There was an error creating the directory in %s."),
                                              parse_name);
@@ -6787,7 +6844,9 @@ save_image_task_done (GObject      *source_object,
         {
             g_file_delete (job->location, NULL, NULL);
         }
-        nautilus_progress_info_set_status (job->common.progress, _("Failed to save image"), NULL);
+        nautilus_progress_info_set_status (job->common.progress,
+                                           get_failure_dialog_primary (job->common.op),
+                                           NULL);
     }
 
     g_free (job->base_name);
@@ -7473,8 +7532,7 @@ extract_job_on_error (AutoarExtractor *extractor,
         }
     }
 
-    heading = g_strdup_printf (_("Failed to Extract “%s”"),
-                               basename);
+    heading = get_formatted_failure_dialog_primary (extract_job->common.op, basename, FALSE);
 
     show_skip_dialog ((CommonJob *) extract_job,
                       heading,
@@ -8015,7 +8073,7 @@ compress_job_on_error (AutoarCompressor *compressor,
                                         status, short_status);
 
     run_dialog ((CommonJob *) compress_job,
-                _("Failed to Compress Files"),
+                get_failure_dialog_primary (compress_job->common.op),
                 error->message,
                 NULL,
                 RESPONSE_OK);
