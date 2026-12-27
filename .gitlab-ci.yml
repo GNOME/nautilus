@@ -67,6 +67,7 @@ workflow:
             gcovr
             glibc-devel
             glib2-devel
+            gi-docgen
             glycin-devel
             glycin-gtk4-devel
             gtk4-devel
@@ -267,7 +268,7 @@ pages:
         - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PROJECT_NAMESPACE == "GNOME"
     script:
         - meson setup -Ddocs=true -Dextensions=false -Dtests=none $MESON_BUILD_DIR
-        - ninja -C $MESON_BUILD_DIR
+        - meson compile -C $MESON_BUILD_DIR nautilus-doc
         - mv $MESON_BUILD_DIR/docs/reference/nautilus/ public/
     artifacts:
         paths:
