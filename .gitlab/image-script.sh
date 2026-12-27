@@ -1,6 +1,8 @@
 #!/usr/bin/bash
 
-dnf builddep -y glib \
+set -e
+
+dnf builddep -y glib2 \
     && git clone --depth 1 https://gitlab.gnome.org/GNOME/glib.git \
     && cd glib \
     && meson setup _build -Dintrospection=disabled -Dtests=false --prefix /usr \
@@ -18,8 +20,8 @@ dnf builddep -y gobject-introspection \
     && rm -rf gobject-introspection
 
 cd glib \
-    && git clean \
-    && meson setup _build -Dtests=false --prefix /usr \
+    && git clean -f \
+    && meson setup --wipe _build -Dintrospection=enabled -Dtests=false --prefix /usr \
     && ninja -C _build \
     && ninja install -C _build \
     && cd .. \
