@@ -42,15 +42,16 @@ stages:
 
 workflow:
     rules:
-        # Run merge request pipelines, for main or release branches, for
-        # manually triggered pipelines (source "web"), and tags, but not for
-        # translation updates
-        - if: ($CI_PIPELINE_SOURCE == "merge_request_event" ||
-               $CI_COMMIT_TAG && $CI_COMMIT_REF_PROTECTED ||
-               $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH ||
-               $CI_COMMIT_BRANCH =~ /^gnome-.*$/ ||
-               $CI_PIPELINE_SOURCE == "web") &&
-              $CI_COMMIT_TITLE !~ /^Update.*translation$/
+        # 1. Always allow manual UI runs, even on translation commits
+        - if: '$CI_PIPELINE_SOURCE == "web"'
+        # 2. Skip automatic pipelines for translation commits
+        - if: '$CI_COMMIT_TITLE =~ /^Update.*translation$/'
+          when: never
+        # 3. Standard automatic triggers
+        - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+        - if: '$CI_COMMIT_TAG && $CI_COMMIT_REF_PROTECTED'
+        - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+        - if: '$CI_COMMIT_BRANCH =~ /^gnome-.*$/'
 
 .fedora:
     variables:
