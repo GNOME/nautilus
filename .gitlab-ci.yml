@@ -123,11 +123,11 @@ update-fedora-image@x86_64:
         FDO_DISTRIBUTION_EXEC: ".gitlab/image-script.sh"
         CFLAGS: "-fno-omit-frame-pointer"
     rules:
+        - if: $CI_PROJECT_NAMESPACE != "GNOME"
+          when: never
         - changes:
             - .gitlab-ci.yml
             - .gitlab/**/*
-        - if: $CI_PROJECT_NAMESPACE != "GNOME"
-          when: never
 
 update-fedora-image@arm64:
     extends:
@@ -140,11 +140,11 @@ update-fedora-image@arm64:
         FDO_DISTRIBUTION_EXEC: ".gitlab/image-script.sh"
         CFLAGS: "-fno-omit-frame-pointer"
     rules:
+        - if: $CI_PROJECT_NAMESPACE != "GNOME"
+          when: never
         - changes:
             - .gitlab-ci.yml
             - .gitlab/**/*
-        - if: $CI_PROJECT_NAMESPACE != "GNOME"
-          when: never
 
 
 potfile:
