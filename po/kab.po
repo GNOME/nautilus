@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: nautilus\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/nautilus/issues\n"
-"POT-Creation-Date: 2026-03-27 10:31+0000\n"
-"PO-Revision-Date: 2026-03-28 12:30+0100\n"
+"POT-Creation-Date: 2026-08-31 10:42+0000\n"
+"PO-Revision-Date: 2026-09-01 08:46+0100\n"
 "Last-Translator: ButterflyOfFire <butterflyoffire@protonmail.com>\n"
 "Language-Team: Kabyle\n"
 "Language: kab\n"
@@ -23,7 +23,7 @@ msgstr ""
 "X-DL-Module: nautilus\n"
 "X-DL-Branch: main\n"
 "X-DL-Domain: po\n"
-"X-DL-State: Translating\n"
+"X-DL-State: None\n"
 "X-DL-Lang: kab\n"
 "X-DL-VCS-Web: https://gitlab.gnome.org/GNOME/nautilus/\n"
 
@@ -33,7 +33,7 @@ msgstr "Seddu aseɣẓan"
 
 #: data/org.gnome.Nautilus.desktop.in.in:2
 #: data/org.gnome.Nautilus.metainfo.xml.in.in:5 src/nautilus-mime-actions.c:101
-#: src/nautilus-portal.c:581 src/resources/ui/nautilus-window.blp:134
+#: src/nautilus-portal.c:582 src/resources/ui/nautilus-window.blp:160
 msgid "Files"
 msgstr "Ifuyla"
 
@@ -353,21 +353,26 @@ msgid ""
 "can be extended with plugins and scripts."
 msgstr ""
 
-#: data/org.gnome.Nautilus.metainfo.xml.in.in:58 src/nautilus-files-view.c:9704
+#: data/org.gnome.Nautilus.metainfo.xml.in.in:47 src/nautilus-window.c:1729
+#: src/nautilus-window.c:1734 src/nautilus-window.c:1739
+msgid "The GNOME Project"
+msgstr "Asenfaṛ n GNOME"
+
+#: data/org.gnome.Nautilus.metainfo.xml.in.in:61 src/nautilus-files-view.c:9723
 msgid "Grid View"
 msgstr ""
 
-#: data/org.gnome.Nautilus.metainfo.xml.in.in:62 src/nautilus-files-view.c:9715
+#: data/org.gnome.Nautilus.metainfo.xml.in.in:65 src/nautilus-files-view.c:9734
 msgid "List View"
 msgstr "Tamuɣli s tebdart"
 
-#: data/org.gnome.Nautilus.metainfo.xml.in.in:66
+#: data/org.gnome.Nautilus.metainfo.xml.in.in:69
 #: src/nautilus-search-directory-file.c:230
 #: src/nautilus-search-directory-file.c:269
 msgid "Search"
 msgstr "Nadi"
 
-#: data/org.gnome.Nautilus.metainfo.xml.in.in:70
+#: data/org.gnome.Nautilus.metainfo.xml.in.in:73
 msgid "Selection of Multiple Files"
 msgstr "Afran n waṭas n ifuyla"
 
@@ -498,7 +503,7 @@ msgstr "Tiregwa"
 
 #: extensions/audio-video-properties/totem-properties-view.c:338
 #: extensions/image-properties/nautilus-image-properties-model.c:299
-#: src/nautilus-window-slot.c:1824
+#: src/nautilus-window-slot.c:1718
 msgid "Oops! Something went wrong."
 msgstr ""
 
@@ -651,74 +656,104 @@ msgstr ""
 msgid "Error while setting “%s” as default app: %s"
 msgstr ""
 
-#: src/nautilus-app-chooser.c:87 src/nautilus-application.c:557
+#: src/nautilus-app-chooser.c:87 src/nautilus-application.c:637
 #: src/nautilus-autorun-software.c:157 src/nautilus-mime-actions.c:1291
 #: src/nautilus-ui-utilities.c:360
 msgid "_OK"
 msgstr "_IH"
 
 #. Translators: %s is the filename.  i.e. "Choose an app to open test.jpg"
-#: src/nautilus-app-chooser.c:233
+#: src/nautilus-app-chooser.c:226
 #, c-format
 msgid "Choose an app to open <b>%s</b>"
 msgstr "Fren asnas s wacu ara teldiḍ <b>%s</b>"
 
-#: src/nautilus-app-chooser.c:239
+#: src/nautilus-app-chooser.c:232
 msgid "Open Items"
 msgstr "Ldi iferdisen"
 
-#: src/nautilus-app-chooser.c:243 src/nautilus-window.c:938
+#: src/nautilus-app-chooser.c:236 src/nautilus-window.c:972
 msgid "Open Folder"
 msgstr "Ldi Akaram"
 
-#: src/nautilus-app-chooser.c:247 src/resources/ui/nautilus-app-chooser.blp:5
+#: src/nautilus-app-chooser.c:240 src/resources/ui/nautilus-app-chooser.blp:5
 msgid "Open File"
 msgstr "Ldi afaylu"
 
-#: src/nautilus-application.c:149
+#: src/nautilus-app-chooser-widget.c:267
+#, c-format
+msgid "No apps found for “%s”"
+msgstr "Ulac isnasen yettwafen i “%s”"
+
+#: src/nautilus-app-chooser-widget.c:273
+msgid "No apps found"
+msgstr "Ulac isnasen yettwafen"
+
+#. translators: This is an accessible label for a shown icon.
+#: src/nautilus-app-chooser-widget.c:507
+msgid "App icon"
+msgstr ""
+
+#: src/nautilus-app-chooser-widget.c:555
+msgid "Default App"
+msgstr "Asnas amezwar"
+
+#: src/nautilus-app-chooser-widget.c:559
+msgid "Recommended Apps"
+msgstr ""
+
+#: src/nautilus-app-chooser-widget.c:563
+msgid "Related Apps"
+msgstr "Isnasen icudden"
+
+#: src/nautilus-app-chooser-widget.c:567
+msgid "Other Apps"
+msgstr "Isnasen nniḍen"
+
+#: src/nautilus-application.c:186
 msgid "No Home Directory"
 msgstr ""
 
-#: src/nautilus-application.c:150
+#: src/nautilus-application.c:187
 msgid "Make sure the directory exists and has correct access permissions set."
 msgstr ""
 
-#: src/nautilus-application.c:426
+#: src/nautilus-application.c:506
 msgid "--quit cannot be used with URIs."
 msgstr "--quit ulamek ad yettwasemres akked URIs."
 
-#: src/nautilus-application.c:435
+#: src/nautilus-application.c:515
 msgid "--select must be used with at least an URI."
 msgstr ""
 
-#: src/nautilus-application.c:556
+#: src/nautilus-application.c:636
 msgid "There was an error displaying help"
 msgstr "Tella-d tuccḍa deg uskan n tallalt"
 
-#: src/nautilus-application.c:681
+#: src/nautilus-application.c:761
 #, c-format
 msgid ""
 "“%s” is an internal protocol. Opening this location directly is not "
 "supported."
 msgstr ""
 
-#: src/nautilus-application.c:763
+#: src/nautilus-application.c:843
 msgid "Show the version of the program."
 msgstr "Sken-d tasenfelt n wahil."
 
-#: src/nautilus-application.c:767
+#: src/nautilus-application.c:847
 msgid "Always open a new window for browsing specified URIs"
 msgstr ""
 
-#: src/nautilus-application.c:771
+#: src/nautilus-application.c:851
 msgid "Quit Nautilus."
 msgstr "Mdel Nautilus."
 
-#: src/nautilus-application.c:775
+#: src/nautilus-application.c:855
 msgid "Select specified URI in parent folder."
 msgstr ""
 
-#: src/nautilus-application.c:777
+#: src/nautilus-application.c:857
 msgid "[URI…]"
 msgstr "[URI…]"
 
@@ -757,9 +792,9 @@ msgstr ""
 
 #. Cancel response is always available and the default response
 #: src/nautilus-autorun-software.c:219 src/nautilus-dialog-utilities.c:96
-#: src/nautilus-file-chooser.c:241 src/nautilus-mime-actions.c:674
+#: src/nautilus-file-chooser.c:248 src/nautilus-mime-actions.c:674
 #: src/nautilus-mime-actions.c:1124 src/nautilus-mime-actions.c:1431
-#: src/nautilus-ui-utilities.c:540 src/resources/ui/nautilus-app-chooser.blp:17
+#: src/nautilus-ui-utilities.c:539 src/resources/ui/nautilus-app-chooser.blp:19
 #: src/resources/ui/nautilus-batch-rename-dialog.blp:140
 #: src/resources/ui/nautilus-compress-dialog.blp:19
 #: src/resources/ui/nautilus-file-conflict-dialog.blp:16
@@ -784,30 +819,30 @@ msgstr ""
 msgid "“%s” would conflict with an existing file."
 msgstr ""
 
-#: src/nautilus-batch-rename-dialog.c:967
+#: src/nautilus-batch-rename-dialog.c:966
 msgid "Name cannot be empty."
 msgstr "Ur ilaq ara ad yili isem d ilem."
 
-#: src/nautilus-batch-rename-dialog.c:973
+#: src/nautilus-batch-rename-dialog.c:972
 msgid "Name cannot contain “/”."
 msgstr "Ur ilaq ara ad yegber isem “/”."
 
-#: src/nautilus-batch-rename-dialog.c:979
+#: src/nautilus-batch-rename-dialog.c:978
 msgid "“.” is not a valid name."
 msgstr "“.” ur yili d isem amaɣtu."
 
-#: src/nautilus-batch-rename-dialog.c:985
+#: src/nautilus-batch-rename-dialog.c:984
 msgid "“..” is not a valid name."
 msgstr "“..” ur yili d isem amaɣtu."
 
-#: src/nautilus-batch-rename-dialog.c:1587
+#: src/nautilus-batch-rename-dialog.c:1586
 #, c-format
 msgid "Rename %d Folder"
 msgid_plural "Rename %d Folders"
 msgstr[0] "Ẓreg isem n ukaram %d"
 msgstr[1] "Ẓreg isem n ikaramen %d"
 
-#: src/nautilus-batch-rename-dialog.c:1595
+#: src/nautilus-batch-rename-dialog.c:1594
 #, c-format
 msgid "Rename %d File"
 msgid_plural "Rename %d Files"
@@ -816,7 +851,7 @@ msgstr[1] "Ẓreg isem n ifuyla %d"
 
 #. To translators: %d is the total number of files and folders.
 #. * Singular case of the string is never used
-#: src/nautilus-batch-rename-dialog.c:1605
+#: src/nautilus-batch-rename-dialog.c:1604
 #, c-format
 msgid "Rename %d File and Folder"
 msgid_plural "Rename %d Files and Folders"
@@ -897,8 +932,8 @@ msgid "001, 002, 003"
 msgstr "001, 002, 003"
 
 #: src/nautilus-bookmark.c:99 src/nautilus-file-utilities.c:66
-#: src/nautilus-pathbar.c:418 src/nautilus-shell-search-provider.c:277
-#: src/nautilus-sidebar.c:698 src/nautilus-window.c:150
+#: src/nautilus-pathbar.c:420 src/nautilus-shell-search-provider.c:277
+#: src/nautilus-sidebar.c:698 src/nautilus-window.c:148
 msgid "Home"
 msgstr "Agejdan"
 
@@ -918,11 +953,11 @@ msgstr ""
 msgid "Nautilus Clipboard must not have empty lines."
 msgstr ""
 
-#: src/nautilus-column-chooser.c:368
+#: src/nautilus-column-chooser.c:370
 msgid "View More"
 msgstr "Sken-d ugar"
 
-#: src/nautilus-column-utilities.c:69 src/nautilus-sidebar.c:2004
+#: src/nautilus-column-utilities.c:69 src/nautilus-sidebar.c:2002
 msgid "Name"
 msgstr "Isem"
 
@@ -948,7 +983,7 @@ msgstr "Anaw n ufaylu."
 
 #. Translators: This refers to a date time
 #: src/nautilus-column-utilities.c:90
-#: src/resources/ui/nautilus-properties-widget.blp:447
+#: src/resources/ui/nautilus-properties-widget.blp:457
 #: src/resources/ui/nautilus-search-popover.blp:190
 msgid "Modified"
 msgstr "Yettwabeddel"
@@ -966,7 +1001,7 @@ msgid "The detailed type of the file."
 msgstr ""
 
 #: src/nautilus-column-utilities.c:106
-#: src/resources/ui/nautilus-properties-widget.blp:433
+#: src/resources/ui/nautilus-properties-widget.blp:443
 msgid "Accessed"
 msgstr "Yettwakcem"
 
@@ -976,7 +1011,7 @@ msgstr "Azemz ideg yettwaddef ufaylu."
 
 #. Translators: This refers to a date time
 #: src/nautilus-column-utilities.c:115
-#: src/resources/ui/nautilus-properties-widget.blp:461
+#: src/resources/ui/nautilus-properties-widget.blp:471
 #: src/resources/ui/nautilus-search-popover.blp:197
 msgid "Created"
 msgstr "Yettwarna"
@@ -1025,7 +1060,7 @@ msgid "Shows if file is starred."
 msgstr ""
 
 #: src/nautilus-column-utilities.c:205
-#: src/resources/ui/nautilus-properties-widget.blp:416
+#: src/resources/ui/nautilus-properties-widget.blp:426
 msgid "Trashed On"
 msgstr "Deg iḍumman di"
 
@@ -1112,38 +1147,38 @@ msgstr ""
 msgid "Empty _Trash"
 msgstr "Smir _taqecwalt"
 
-#: src/nautilus-dialog-utilities.c:116 src/nautilus-operations-ui-manager.c:369
+#: src/nautilus-dialog-utilities.c:117 src/nautilus-operations-ui-manager.c:351
 msgid "_Merge"
 msgstr "Zdi (_M)"
 
-#: src/nautilus-dialog-utilities.c:120 src/nautilus-file-chooser.c:242
-#: src/nautilus-file-chooser.c:338
+#: src/nautilus-dialog-utilities.c:121 src/nautilus-file-chooser.c:249
+#: src/nautilus-file-chooser.c:358
 #: src/resources/ui/nautilus-file-conflict-dialog.blp:42
 msgid "_Replace"
 msgstr "Semselsi (_R)"
 
-#: src/nautilus-dialog-utilities.c:124
+#: src/nautilus-dialog-utilities.c:125
 msgid "S_kip All"
 msgstr "Zgel-iten a_kk"
 
-#: src/nautilus-dialog-utilities.c:128
+#: src/nautilus-dialog-utilities.c:130
 #: src/resources/ui/nautilus-file-conflict-dialog.blp:23
 msgid "_Skip"
 msgstr "Zgel (_S)"
 
-#: src/nautilus-dialog-utilities.c:132
+#: src/nautilus-dialog-utilities.c:135
 msgid "_Skip Files"
 msgstr "Zgel ifuyla (_S)"
 
-#: src/nautilus-dialog-utilities.c:136
+#: src/nautilus-dialog-utilities.c:140
 msgid "Delete _All"
 msgstr "Kkes-iten _akk"
 
-#: src/nautilus-dialog-utilities.c:141
+#: src/nautilus-dialog-utilities.c:145
 msgid "_Delete"
 msgstr "Kkes (_D)"
 
-#: src/nautilus-dialog-utilities.c:146
+#: src/nautilus-dialog-utilities.c:155
 msgid "_Retry"
 msgstr "Ɛ_reḍ tikkelt-nniḍen"
 
@@ -1165,7 +1200,7 @@ msgstr "Nɣel dagi (_C)"
 msgid "_Link Here"
 msgstr "Cudd-it ɣer da (_L)"
 
-#: src/nautilus-dnd.c:128 src/nautilus-file-operations.c:2259
+#: src/nautilus-dnd.c:128 src/nautilus-file-operations.c:2257
 #: src/nautilus-mime-actions.c:685
 #: src/resources/ui/nautilus-progress-info-widget.blp:38
 #: src/resources/ui/nautilus-toolbar.blp:36
@@ -1279,94 +1314,94 @@ msgstr ""
 msgid "The item could not be renamed."
 msgstr "Isem n uferdis ur izmir ara ad ittusnifel."
 
-#: src/nautilus-file.c:1204 src/nautilus-vfs-file.c:271
+#: src/nautilus-file.c:1196 src/nautilus-vfs-file.c:271
 msgid "This file cannot be mounted"
 msgstr "Afaylu-a ur izmir ara ad yettwaserkeb"
 
-#: src/nautilus-file.c:1258
+#: src/nautilus-file.c:1250
 msgid "This file cannot be unmounted"
 msgstr "Afaylu-agi ur izmir ara ad d-yekkes"
 
-#: src/nautilus-file.c:1305
+#: src/nautilus-file.c:1297
 msgid "This file cannot be ejected"
 msgstr "Afaylu-agi ur izmir ara ad yeffeɣ"
 
-#: src/nautilus-file.c:1350 src/nautilus-vfs-file.c:462
+#: src/nautilus-file.c:1342 src/nautilus-vfs-file.c:446
 msgid "This file cannot be started"
 msgstr "Afaylu-agi ur izmir ara ad yebdu"
 
-#: src/nautilus-file.c:1409 src/nautilus-file.c:1448
+#: src/nautilus-file.c:1401 src/nautilus-file.c:1439
 msgid "This file cannot be stopped"
 msgstr "Afaylu-agi ur izmir ara ad yettwaseḥbes"
 
-#: src/nautilus-file.c:1789
+#: src/nautilus-file.c:1780
 #, c-format
 msgid "Slashes are not allowed in filenames"
 msgstr "Tifeggagin yeknan ur urigent ara deg yismawen n ifuyla"
 
-#: src/nautilus-file.c:1832
+#: src/nautilus-file.c:1823
 #, c-format
 msgid "Toplevel files cannot be renamed"
 msgstr "D awezɣi abeddel n yisem n ifuyla iẓuran"
 
-#: src/nautilus-file.c:1912
+#: src/nautilus-file.c:1903
 #, c-format
 msgid "File not found"
 msgstr "Afaylu ur yettwaf ara"
 
-#: src/nautilus-file.c:5390
+#: src/nautilus-file.c:5327
 #, c-format
 msgid "Not allowed to set permissions"
 msgstr "Ur turigeḍ ara iwakken ad tesbaduḍ isirigen"
 
-#: src/nautilus-file.c:5736
+#: src/nautilus-file.c:5673
 #, c-format
 msgid "Not allowed to set owner"
 msgstr "Ur turigeḍ ara iwakken ad tesbaduḍ amli"
 
-#: src/nautilus-file.c:5755
+#: src/nautilus-file.c:5692
 #, c-format
 msgid "Specified owner “%s” doesn’t exist"
 msgstr ""
 
-#: src/nautilus-file.c:6045
+#: src/nautilus-file.c:5982
 #, c-format
 msgid "Not allowed to set group"
 msgstr "Ur  turigeḍ ara iwakken ad tesbaduḍ agraw"
 
-#: src/nautilus-file.c:6064
+#: src/nautilus-file.c:6001
 #, c-format
 msgid "Specified group “%s” doesn’t exist"
 msgstr ""
 
 #. Translators: This is a username followed by "(You)" to indicate the file is owned by the current user
-#: src/nautilus-file.c:6204
+#: src/nautilus-file.c:6141
 #, c-format
 msgid "%s (You)"
 msgstr "%s (Kečč·kemm)"
 
-#: src/nautilus-file.c:6236
+#: src/nautilus-file.c:6173
 #, c-format
 msgid "%'u item"
 msgid_plural "%'u items"
 msgstr[0] "%'u n uferdis"
 msgstr[1] "%'u n iferdisen"
 
-#: src/nautilus-file.c:6237
+#: src/nautilus-file.c:6174
 #, c-format
 msgid "%'u folder"
 msgid_plural "%'u folders"
 msgstr[0] "%'u n ukaram"
 msgstr[1] "%'u n ikaramen"
 
-#: src/nautilus-file.c:6238
+#: src/nautilus-file.c:6175
 #, c-format
 msgid "%'u file"
 msgid_plural "%'u files"
 msgstr[0] "%'u n ufaylu"
 msgstr[1] "%'u n ifuyla"
 
-#: src/nautilus-file.c:6322 src/nautilus-properties.c:2101
+#: src/nautilus-file.c:6259 src/nautilus-properties.c:2113
 #, c-format
 msgid "%s byte"
 msgid_plural "%s bytes"
@@ -1374,93 +1409,93 @@ msgstr[0] "%s n uṭamḍan"
 msgstr[1] "%s n iṭamḍanen"
 
 #. This means no contents at all were readable
-#: src/nautilus-file.c:6715
+#: src/nautilus-file.c:6652
 msgid "? bytes"
 msgstr "? iṭamḍanen"
 
 #. This means no contents at all were readable
-#: src/nautilus-file.c:6727
+#: src/nautilus-file.c:6664
 msgid "? items"
 msgstr "? iferdisen"
 
 #. Translators: This about a file type.
-#: src/nautilus-file.c:6736
+#: src/nautilus-file.c:6673
 msgid "Unknown type"
 msgstr "Anaw d arussin"
 
 #. Fallback, use for both unknown attributes and attributes
 #. * for which we have no more appropriate default.
 #.
-#: src/nautilus-file.c:6767
+#: src/nautilus-file.c:6704
 msgid "Unknown"
 msgstr "Arussin"
 
-#: src/nautilus-file.c:6817 src/nautilus-file.c:6825 src/nautilus-file.c:6884
+#: src/nautilus-file.c:6754 src/nautilus-file.c:6762 src/nautilus-file.c:6821
 msgid "Program"
 msgstr "Ahil"
 
-#: src/nautilus-file.c:6818
+#: src/nautilus-file.c:6755
 msgid "Audio"
 msgstr "Imesli"
 
-#: src/nautilus-file.c:6819
+#: src/nautilus-file.c:6756
 msgid "Font"
 msgstr "Tasefsit"
 
-#: src/nautilus-file.c:6820
+#: src/nautilus-file.c:6757
 msgid "Image"
 msgstr "Tugna"
 
-#: src/nautilus-file.c:6821
+#: src/nautilus-file.c:6758
 msgid "Archive"
 msgstr "Tarcivt"
 
-#: src/nautilus-file.c:6822
+#: src/nautilus-file.c:6759
 msgid "Markup"
 msgstr ""
 
-#: src/nautilus-file.c:6823 src/nautilus-file.c:6824
+#: src/nautilus-file.c:6760 src/nautilus-file.c:6761
 msgid "Text"
 msgstr "Aḍris"
 
-#: src/nautilus-file.c:6826 src/nautilus-mime-actions.c:283
+#: src/nautilus-file.c:6763 src/nautilus-mime-actions.c:283
 msgid "Video"
 msgstr "Tavidyut"
 
-#: src/nautilus-file.c:6827
+#: src/nautilus-file.c:6764
 msgid "Contacts"
 msgstr "Inermisen"
 
-#: src/nautilus-file.c:6828
+#: src/nautilus-file.c:6765
 msgid "Calendar"
 msgstr "Awitay"
 
-#: src/nautilus-file.c:6829
+#: src/nautilus-file.c:6766
 msgid "Document"
 msgstr "Isemli"
 
-#: src/nautilus-file.c:6830 src/nautilus-mime-actions.c:244
+#: src/nautilus-file.c:6767 src/nautilus-mime-actions.c:244
 msgid "Presentation"
 msgstr "Tanekda"
 
-#: src/nautilus-file.c:6831 src/nautilus-mime-actions.c:256
+#: src/nautilus-file.c:6768 src/nautilus-mime-actions.c:256
 msgid "Spreadsheet"
 msgstr "Tiferkit n usiḍen"
 
 #. Refers to a file type which is known but not one of the basic types
-#: src/nautilus-file.c:6864
+#: src/nautilus-file.c:6801
 msgid "Other"
 msgstr "Wayeḍ"
 
-#: src/nautilus-file.c:6886
+#: src/nautilus-file.c:6823
 msgid "Binary"
 msgstr "Imisin"
 
-#: src/nautilus-file.c:6891
+#: src/nautilus-file.c:6828
 msgid "Folder"
 msgstr "Akaram"
 
-#: src/nautilus-file.c:6949
+#: src/nautilus-file.c:6886
 msgid "Link"
 msgstr "Aseɣwen"
 
@@ -1469,31 +1504,31 @@ msgstr "Aseɣwen"
 #. * to that kind of file (e.g. "link to folder").
 #.
 #. Translators: File name for new symlink. %s is target's name
-#: src/nautilus-file.c:6955 src/nautilus-filename-utilities.c:253
+#: src/nautilus-file.c:6892 src/nautilus-filename-utilities.c:253
 #, c-format
 msgid "Link to %s"
 msgstr "Ccud ɣer %s"
 
-#: src/nautilus-file.c:6971 src/nautilus-file.c:6987 src/nautilus-file.c:7003
+#: src/nautilus-file.c:6908 src/nautilus-file.c:6924 src/nautilus-file.c:6940
 msgid "Link (broken)"
 msgstr "Aseɣwen (iṛṛeẓ)"
 
 #. Translators: This refers to available space in a folder; e.g.: 100 MB Free
-#: src/nautilus-file.c:7164
+#: src/nautilus-file.c:7101
 #, c-format
 msgid "%s Free"
 msgstr "%s d yeggran"
 
 #. Translators: This is the role for a folder icon when a screen reader is
 #. * used. If a folder is selected, it will say "XXXXXX. Folder"
-#: src/nautilus-file.c:8530
+#: src/nautilus-file.c:8438
 msgctxt "Role"
 msgid "Folder"
 msgstr "Akaram"
 
 #. Translators: This is the role for a file icon when a screen reader is
 #. * used. If a file is selected, it will say "XXXXXX. File"
-#: src/nautilus-file.c:8533
+#: src/nautilus-file.c:8441
 msgctxt "Role"
 msgid "File"
 msgstr "Afaylu"
@@ -1503,101 +1538,101 @@ msgstr "Afaylu"
 #. * screen reader, after the role
 #. * (e.g. "My documents. Folder. Starred")
 #.
-#: src/nautilus-file.c:8552
+#: src/nautilus-file.c:8460
 msgctxt "Role"
 msgid "Starred"
 msgstr "S yitran"
 
-#: src/nautilus-file-chooser.c:231
+#: src/nautilus-file-chooser.c:238
 msgid "Replace When Saving?"
 msgstr ""
 
-#: src/nautilus-file-chooser.c:237
+#: src/nautilus-file-chooser.c:244
 #, c-format
 msgid ""
 "“%s” already exists in “%s”. Saving will replace or overwrite its contents."
 msgstr ""
 
-#: src/nautilus-file-operations.c:390
+#: src/nautilus-file-operations.c:388
 #, c-format
 msgid "%'d second"
 msgid_plural "%'d seconds"
 msgstr[0] "%'d n tasint"
 msgstr[1] "%'d n tasinin"
 
-#: src/nautilus-file-operations.c:396 src/nautilus-file-operations.c:408
+#: src/nautilus-file-operations.c:394 src/nautilus-file-operations.c:406
 #, c-format
 msgid "%'d minute"
 msgid_plural "%'d minutes"
 msgstr[0] "%'d n tesdat"
 msgstr[1] "%'d tesdatin"
 
-#: src/nautilus-file-operations.c:407 src/nautilus-file-operations.c:415
+#: src/nautilus-file-operations.c:405 src/nautilus-file-operations.c:413
 #, c-format
 msgid "%'d hour"
 msgid_plural "%'d hours"
 msgstr[0] "%'d n usrag"
 msgstr[1] "%'d n isragen"
 
-#: src/nautilus-file-operations.c:475 src/nautilus-properties.c:908
+#: src/nautilus-file-operations.c:473 src/nautilus-properties.c:948
 msgid "unknown"
 msgstr "arussin"
 
-#: src/nautilus-file-operations.c:967 src/nautilus-file-operations.c:1019
+#: src/nautilus-file-operations.c:965 src/nautilus-file-operations.c:1017
 #, c-format
 msgid "Permanently Delete “%s”?"
 msgstr ""
 
-#: src/nautilus-file-operations.c:971 src/nautilus-file-operations.c:1024
+#: src/nautilus-file-operations.c:969 src/nautilus-file-operations.c:1022
 #, c-format
 msgid "Permanently Delete %'d Selected Item?"
 msgid_plural "Permanently Delete %'d Selected Items?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/nautilus-file-operations.c:979 src/nautilus-file-operations.c:1032
+#: src/nautilus-file-operations.c:977 src/nautilus-file-operations.c:1030
 msgid "Permanently deleted items can not be restored"
 msgstr ""
 
-#: src/nautilus-file-operations.c:990
+#: src/nautilus-file-operations.c:988
 msgid "Empty Trash?"
 msgstr "Smir taqecwalt?"
 
-#: src/nautilus-file-operations.c:991
+#: src/nautilus-file-operations.c:989
 msgid "All items in the Trash will be permanently deleted"
 msgstr ""
 
 #. Translators: This action removes a file from Recent
-#: src/nautilus-file-operations.c:1090
+#: src/nautilus-file-operations.c:1088
 #, c-format
 msgid "Cleared “%s”"
 msgstr "Ittwakkes “%s”"
 
-#: src/nautilus-file-operations.c:1094
+#: src/nautilus-file-operations.c:1092
 #, c-format
 msgid "Deleted “%s”"
 msgstr "Ittwakkes “%s”"
 
 #. Translators: This action removes a file from Recent
-#: src/nautilus-file-operations.c:1102
+#: src/nautilus-file-operations.c:1100
 #, c-format
 msgid "Clearing “%s”"
 msgstr "Tukksa “%s”"
 
-#: src/nautilus-file-operations.c:1106
+#: src/nautilus-file-operations.c:1104
 #, c-format
 msgid "Deleting “%s”"
 msgstr "Tukksa “%s”"
 
 #. Translators: This action removes file(s) from Recent
-#: src/nautilus-file-operations.c:1122
+#: src/nautilus-file-operations.c:1120
 #, c-format
 msgid "Cleared %'d file"
 msgid_plural "Cleared %'d files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/nautilus-file-operations.c:1128
+#: src/nautilus-file-operations.c:1126
 #, c-format
 msgid "Deleted %'d file"
 msgid_plural "Deleted %'d files"
@@ -1605,14 +1640,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Translators: This action removes file(s) from Recent
-#: src/nautilus-file-operations.c:1138
+#: src/nautilus-file-operations.c:1136
 #, c-format
 msgid "Clearing %'d file"
 msgid_plural "Clearing %'d files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/nautilus-file-operations.c:1144
+#: src/nautilus-file-operations.c:1142
 #, c-format
 msgid "Deleting %'d file"
 msgid_plural "Deleting %'d files"
@@ -1621,12 +1656,12 @@ msgstr[1] "Tukksa n %'d n ifuyla"
 
 #. To translators: %'d is the number of files completed for the operation,
 #. * so it will be something like 2/14.
-#: src/nautilus-file-operations.c:1174 src/nautilus-file-operations.c:1182
-#: src/nautilus-file-operations.c:1222 src/nautilus-file-operations.c:1559
-#: src/nautilus-file-operations.c:1567 src/nautilus-file-operations.c:1607
-#: src/nautilus-file-operations.c:3433 src/nautilus-file-operations.c:3441
-#: src/nautilus-file-operations.c:3512 src/nautilus-file-operations.c:8073
-#: src/nautilus-file-operations.c:8141
+#: src/nautilus-file-operations.c:1172 src/nautilus-file-operations.c:1180
+#: src/nautilus-file-operations.c:1220 src/nautilus-file-operations.c:1557
+#: src/nautilus-file-operations.c:1565 src/nautilus-file-operations.c:1605
+#: src/nautilus-file-operations.c:3431 src/nautilus-file-operations.c:3439
+#: src/nautilus-file-operations.c:3510 src/nautilus-file-operations.c:8026
+#: src/nautilus-file-operations.c:8094
 #, c-format
 msgid "%'d / %'d"
 msgstr "%'d / %'d"
@@ -1636,67 +1671,67 @@ msgstr "%'d / %'d"
 #. *
 #. * The singular/plural form will be used depending on the remaining time (i.e. the %s argument).
 #.
-#: src/nautilus-file-operations.c:1201 src/nautilus-file-operations.c:1586
+#: src/nautilus-file-operations.c:1199 src/nautilus-file-operations.c:1584
 #, c-format
 msgid "%'d / %'d — %s left"
 msgid_plural "%'d / %'d — %s left"
 msgstr[0] "%'d / %'d — %s i d-yeggran"
 msgstr[1] "%'d / %'d — %s i d-yeggran"
 
-#: src/nautilus-file-operations.c:1205 src/nautilus-file-operations.c:1589
+#: src/nautilus-file-operations.c:1203 src/nautilus-file-operations.c:1587
 #, c-format
 msgid "(%d file/s)"
 msgid_plural "(%d files/s)"
 msgstr[0] "(%d n ufaylu/ts)"
 msgstr[1] "(%d n ifuyla/ts)"
 
-#: src/nautilus-file-operations.c:1318
+#: src/nautilus-file-operations.c:1316
 #, c-format
 msgid "Failed to delete all child files"
 msgstr ""
 
-#: src/nautilus-file-operations.c:1370 src/nautilus-file-operations.c:2597
+#: src/nautilus-file-operations.c:1368 src/nautilus-file-operations.c:2595
 msgid "Error while deleting."
 msgstr "Tuccḍa di tukksa."
 
-#: src/nautilus-file-operations.c:1377
+#: src/nautilus-file-operations.c:1375
 #, c-format
 msgid "You do not have sufficient permissions to delete the folder “%s”."
 msgstr ""
 
-#: src/nautilus-file-operations.c:1380
+#: src/nautilus-file-operations.c:1378
 #, c-format
 msgid "There was an error deleting the folder “%s”."
 msgstr ""
 
-#: src/nautilus-file-operations.c:1387
+#: src/nautilus-file-operations.c:1385
 #, c-format
 msgid "You do not have sufficient permissions to delete the file “%s”."
 msgstr ""
 
-#: src/nautilus-file-operations.c:1390
+#: src/nautilus-file-operations.c:1388
 #, c-format
 msgid "There was an error deleting the file “%s”."
 msgstr ""
 
-#: src/nautilus-file-operations.c:1507
+#: src/nautilus-file-operations.c:1505
 #, c-format
 msgid "Trashing “%s”"
 msgstr ""
 
-#: src/nautilus-file-operations.c:1511
+#: src/nautilus-file-operations.c:1509
 #, c-format
 msgid "Trashed “%s”"
 msgstr ""
 
-#: src/nautilus-file-operations.c:1523
+#: src/nautilus-file-operations.c:1521
 #, c-format
 msgid "Trashing %'d file"
 msgid_plural "Trashing %'d files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/nautilus-file-operations.c:1529
+#: src/nautilus-file-operations.c:1527
 #, c-format
 msgid "Trashed %'d file"
 msgid_plural "Trashed %'d files"
@@ -1704,173 +1739,173 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Translators: %s is a file name
-#: src/nautilus-file-operations.c:1676
+#: src/nautilus-file-operations.c:1674
 #, c-format
 msgid "“%s” can’t be put in the trash. Do you want to delete it immediately?"
 msgstr ""
 
-#: src/nautilus-file-operations.c:1686
+#: src/nautilus-file-operations.c:1684
 msgid "This remote location does not support sending items to the trash."
 msgstr ""
 
-#: src/nautilus-file-operations.c:1978
+#: src/nautilus-file-operations.c:1976
 msgid "Trashing Files"
 msgstr "Ifuyla n idumman"
 
-#: src/nautilus-file-operations.c:1982
+#: src/nautilus-file-operations.c:1980
 msgid "Deleting Files"
 msgstr "Tukksa n ifuyla"
 
 #. Translators: %s is a file name formatted for display
-#: src/nautilus-file-operations.c:2139 src/nautilus-files-view.c:6561
+#: src/nautilus-file-operations.c:2137 src/nautilus-files-view.c:6640
 #: src/nautilus-sidebar.c:2364 src/nautilus-sidebar.c:2393
 #, c-format
 msgid "Unable to eject “%s”"
 msgstr ""
 
-#: src/nautilus-file-operations.c:2144
+#: src/nautilus-file-operations.c:2142
 #, c-format
 msgid "Unable to unmount “%s”"
 msgstr ""
 
-#: src/nautilus-file-operations.c:2252
+#: src/nautilus-file-operations.c:2250
 msgid "Empty Trash Before Ejecting?"
 msgstr ""
 
-#: src/nautilus-file-operations.c:2255
+#: src/nautilus-file-operations.c:2253
 #, c-format
 msgid ""
 "Empty the trash to free up space on “%s”. All trashed items will be "
 "permanently deleted."
 msgstr ""
 
-#: src/nautilus-file-operations.c:2260
+#: src/nautilus-file-operations.c:2258
 msgid "Do _Not Empty"
 msgstr "Ur ttesmiri ara taqecwalt (_N)"
 
 #. Translators: This is an action in a dialog to
 #. * clear trashed items.
-#: src/nautilus-file-operations.c:2263
+#: src/nautilus-file-operations.c:2261
 msgid "_Empty"
 msgstr "D il_em"
 
 #. Translators: %s is a file name formatted for display
-#: src/nautilus-file-operations.c:2424 src/nautilus-files-view.c:6514
-#: src/nautilus-sidebar.c:1779
+#: src/nautilus-file-operations.c:2422 src/nautilus-files-view.c:6593
+#: src/nautilus-sidebar.c:1777
 #, c-format
 msgid "Unable to access “%s”"
 msgstr ""
 
-#: src/nautilus-file-operations.c:2498
+#: src/nautilus-file-operations.c:2496
 #, c-format
 msgid "Preparing to copy %'d file (%s)"
 msgid_plural "Preparing to copy %'d files (%s)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/nautilus-file-operations.c:2511
+#: src/nautilus-file-operations.c:2509
 #, c-format
 msgid "Preparing to move %'d file (%s)"
 msgid_plural "Preparing to move %'d files (%s)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/nautilus-file-operations.c:2524
+#: src/nautilus-file-operations.c:2522
 #, c-format
 msgid "Preparing to delete %'d file (%s)"
 msgid_plural "Preparing to delete %'d files (%s)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/nautilus-file-operations.c:2534
+#: src/nautilus-file-operations.c:2532
 #, c-format
 msgid "Preparing to trash %'d file"
 msgid_plural "Preparing to trash %'d files"
 msgstr[0] "Aheyyi i wesmutti n %'d n ufaylu ɣer tqecwalt"
 msgstr[1] "Aheyyi i wesmutti n %'d n ifuyla ɣer tqecwalt"
 
-#: src/nautilus-file-operations.c:2543
+#: src/nautilus-file-operations.c:2541
 #, c-format
 msgid "Preparing to compress %'d file"
 msgid_plural "Preparing to compress %'d files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/nautilus-file-operations.c:2587 src/nautilus-file-operations.c:4034
-#: src/nautilus-file-operations.c:4203 src/nautilus-file-operations.c:4277
-#: src/nautilus-file-operations.c:4538
+#: src/nautilus-file-operations.c:2585 src/nautilus-file-operations.c:4039
+#: src/nautilus-file-operations.c:4209 src/nautilus-file-operations.c:4283
+#: src/nautilus-file-operations.c:4547
 msgid "Error while copying."
 msgstr "Tuccḍa deg unɣal."
 
-#: src/nautilus-file-operations.c:2592 src/nautilus-file-operations.c:4199
-#: src/nautilus-file-operations.c:4273 src/nautilus-file-operations.c:4537
+#: src/nautilus-file-operations.c:2590 src/nautilus-file-operations.c:4205
+#: src/nautilus-file-operations.c:4279 src/nautilus-file-operations.c:4546
 msgid "Error while moving."
 msgstr "Tuccḍa deg usenkez."
 
-#: src/nautilus-file-operations.c:2602
+#: src/nautilus-file-operations.c:2600
 msgid "Error while moving files to trash."
 msgstr "Tuccḍa deg usenkez ifuyla ar idumman."
 
-#: src/nautilus-file-operations.c:2607
+#: src/nautilus-file-operations.c:2605
 msgid "Error while compressing files."
 msgstr ""
 
-#: src/nautilus-file-operations.c:2694
+#: src/nautilus-file-operations.c:2692
 #, c-format
 msgid ""
 "Files in the folder “%s” cannot be handled because you do not have "
 "permissions to see them."
 msgstr ""
 
-#: src/nautilus-file-operations.c:2700 src/nautilus-file-operations.c:4214
+#: src/nautilus-file-operations.c:2698 src/nautilus-file-operations.c:4220
 #, c-format
 msgid ""
 "There was an error getting information about the files in the folder “%s”."
 msgstr ""
 
-#: src/nautilus-file-operations.c:2747
+#: src/nautilus-file-operations.c:2745
 #, c-format
 msgid ""
 "The folder “%s” cannot be handled because you do not have permissions to "
 "read it."
 msgstr ""
 
-#: src/nautilus-file-operations.c:2753 src/nautilus-file-operations.c:4288
+#: src/nautilus-file-operations.c:2751 src/nautilus-file-operations.c:4294
 #, c-format
 msgid "There was an error reading the folder “%s”."
 msgstr ""
 
-#: src/nautilus-file-operations.c:2856
+#: src/nautilus-file-operations.c:2854
 #, c-format
 msgid ""
 "The file “%s” cannot be handled because you do not have permissions to read "
 "it."
 msgstr ""
 
-#: src/nautilus-file-operations.c:2861
+#: src/nautilus-file-operations.c:2859
 #, c-format
 msgid "There was an error getting information about “%s”."
 msgstr ""
 
-#: src/nautilus-file-operations.c:2980 src/nautilus-file-operations.c:3037
-#: src/nautilus-file-operations.c:3083 src/nautilus-file-operations.c:3143
+#: src/nautilus-file-operations.c:2978 src/nautilus-file-operations.c:3035
+#: src/nautilus-file-operations.c:3081 src/nautilus-file-operations.c:3141
 #, c-format
 msgid "Error while copying to “%s”."
-msgstr ""
+msgstr "Tuccḍa deg unɣal ar “%s”."
 
-#: src/nautilus-file-operations.c:2986
+#: src/nautilus-file-operations.c:2984
 msgid "You do not have permissions to access the destination folder."
 msgstr "Yettban am akken ur ɣur-k ara tisirag n unekcum ar ukaram aɣerwaḍ."
 
-#: src/nautilus-file-operations.c:2990
+#: src/nautilus-file-operations.c:2988
 msgid "There was an error getting information about the destination."
 msgstr "Teḍra-d tuccḍa deg awway n telɣut ɣef  tniɣert."
 
-#: src/nautilus-file-operations.c:3038
+#: src/nautilus-file-operations.c:3036
 msgid "The destination is not a folder."
 msgstr "Taɣerwaḍt mačči d akaram."
 
-#: src/nautilus-file-operations.c:3088
+#: src/nautilus-file-operations.c:3086
 msgid ""
 "There is not enough space on the destination. Try to remove files to make "
 "space."
@@ -1878,151 +1913,151 @@ msgstr ""
 "Taɣerwaḍt ur tesɛi ara aṭas n tallunt tilellit. Eɛreḍ ad tekkseḍ ifuyla "
 "iwakken ad teslelliḍ tallunt."
 
-#: src/nautilus-file-operations.c:3091
+#: src/nautilus-file-operations.c:3089
 #, c-format
 msgid "%s more space is required to copy to the destination."
 msgstr ""
 
-#: src/nautilus-file-operations.c:3127
+#: src/nautilus-file-operations.c:3125
 msgid "File too Large for Destination"
 msgstr ""
 
-#: src/nautilus-file-operations.c:3128
+#: src/nautilus-file-operations.c:3126
 msgid "Files bigger than 4.3 GB cannot be copied onto a FAT filesystem."
 msgstr ""
 
-#: src/nautilus-file-operations.c:3144
+#: src/nautilus-file-operations.c:3142
 msgid "The destination is read-only."
 msgstr "Taɣerwaḍt i tira kan."
 
-#: src/nautilus-file-operations.c:3215
+#: src/nautilus-file-operations.c:3213
 #, c-format
 msgid "Moving “%s”"
 msgstr "Asmimmeḍ “%s”"
 
-#: src/nautilus-file-operations.c:3216
+#: src/nautilus-file-operations.c:3214
 #, c-format
 msgid "Moving “%s” to “%s”"
 msgstr "Asmutti seg “%s” ɣer “%s”"
 
-#: src/nautilus-file-operations.c:3220
+#: src/nautilus-file-operations.c:3218
 #, c-format
 msgid "Moved “%s”"
 msgstr "Yesmimmeḍ “%s”"
 
-#: src/nautilus-file-operations.c:3221
+#: src/nautilus-file-operations.c:3219
 #, c-format
 msgid "Moved “%s” to “%s”"
 msgstr "Yesmutti “%s” ɣer “%s”"
 
-#: src/nautilus-file-operations.c:3228
+#: src/nautilus-file-operations.c:3226
 #, c-format
 msgid "Copying “%s”"
 msgstr "Anɣal n “%s”"
 
-#: src/nautilus-file-operations.c:3229
+#: src/nautilus-file-operations.c:3227
 #, c-format
 msgid "Copying “%s” to “%s”"
 msgstr "Anɣal \"%s\" ɣer \"%s\""
 
-#: src/nautilus-file-operations.c:3233
+#: src/nautilus-file-operations.c:3231
 #, c-format
 msgid "Copied “%s”"
 msgstr "Yenɣel “%s”"
 
-#: src/nautilus-file-operations.c:3234
+#: src/nautilus-file-operations.c:3232
 #, c-format
 msgid "Copied “%s” to “%s”"
 msgstr "Yenɣel \"%s\" ɣer \"%s\""
 
-#: src/nautilus-file-operations.c:3271
+#: src/nautilus-file-operations.c:3269
 #, c-format
 msgid "Duplicating “%s”"
 msgstr ""
 
-#: src/nautilus-file-operations.c:3275
+#: src/nautilus-file-operations.c:3273
 #, c-format
 msgid "Duplicated “%s”"
 msgstr ""
 
-#: src/nautilus-file-operations.c:3294
+#: src/nautilus-file-operations.c:3292
 #, c-format
 msgid "Moving %'d file"
 msgid_plural "Moving %'d files"
 msgstr[0] "Asmimmeḍ n %'d n ufaylu"
 msgstr[1] "Asmimmeḍ n %'d n yifuyla"
 
-#: src/nautilus-file-operations.c:3297
+#: src/nautilus-file-operations.c:3295
 #, c-format
 msgid "Moving %'d file to “%s”"
 msgid_plural "Moving %'d files to “%s”"
 msgstr[0] "Asmimmeḍ n %'d n ufaylu ar “%s”"
 msgstr[1] "Asmimmeḍ n %'d n yifuyla ar “%s”"
 
-#: src/nautilus-file-operations.c:3303
+#: src/nautilus-file-operations.c:3301
 #, c-format
 msgid "Copying %'d file"
 msgid_plural "Copying %'d files"
 msgstr[0] "Anɣal n %'d n ufaylu"
 msgstr[1] "Anɣal n %'d n yifuyla"
 
-#: src/nautilus-file-operations.c:3306
+#: src/nautilus-file-operations.c:3304
 #, c-format
 msgid "Copying %'d file to “%s”"
 msgid_plural "Copying %'d files to “%s”"
 msgstr[0] "Anɣal n %'d ufaylu ɣer “%s”"
 msgstr[1] "Anɣal n %'d ifuyla ɣer “%s”"
 
-#: src/nautilus-file-operations.c:3327
+#: src/nautilus-file-operations.c:3325
 #, c-format
 msgid "Moved %'d file"
 msgid_plural "Moved %'d files"
 msgstr[0] "Asmimmeḍ n %d n ufaylu"
 msgstr[1] "Asmimmeḍ n %d n yifuyla"
 
-#: src/nautilus-file-operations.c:3330
+#: src/nautilus-file-operations.c:3328
 #, c-format
 msgid "Moved %'d file to “%s”"
 msgid_plural "Moved %'d files to “%s”"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/nautilus-file-operations.c:3336
+#: src/nautilus-file-operations.c:3334
 #, c-format
 msgid "Copied %'d file"
 msgid_plural "Copied %'d files"
 msgstr[0] "Yenɣel n %d n ufaylu"
 msgstr[1] "Yenɣel n %d n yifuyla"
 
-#: src/nautilus-file-operations.c:3339
+#: src/nautilus-file-operations.c:3337
 #, c-format
 msgid "Copied %'d file to “%s”"
 msgid_plural "Copied %'d files to “%s”"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/nautilus-file-operations.c:3364
+#: src/nautilus-file-operations.c:3362
 #, c-format
 msgid "Duplicating %'d file"
 msgid_plural "Duplicating %'d files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/nautilus-file-operations.c:3367
+#: src/nautilus-file-operations.c:3365
 #, c-format
 msgid "Duplicating %'d file in “%s”"
 msgid_plural "Duplicating %'d files in “%s”"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/nautilus-file-operations.c:3379
+#: src/nautilus-file-operations.c:3377
 #, c-format
 msgid "Duplicated %'d file"
 msgid_plural "Duplicated %'d files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/nautilus-file-operations.c:3382
+#: src/nautilus-file-operations.c:3380
 #, c-format
 msgid "Duplicated %'d file in “%s”"
 msgid_plural "Duplicated %'d files in “%s”"
@@ -2036,9 +2071,9 @@ msgstr[1] ""
 #.
 #. To translators: %s will expand to a size like "2 bytes" or "3 MB", so something like "4 kB / 4 MB"
 #. To translators: %s will expand to a size like "2 bytes" or "3 MB".
-#: src/nautilus-file-operations.c:3423 src/nautilus-file-operations.c:3483
-#: src/nautilus-file-operations.c:7574 src/nautilus-file-operations.c:7801
-#: src/nautilus-file-operations.c:8068 src/nautilus-file-operations.c:8111
+#: src/nautilus-file-operations.c:3421 src/nautilus-file-operations.c:3481
+#: src/nautilus-file-operations.c:7527 src/nautilus-file-operations.c:7754
+#: src/nautilus-file-operations.c:8021 src/nautilus-file-operations.c:8064
 #, c-format
 msgid "%s / %s"
 msgstr "%s / %s"
@@ -2061,8 +2096,8 @@ msgstr "%s / %s"
 #. *
 #. * The singular/plural form will be used depending on the remaining time (i.e. the %s argument).
 #.
-#: src/nautilus-file-operations.c:3467 src/nautilus-file-operations.c:7592
-#: src/nautilus-file-operations.c:8100
+#: src/nautilus-file-operations.c:3465 src/nautilus-file-operations.c:7545
+#: src/nautilus-file-operations.c:8053
 #, c-format
 msgid "%s / %s — %s left (%s/s)"
 msgid_plural "%s / %s — %s left (%s/s)"
@@ -2074,353 +2109,353 @@ msgstr[1] "%s / %s — %s d yeggran (%s/s)"
 #. *
 #. * The singular/plural form will be used depending on the remaining time (i.e. the %s argument).
 #.
-#: src/nautilus-file-operations.c:3501 src/nautilus-file-operations.c:8130
+#: src/nautilus-file-operations.c:3499 src/nautilus-file-operations.c:8083
 #, c-format
 msgid "%'d / %'d — %s left (%s/s)"
 msgid_plural "%'d / %'d — %s left (%s/s)"
 msgstr[0] "%'d / %'d — %s d yeggran (%s/s)"
 msgstr[1] "%'d / %'d — %s d yeggran (%s/s)"
 
-#: src/nautilus-file-operations.c:4022
+#: src/nautilus-file-operations.c:4027
 #, c-format
 msgid ""
 "The folder “%s” cannot be copied because you do not have permissions to "
 "create it in the destination."
 msgstr ""
 
-#: src/nautilus-file-operations.c:4028
+#: src/nautilus-file-operations.c:4033
 #, c-format
 msgid "There was an error creating the folder “%s”."
 msgstr ""
 
-#: src/nautilus-file-operations.c:4209
+#: src/nautilus-file-operations.c:4215
 #, c-format
 msgid ""
 "Files in the folder “%s” cannot be copied because you do not have "
 "permissions to see them."
 msgstr ""
 
-#: src/nautilus-file-operations.c:4283
+#: src/nautilus-file-operations.c:4289
 #, c-format
 msgid ""
 "The folder “%s” cannot be copied because you do not have permissions to read "
 "it."
 msgstr ""
 
-#: src/nautilus-file-operations.c:4348 src/nautilus-file-operations.c:4900
-#: src/nautilus-file-operations.c:5539
+#: src/nautilus-file-operations.c:4354 src/nautilus-file-operations.c:4912
+#: src/nautilus-file-operations.c:5566
 #, c-format
 msgid "Error while moving “%s”."
 msgstr ""
 
-#: src/nautilus-file-operations.c:4349
+#: src/nautilus-file-operations.c:4355
 msgid "Could not remove the source folder."
 msgstr "D waezɣi tukksa n ukaram aɣbalu."
 
-#: src/nautilus-file-operations.c:4627 src/nautilus-file-operations.c:5348
+#: src/nautilus-file-operations.c:4639 src/nautilus-file-operations.c:5374
 msgid "You cannot move a folder into itself."
 msgstr "Ur tezmireḍ ara ad tawiḍ akaram ar yiman-is."
 
-#: src/nautilus-file-operations.c:4628 src/nautilus-file-operations.c:5349
+#: src/nautilus-file-operations.c:4640 src/nautilus-file-operations.c:5375
 msgid "You cannot copy a folder into itself."
 msgstr "Ur tezmireḍ ara ad neɣleḍ akaram ar yiman-is."
 
-#: src/nautilus-file-operations.c:4629 src/nautilus-file-operations.c:5350
+#: src/nautilus-file-operations.c:4641 src/nautilus-file-operations.c:5376
 msgid "The destination folder is inside the source folder."
 msgstr "Akaram aɣerwaḍ atan deg ukaram aɣbalu."
 
-#: src/nautilus-file-operations.c:4651 src/nautilus-file-operations.c:5372
+#: src/nautilus-file-operations.c:4663 src/nautilus-file-operations.c:5398
 msgid "You cannot move a file over itself."
 msgstr "Ur tezmireḍ ara ad tawiḍ afaylu ar yiman-is."
 
-#: src/nautilus-file-operations.c:4652 src/nautilus-file-operations.c:5373
+#: src/nautilus-file-operations.c:4664 src/nautilus-file-operations.c:5399
 msgid "You cannot copy a file over itself."
 msgstr "Ur tezmireḍ ara ad tneɣleḍ afaylu ar yiman-is."
 
-#: src/nautilus-file-operations.c:4653 src/nautilus-file-operations.c:5374
+#: src/nautilus-file-operations.c:4665 src/nautilus-file-operations.c:5400
 msgid "The source file would be overwritten by the destination."
 msgstr "Afaylu aɣbalu ad t-tesefsex tɣerwaḍt."
 
-#: src/nautilus-file-operations.c:4904 src/nautilus-file-operations.c:4963
+#: src/nautilus-file-operations.c:4916 src/nautilus-file-operations.c:4975
 #, c-format
 msgid "Error while copying “%s”."
 msgstr ""
 
-#: src/nautilus-file-operations.c:4907
+#: src/nautilus-file-operations.c:4919
 #, c-format
 msgid "Could not remove the already existing file with the same name in %s."
 msgstr ""
 
-#: src/nautilus-file-operations.c:4964
+#: src/nautilus-file-operations.c:4976
 #, c-format
 msgid "There was an error copying the file into %s."
 msgstr ""
 
-#: src/nautilus-file-operations.c:5131
+#: src/nautilus-file-operations.c:5143
 msgid "Copying Files"
 msgstr "Anɣel n yifuyla"
 
-#: src/nautilus-file-operations.c:5249
+#: src/nautilus-file-operations.c:5261
 #, c-format
 msgid "Preparing to move to “%s”"
 msgstr "Aheyyi n usmimmeḍ ɣer “%s”"
 
-#: src/nautilus-file-operations.c:5251
+#: src/nautilus-file-operations.c:5263
 msgid "Preparing to move"
 msgstr "Aheyyi i usmimmeḍ"
 
-#: src/nautilus-file-operations.c:5254
+#: src/nautilus-file-operations.c:5266
 #, c-format
 msgid "Preparing to move %'d file"
 msgid_plural "Preparing to move %'d files"
 msgstr[0] "Aheyyi i wesmutti n %'d n ufaylu"
 msgstr[1] "Aheyyi i wesmutti n %'d n ifuyla"
 
-#: src/nautilus-file-operations.c:5540
+#: src/nautilus-file-operations.c:5567
 #, c-format
 msgid "There was an error moving the file into %s."
 msgstr ""
 
-#: src/nautilus-file-operations.c:5748
+#: src/nautilus-file-operations.c:5777
 msgid "Moving Files"
 msgstr "Asmutti n ifuyla"
 
-#: src/nautilus-file-operations.c:5850
+#: src/nautilus-file-operations.c:5879
 #, c-format
 msgid "Creating links in “%s”"
 msgstr "Asnulfu n useɣwan deg “%s”"
 
-#: src/nautilus-file-operations.c:5852
+#: src/nautilus-file-operations.c:5881
 msgid "Creating links"
 msgstr "Ansulfu n iseɣwan"
 
-#: src/nautilus-file-operations.c:5855
+#: src/nautilus-file-operations.c:5884
 #, c-format
 msgid "Making link to %'d file"
 msgid_plural "Making links to %'d files"
 msgstr[0] "Eg aseɣwen ɣer %'d n ufaylu"
 msgstr[1] "Eg isɣewnen ɣer %'d n ifuyla"
 
-#: src/nautilus-file-operations.c:5995
+#: src/nautilus-file-operations.c:6024
 #, c-format
 msgid "Error while creating link to %s."
 msgstr "Tuccḍa deg usnulfu n useɣwen ɣer %s."
 
-#: src/nautilus-file-operations.c:6002
+#: src/nautilus-file-operations.c:6031
 msgid "Symbolic links only supported for local files"
 msgstr "Isɣewnen izamulen tteddun kkan i ifuyla idiganen"
 
-#: src/nautilus-file-operations.c:6006
+#: src/nautilus-file-operations.c:6035
 msgid "The target doesn’t support symbolic links."
 msgstr ""
 
-#: src/nautilus-file-operations.c:6013
+#: src/nautilus-file-operations.c:6042
 #, c-format
 msgid "There was an error creating the symlink in %s."
 msgstr ""
 
-#: src/nautilus-file-operations.c:6321
+#: src/nautilus-file-operations.c:6300
 msgid "Setting permissions"
 msgstr "Asbadu n isirigen"
 
 #. localizers: the initial name of a new folder
-#: src/nautilus-file-operations.c:6610
+#: src/nautilus-file-operations.c:6558
 msgid "Untitled Folder"
 msgstr "Akaram war isem"
 
 #. localizers: the initial name of a new empty document
-#: src/nautilus-file-operations.c:6625
+#: src/nautilus-file-operations.c:6573
 msgid "Untitled Document"
 msgstr "Isemli war azwel"
 
-#: src/nautilus-file-operations.c:6849
+#: src/nautilus-file-operations.c:6802
 #, c-format
 msgid "Error while creating directory “%s”."
 msgstr ""
 
-#: src/nautilus-file-operations.c:6854
+#: src/nautilus-file-operations.c:6807
 #, c-format
 msgid "Error while creating file “%s”."
 msgstr ""
 
-#: src/nautilus-file-operations.c:6858
+#: src/nautilus-file-operations.c:6811
 #, c-format
 msgid "There was an error creating the directory in %s."
 msgstr ""
 
-#: src/nautilus-file-operations.c:6947
+#: src/nautilus-file-operations.c:6900
 msgid "Saving image"
 msgstr "Asekles n tugna"
 
-#: src/nautilus-file-operations.c:6962
+#: src/nautilus-file-operations.c:6915
 msgid "Saved image"
 msgstr ""
 
-#: src/nautilus-file-operations.c:6992
+#: src/nautilus-file-operations.c:6945
 msgid "Failed to save image"
 msgstr "Asekles n tugna ur yeddi ara"
 
 #. Start the timed wait to cancel the rename.
-#: src/nautilus-file-operations.c:7145
+#: src/nautilus-file-operations.c:7098
 #, c-format
 msgid "Renaming “%s” to “%s”."
 msgstr "Asenfel n yisem seg “%s” ɣer “%s”."
 
 #. Translators: This is used to auto-generate a file name for pasted images from
 #. * the clipboard i.e. "Pasted image.png", "Pasted image 1.png", ...
-#: src/nautilus-file-operations.c:7177
+#: src/nautilus-file-operations.c:7130
 msgid "Pasted image"
 msgstr ""
 
-#: src/nautilus-file-operations.c:7184
+#: src/nautilus-file-operations.c:7137
 msgid "Retrieving clipboard data"
 msgstr ""
 
-#: src/nautilus-file-operations.c:7216
+#: src/nautilus-file-operations.c:7169
 msgid "Retrieving image data"
 msgstr ""
 
-#: src/nautilus-file-operations.c:7434
+#: src/nautilus-file-operations.c:7387
 msgid "Emptying Trash"
 msgstr "Asmiri n tqecwalt"
 
-#: src/nautilus-file-operations.c:7477
+#: src/nautilus-file-operations.c:7430
 msgid "Verifying destination"
 msgstr ""
 
-#: src/nautilus-file-operations.c:7531
+#: src/nautilus-file-operations.c:7484
 #, c-format
 msgid "Extracting “%s”"
 msgstr "Tussfa n “%s”"
 
-#: src/nautilus-file-operations.c:7658 src/nautilus-file-operations.c:7746
+#: src/nautilus-file-operations.c:7611 src/nautilus-file-operations.c:7699
 #, c-format
 msgid "Error extracting “%s”"
 msgstr "Tuccḍa n tussfa “%s”"
 
-#: src/nautilus-file-operations.c:7666
+#: src/nautilus-file-operations.c:7619
 #, c-format
 msgid "There was an error while extracting “%s”."
 msgstr ""
 
-#: src/nautilus-file-operations.c:7741
+#: src/nautilus-file-operations.c:7694
 #, c-format
 msgid "Not enough free space to extract “%s”"
 msgstr ""
 
-#: src/nautilus-file-operations.c:7778
+#: src/nautilus-file-operations.c:7731
 #, c-format
 msgid "Extracted “%s”"
 msgstr "Yessef “%s”"
 
-#: src/nautilus-file-operations.c:7780
+#: src/nautilus-file-operations.c:7733
 #, c-format
 msgid "Extracted “%s” to “%s”"
 msgstr "Asefsu n “%s” ar “%s”"
 
-#: src/nautilus-file-operations.c:7786
+#: src/nautilus-file-operations.c:7739
 #, c-format
 msgid "Extracted %'d file"
 msgid_plural "Extracted %'d files"
 msgstr[0] "Yessef %d n ufaylu"
 msgstr[1] "Yessef %d n yifuyla"
 
-#: src/nautilus-file-operations.c:7790
+#: src/nautilus-file-operations.c:7743
 #, c-format
 msgid "Extracted %'d file to “%s”"
 msgid_plural "Extracted %'d files to “%s”"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/nautilus-file-operations.c:7824
+#: src/nautilus-file-operations.c:7777
 msgid "Preparing to extract"
 msgstr "Aheyyi n tussfa"
 
-#: src/nautilus-file-operations.c:7952
+#: src/nautilus-file-operations.c:7905
 msgid "Extracting Files"
 msgstr "Tukksa n tussda ɣef ifuyla"
 
-#: src/nautilus-file-operations.c:8018
+#: src/nautilus-file-operations.c:7971
 #, c-format
 msgid "Compressing “%s”"
 msgstr "Tussda n “%s”"
 
-#: src/nautilus-file-operations.c:8020
+#: src/nautilus-file-operations.c:7973
 #, c-format
 msgid "Compressing “%s” into “%s”"
 msgstr "Tussda n “%s” sdaxel n “%s”"
 
-#: src/nautilus-file-operations.c:8026
+#: src/nautilus-file-operations.c:7979
 #, c-format
 msgid "Compressing %'d file"
 msgid_plural "Compressing %'d files"
 msgstr[0] "Tussda n %d n ufaylu"
 msgstr[1] "Tussda n %d n yifuyla"
 
-#: src/nautilus-file-operations.c:8030
+#: src/nautilus-file-operations.c:7983
 #, c-format
 msgid "Compressing %'d file into “%s”"
 msgid_plural "Compressing %'d files into “%s”"
 msgstr[0] "Tussda n %'d ufaylu sdaxel n “%s”"
 msgstr[1] "Tussda n %'d n ifuyla sdaxel n “%s”"
 
-#: src/nautilus-file-operations.c:8181
+#: src/nautilus-file-operations.c:8134
 #, c-format
 msgid "Error compressing “%s”"
 msgstr "Tuccḍa deg tussda n “%s”"
 
-#: src/nautilus-file-operations.c:8183
+#: src/nautilus-file-operations.c:8136
 #, c-format
 msgid "Error compressing “%s” into “%s”"
 msgstr ""
 
-#: src/nautilus-file-operations.c:8189
+#: src/nautilus-file-operations.c:8142
 #, c-format
 msgid "Error compressing %'d file"
 msgid_plural "Error compressing %'d files"
 msgstr[0] "Tuccḍa deg tussda n %'d n ufaylu"
 msgstr[1] "Tuccḍa deg tussda n %'d n yifayla"
 
-#: src/nautilus-file-operations.c:8193
+#: src/nautilus-file-operations.c:8146
 #, c-format
 msgid "Error compressing %'d file into “%s”"
 msgid_plural "Error compressing %'d files into “%s”"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/nautilus-file-operations.c:8202
+#: src/nautilus-file-operations.c:8155
 msgid "There was an error while compressing files."
 msgstr ""
 
-#: src/nautilus-file-operations.c:8225
+#: src/nautilus-file-operations.c:8178
 #, c-format
 msgid "Compressed “%s”"
 msgstr "Yessed “%s”"
 
-#: src/nautilus-file-operations.c:8227
+#: src/nautilus-file-operations.c:8180
 #, c-format
 msgid "Compressed “%s” into “%s”"
 msgstr "Yessed “%s” deg “%s”"
 
-#: src/nautilus-file-operations.c:8233
+#: src/nautilus-file-operations.c:8186
 #, c-format
 msgid "Compressed %'d file"
 msgid_plural "Compressed %'d files"
 msgstr[0] "Yessed %'d n ufaylu"
 msgstr[1] "Yessed %'d n yifuyla"
 
-#: src/nautilus-file-operations.c:8237
+#: src/nautilus-file-operations.c:8190
 #, c-format
 msgid "Compressed %'d file into “%s”"
 msgid_plural "Compressed %'d files into “%s”"
 msgstr[0] "Yessed %'d n ufaylu deg “%s”"
 msgstr[1] "Yessed %'d n yifuyla deg “%s”"
 
-#: src/nautilus-file-operations.c:8354
+#: src/nautilus-file-operations.c:8307
 msgid "Compressing Files"
 msgstr "Tussda n ifuyla"
 
-#: src/nautilus-file-undo-operations.c:176 src/nautilus-window.c:897
+#: src/nautilus-file-undo-operations.c:176 src/nautilus-window.c:931
 msgid "Undo"
 msgstr "Err-d"
 
@@ -2546,8 +2581,8 @@ msgstr[1] "A_les asuken n %d n iferdisen"
 #: src/nautilus-file-undo-operations.c:514
 #: src/nautilus-file-undo-operations.c:541
 #: src/nautilus-file-undo-operations.c:825
-#: src/nautilus-file-undo-operations.c:2352
-#: src/nautilus-file-undo-operations.c:2515
+#: src/nautilus-file-undo-operations.c:2343
+#: src/nautilus-file-undo-operations.c:2506
 #, c-format
 msgid "Delete “%s”"
 msgstr "Kkes “%s”"
@@ -2707,35 +2742,35 @@ msgstr ""
 msgid "_Redo Batch Rename"
 msgstr ""
 
-#: src/nautilus-file-undo-operations.c:1389
-#: src/nautilus-file-undo-operations.c:1406
+#: src/nautilus-file-undo-operations.c:1391
+#: src/nautilus-file-undo-operations.c:1408
 #, c-format
 msgid "Unstar %d file"
 msgid_plural "Unstar %d files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/nautilus-file-undo-operations.c:1393
-#: src/nautilus-file-undo-operations.c:1402
+#: src/nautilus-file-undo-operations.c:1395
+#: src/nautilus-file-undo-operations.c:1404
 #, c-format
 msgid "Star %d file"
 msgid_plural "Star %d files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/nautilus-file-undo-operations.c:1397
+#: src/nautilus-file-undo-operations.c:1399
 msgid "_Undo Starring"
 msgstr ""
 
-#: src/nautilus-file-undo-operations.c:1398
+#: src/nautilus-file-undo-operations.c:1400
 msgid "_Redo Starring"
 msgstr ""
 
-#: src/nautilus-file-undo-operations.c:1410
+#: src/nautilus-file-undo-operations.c:1412
 msgid "_Undo Unstarring"
 msgstr ""
 
-#: src/nautilus-file-undo-operations.c:1411
+#: src/nautilus-file-undo-operations.c:1413
 msgid "_Redo Unstarring"
 msgstr ""
 
@@ -2764,160 +2799,160 @@ msgstr "Se_fsex asmutti ɣer tqecwalt"
 msgid "_Redo Trash"
 msgstr "Err-d seg iḍu_mman"
 
-#: src/nautilus-file-undo-operations.c:1922
+#: src/nautilus-file-undo-operations.c:1889
 #, c-format
 msgid "Restore original permissions of items enclosed in “%s”"
 msgstr ""
 
-#: src/nautilus-file-undo-operations.c:1923
+#: src/nautilus-file-undo-operations.c:1890
 #, c-format
 msgid "Set permissions of items enclosed in “%s”"
 msgstr ""
 
-#: src/nautilus-file-undo-operations.c:1925
-#: src/nautilus-file-undo-operations.c:2076
+#: src/nautilus-file-undo-operations.c:1892
+#: src/nautilus-file-undo-operations.c:2067
 msgid "_Undo Change Permissions"
 msgstr "Sefsex abeddel n tsira_g"
 
-#: src/nautilus-file-undo-operations.c:1926
-#: src/nautilus-file-undo-operations.c:2077
+#: src/nautilus-file-undo-operations.c:1893
+#: src/nautilus-file-undo-operations.c:2068
 msgid "_Redo Change Permissions"
 msgstr "E_rr-d ibeddilen n isirigen"
 
-#: src/nautilus-file-undo-operations.c:2073
+#: src/nautilus-file-undo-operations.c:2064
 #, c-format
 msgid "Restore original permissions of “%s”"
 msgstr ""
 
-#: src/nautilus-file-undo-operations.c:2074
+#: src/nautilus-file-undo-operations.c:2065
 #, c-format
 msgid "Set permissions of “%s”"
 msgstr ""
 
-#: src/nautilus-file-undo-operations.c:2186
+#: src/nautilus-file-undo-operations.c:2177
 #, c-format
 msgid "Restore group of “%s” to “%s”"
 msgstr ""
 
-#: src/nautilus-file-undo-operations.c:2188
+#: src/nautilus-file-undo-operations.c:2179
 #, c-format
 msgid "Set group of “%s” to “%s”"
 msgstr ""
 
-#: src/nautilus-file-undo-operations.c:2191
+#: src/nautilus-file-undo-operations.c:2182
 msgid "_Undo Change Group"
 msgstr "Se_fsex abeddel n ugraw"
 
-#: src/nautilus-file-undo-operations.c:2192
+#: src/nautilus-file-undo-operations.c:2183
 msgid "_Redo Change Group"
 msgstr "E_rr-d abeddel n ugraw"
 
-#: src/nautilus-file-undo-operations.c:2196
+#: src/nautilus-file-undo-operations.c:2187
 #, c-format
 msgid "Restore owner of “%s” to “%s”"
 msgstr ""
 
-#: src/nautilus-file-undo-operations.c:2198
+#: src/nautilus-file-undo-operations.c:2189
 #, c-format
 msgid "Set owner of “%s” to “%s”"
 msgstr ""
 
-#: src/nautilus-file-undo-operations.c:2201
+#: src/nautilus-file-undo-operations.c:2192
 msgid "_Undo Change Owner"
 msgstr "Se_fsex abeddel n umli"
 
-#: src/nautilus-file-undo-operations.c:2202
+#: src/nautilus-file-undo-operations.c:2193
 msgid "_Redo Change Owner"
 msgstr "E_rr-d abeddel n umli"
 
-#: src/nautilus-file-undo-operations.c:2338
+#: src/nautilus-file-undo-operations.c:2329
 msgid "_Undo Extract"
 msgstr ""
 
-#: src/nautilus-file-undo-operations.c:2339
+#: src/nautilus-file-undo-operations.c:2330
 msgid "_Redo Extract"
 msgstr ""
 
-#: src/nautilus-file-undo-operations.c:2356
+#: src/nautilus-file-undo-operations.c:2347
 #, c-format
 msgid "Delete %d extracted file"
 msgid_plural "Delete %d extracted files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/nautilus-file-undo-operations.c:2370
+#: src/nautilus-file-undo-operations.c:2361
 #, c-format
 msgid "Extract “%s”"
 msgstr "Ssef “%s”"
 
-#: src/nautilus-file-undo-operations.c:2374
+#: src/nautilus-file-undo-operations.c:2365
 #, c-format
 msgid "Extract %d file"
 msgid_plural "Extract %d files"
 msgstr[0] "Ssef %d ufaylu"
 msgstr[1] "Ssef %d ifuyla"
 
-#: src/nautilus-file-undo-operations.c:2526
+#: src/nautilus-file-undo-operations.c:2517
 #, c-format
 msgid "Compress “%s”"
 msgstr "Ssed “%s”"
 
-#: src/nautilus-file-undo-operations.c:2530
+#: src/nautilus-file-undo-operations.c:2521
 #, c-format
 msgid "Compress %d file"
 msgid_plural "Compress %d files"
 msgstr[0] "Tussda n %d n ufaylu"
 msgstr[1] "Tussda n %d n ifuyla"
 
-#: src/nautilus-file-undo-operations.c:2536
+#: src/nautilus-file-undo-operations.c:2527
 msgid "_Undo Compress"
 msgstr ""
 
-#: src/nautilus-file-undo-operations.c:2537
+#: src/nautilus-file-undo-operations.c:2528
 msgid "_Redo Compress"
 msgstr ""
 
-#: src/nautilus-file-utilities.c:642
+#: src/nautilus-file-utilities.c:643
 #, c-format
 msgid "Could not determine original location of “%s” "
 msgstr ""
 
-#: src/nautilus-file-utilities.c:646
+#: src/nautilus-file-utilities.c:647
 msgid "The item cannot be restored from trash"
 msgstr "D awezɣi tiririt n uferdis si tqecwalt"
 
 #. translators: these describe the contents of removable media
-#: src/nautilus-file-utilities.c:768
+#: src/nautilus-file-utilities.c:769
 msgid "Photo CD"
 msgstr "CD n tewlafin"
 
-#: src/nautilus-file-utilities.c:772 src/nautilus-file-utilities.c:819
+#: src/nautilus-file-utilities.c:773 src/nautilus-file-utilities.c:820
 msgid "Contains digital photos"
 msgstr ""
 
-#: src/nautilus-file-utilities.c:776
+#: src/nautilus-file-utilities.c:777
 msgid "Contains music"
 msgstr ""
 
-#: src/nautilus-file-utilities.c:780
+#: src/nautilus-file-utilities.c:781
 msgid "Contains software to run"
 msgstr ""
 
-#: src/nautilus-file-utilities.c:784
+#: src/nautilus-file-utilities.c:785
 msgid "Contains software to install"
 msgstr ""
 
-#: src/nautilus-file-utilities.c:790
+#: src/nautilus-file-utilities.c:791
 #, c-format
 msgid "Detected as “%s”"
 msgstr ""
 
 #. translators: these describe the contents of removable media
-#: src/nautilus-file-utilities.c:811
+#: src/nautilus-file-utilities.c:812
 msgid "Contains music and photos"
 msgstr ""
 
-#: src/nautilus-file-utilities.c:815
+#: src/nautilus-file-utilities.c:816
 msgid "Contains photos and music"
 msgstr ""
 
@@ -2950,93 +2985,89 @@ msgid "File names cannot contain “/”"
 msgstr "Ismawen n ifuyla ur zmiren ara ad gebren “/”"
 
 #: src/nautilus-filename-validator.c:142
-msgid "A folder cannot be called “.”"
-msgstr "Isem n ukaram ur izmir ara ad yili “.”"
+msgid "A folder cannot be called “.” or “..”"
+msgstr "Isem n ukaram ur izmir ara ad yili “.” naɣ “..”"
 
 #: src/nautilus-filename-validator.c:143
-msgid "A file cannot be called “.”"
-msgstr "Isem n ukaram ur izmir ara ad yili “.”"
+msgid "A file cannot be called “.” or “..”"
+msgstr "Isem n ukaram ur izmir ara ad yili “.” naɣ “..”"
 
 #: src/nautilus-filename-validator.c:148
-msgid "A folder cannot be called “..”"
-msgstr "Isem n ukaram ur izmir ara ad yili “..”"
-
-#: src/nautilus-filename-validator.c:149
-msgid "A file cannot be called “..”"
-msgstr "Isem n ukaram ur izmir ara ad yili “..”"
-
-#: src/nautilus-filename-validator.c:154
 msgid "Folder name is too long"
 msgstr "Isem n ufaylu ɣezzif aṭas"
 
-#: src/nautilus-filename-validator.c:155
+#: src/nautilus-filename-validator.c:149
 msgid "File name is too long"
 msgstr "Isem n ufaylu ɣezzif aṭas"
 
 #. We must warn about the side effect
-#: src/nautilus-filename-validator.c:161
+#: src/nautilus-filename-validator.c:155
 msgid "Folders with “.” at the beginning of their name are hidden"
 msgstr "Ikaramen yeɛan “.” di tazwara n yisem-nsen ttwafren"
 
-#: src/nautilus-filename-validator.c:162
+#: src/nautilus-filename-validator.c:156
 msgid "Files with “.” at the beginning of their name are hidden"
 msgstr "Ifuyla yesɛan “.” di tazwara n yisem-nsen ttwafren."
 
-#: src/nautilus-filename-validator.c:171
+#: src/nautilus-filename-validator.c:199
 msgid "A folder with that name already exists"
 msgstr ""
 
-#: src/nautilus-filename-validator.c:172
+#: src/nautilus-filename-validator.c:200
 msgid "A file with that name already exists"
 msgstr ""
 
-#: src/nautilus-files-view.c:366
+#: src/nautilus-files-view.c:367
 msgid "Searching…"
 msgstr "Yettnadi…"
 
-#: src/nautilus-files-view.c:366 src/nautilus-window-slot.c:912
+#: src/nautilus-files-view.c:367 src/nautilus-window-slot.c:900
 #: src/resources/ui/nautilus-properties-widget.blp:12
 msgid "Loading…"
 msgstr "Yettɛebbi-d…"
 
-#: src/nautilus-files-view.c:1807
+#: src/nautilus-files-view.c:955
+msgid "Empty Text File"
+msgstr "Afaylu n weḍris ilem"
+
+#: src/nautilus-files-view.c:1813
 msgid "Examples: "
 msgstr "Imedyaten: "
 
-#: src/nautilus-files-view.c:2834 src/nautilus-files-view.c:2840
-#: src/nautilus-files-view.c:2846 src/nautilus-files-view.c:2852
+#: src/nautilus-files-view.c:2860 src/nautilus-files-view.c:2866
+#: src/nautilus-files-view.c:2872 src/nautilus-files-view.c:2878
 msgid "Could not paste files"
 msgstr ""
 
-#: src/nautilus-files-view.c:2835
+#: src/nautilus-files-view.c:2861
 msgid "Cannot paste files into Starred"
 msgstr ""
 
-#: src/nautilus-files-view.c:2841
+#: src/nautilus-files-view.c:2867
 msgid "Cannot paste files into Recent"
 msgstr ""
 
-#: src/nautilus-files-view.c:2847
+#: src/nautilus-files-view.c:2873
 msgid "Cannot paste files into Trash"
 msgstr ""
 
-#: src/nautilus-files-view.c:2853
+#: src/nautilus-files-view.c:2879
 msgid "Permissions do not allow pasting files in this directory"
 msgstr ""
 
-#: src/nautilus-files-view.c:3446 src/nautilus-files-view.c:3493
+#: src/nautilus-files-view.c:3459 src/nautilus-files-view.c:3506
 #, c-format
 msgid "“%s” selected"
 msgstr "“%s” yettwafren"
 
-#: src/nautilus-files-view.c:3450
+#: src/nautilus-files-view.c:3463
 #, c-format
 msgid "%'d folder selected"
 msgid_plural "%'d folders selected"
 msgstr[0] "%'d n ukaram yettwafren"
 msgstr[1] "%'d n ikaramen ttwafernen"
 
-#: src/nautilus-files-view.c:3464
+#: src/nautilus-files-view.c:3477
 #, c-format
 msgid "(containing %'d item)"
 msgid_plural "(containing %'d items)"
@@ -3044,14 +3075,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: this is preceded with a string of form 'N folders' (N more than 1)
-#: src/nautilus-files-view.c:3479
+#: src/nautilus-files-view.c:3492
 #, c-format
 msgid "(containing a total of %'d item)"
 msgid_plural "(containing a total of %'d items)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/nautilus-files-view.c:3498
+#: src/nautilus-files-view.c:3511
 #, c-format
 msgid "%'d item selected"
 msgid_plural "%'d items selected"
@@ -3059,7 +3090,7 @@ msgstr[0] "%'d n uferdis yettwafren"
 msgstr[1] "%'d n iferdisen ttwafernen"
 
 #. Folders selected also, use "other" terminology
-#: src/nautilus-files-view.c:3507
+#: src/nautilus-files-view.c:3520
 #, c-format
 msgid "%'d other item selected"
 msgid_plural "%'d other items selected"
@@ -3070,7 +3101,7 @@ msgstr[1] "%'d n iferdisen-nniḍen ttwafernen"
 #. * needs to use something other than parentheses. The
 #. * the message in parentheses is the size of the selected items.
 #.
-#: src/nautilus-files-view.c:3522
+#: src/nautilus-files-view.c:3535
 #, c-format
 msgid "(%s)"
 msgstr "(%s)"
@@ -3082,169 +3113,169 @@ msgstr "(%s)"
 #. * message about the number of other items and the
 #. * total size of those items.
 #.
-#: src/nautilus-files-view.c:3572
+#: src/nautilus-files-view.c:3585
 #, c-format
 msgid "%s, %s"
 msgstr "%s, %s"
 
-#: src/nautilus-files-view.c:3648
+#: src/nautilus-files-view.c:3661
 msgid "Search _Settings"
 msgstr "Iɣewwaṛen n unadi (_S)"
 
-#: src/nautilus-files-view.c:3660
+#: src/nautilus-files-view.c:3673
 msgid "Search _Everywhere"
 msgstr ""
 
-#: src/nautilus-files-view.c:3690
+#: src/nautilus-files-view.c:3703
 msgid "More locations can be added to search in the settings"
 msgstr ""
 
 #. Translators: %s is the name of the search location formatted for display
-#: src/nautilus-files-view.c:3698
+#: src/nautilus-files-view.c:3711
 #, c-format
 msgid "No matches in “%s”"
 msgstr ""
 
-#: src/nautilus-files-view.c:3706
+#: src/nautilus-files-view.c:3719
 #: src/resources/ui/nautilus-search-types-dialog.blp:66
 msgid "No Results Found"
 msgstr "Ulac igmad i yettwafen"
 
-#: src/nautilus-files-view.c:3711
+#: src/nautilus-files-view.c:3724
 msgid "Trash is Empty"
 msgstr "Taqecwalt d tilemt"
 
-#: src/nautilus-files-view.c:3717
+#: src/nautilus-files-view.c:3730
 msgid "No Starred Files"
 msgstr "Ulac ifuyla yeɛan itran"
 
-#: src/nautilus-files-view.c:3723
+#: src/nautilus-files-view.c:3736
 msgid "No Recent Files"
 msgstr "Ulac ifuyla imiranen"
 
-#: src/nautilus-files-view.c:3729
+#: src/nautilus-files-view.c:3742
 msgid "No Known Connections"
 msgstr ""
 
-#: src/nautilus-files-view.c:3730
+#: src/nautilus-files-view.c:3743
 msgid "Enter an address to connect to a network location."
 msgstr ""
 
-#: src/nautilus-files-view.c:3735
+#: src/nautilus-files-view.c:3748
 msgid "Folder is Empty"
 msgstr "Akaram d ilem"
 
-#: src/nautilus-files-view.c:5785
+#: src/nautilus-files-view.c:5861
 msgid "Select Move Destination"
 msgstr ""
 
-#: src/nautilus-files-view.c:5789
+#: src/nautilus-files-view.c:5865
 msgid "Select Copy Destination"
 msgstr ""
 
-#: src/nautilus-files-view.c:5800 src/nautilus-files-view.c:6165
-#: src/nautilus-portal.c:477 src/nautilus-properties.c:3922
+#: src/nautilus-files-view.c:5876 src/nautilus-files-view.c:6244
+#: src/nautilus-portal.c:478 src/nautilus-properties.c:3991
 #: src/resources/ui/nautilus-files-view-select-items.blp:24
 msgid "_Select"
 msgstr "Fren (_S)"
 
-#: src/nautilus-files-view.c:6164
+#: src/nautilus-files-view.c:6243
 msgid "Select Extract Destination"
 msgstr ""
 
-#: src/nautilus-files-view.c:6240
+#: src/nautilus-files-view.c:6319
 msgid "Error sending email."
 msgstr ""
 
 #. Translators: %s is a file name formatted for display
-#: src/nautilus-files-view.c:6539
+#: src/nautilus-files-view.c:6618
 #, c-format
 msgid "Unable to remove “%s”"
 msgstr ""
 
-#: src/nautilus-files-view.c:6582
+#: src/nautilus-files-view.c:6661
 msgid "Unable to stop drive"
 msgstr "D awezɣi aseḥbes n imeɣri"
 
 #. Translators: %s is a file name formatted for display
-#: src/nautilus-files-view.c:6692 src/nautilus-sidebar.c:1730
+#: src/nautilus-files-view.c:6771 src/nautilus-sidebar.c:1728
 #: src/nautilus-sidebar.c:2608
 #, c-format
 msgid "Unable to start “%s”"
 msgstr ""
 
-#: src/nautilus-files-view.c:7793
+#: src/nautilus-files-view.c:7879
 #, c-format
 msgid "New Folder with Selection (%'d Item)"
 msgid_plural "New Folder with Selection (%'d Items)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/nautilus-files-view.c:7848
+#: src/nautilus-files-view.c:7934
 #, c-format
 msgid "Open With %s"
 msgstr "Ldi s %s"
 
-#: src/nautilus-files-view.c:7859
+#: src/nautilus-files-view.c:7945
 msgid "Run"
 msgstr "Seddu"
 
-#: src/nautilus-files-view.c:7864
+#: src/nautilus-files-view.c:7950
 #: src/resources/ui/nautilus-operations-ui-manager-request-passphrase.blp:17
 msgid "Extract"
 msgstr "Ssef"
 
-#: src/nautilus-files-view.c:7865
+#: src/nautilus-files-view.c:7951
 msgid "Extract to…"
 msgstr "Sefsu ɣer…"
 
-#: src/nautilus-files-view.c:7869
-#: src/resources/menu/nautilus-files-view-context-menus.ui:98
+#: src/nautilus-files-view.c:7955
+#: src/resources/menu/nautilus-files-view-context-menus.ui:88
 msgid "Open"
 msgstr "Ldi"
 
-#: src/nautilus-files-view.c:7948 src/nautilus-sidebar.c:3054
-#: src/resources/menu/nautilus-files-view-context-menus.ui:164
+#: src/nautilus-files-view.c:8031 src/nautilus-sidebar.c:3054
+#: src/resources/menu/nautilus-files-view-context-menus.ui:154
 msgid "_Start"
 msgstr "_Sekker"
 
-#: src/nautilus-files-view.c:7954
+#: src/nautilus-files-view.c:8037
 msgid "_Connect"
 msgstr "Qqen (_C)"
 
-#: src/nautilus-files-view.c:7960
+#: src/nautilus-files-view.c:8043
 msgid "_Start Multi-disk Drive"
 msgstr "_Sekker ableɣ aget-aḍebsi"
 
-#: src/nautilus-files-view.c:7966
+#: src/nautilus-files-view.c:8049
 msgid "U_nlock Drive"
 msgstr "K_kes azekṛun i webleɣ"
 
-#: src/nautilus-files-view.c:7984
+#: src/nautilus-files-view.c:8067
 msgid "Stop Drive"
 msgstr "Seḥbes anuḍaf"
 
-#: src/nautilus-files-view.c:7990 src/nautilus-sidebar.c:3085
+#: src/nautilus-files-view.c:8073 src/nautilus-sidebar.c:3085
 msgid "_Safely Remove Drive"
 msgstr "Kkes ableɣ s t_ɣellist"
 
-#: src/nautilus-files-view.c:7996
+#: src/nautilus-files-view.c:8079
 msgid "_Disconnect"
 msgstr "_Senser"
 
-#: src/nautilus-files-view.c:8002
+#: src/nautilus-files-view.c:8085
 msgid "_Stop Multi-disk Drive"
 msgstr "_Seḥbes ableɣ aget-aḍebsi"
 
-#: src/nautilus-files-view.c:8008
+#: src/nautilus-files-view.c:8091
 msgid "_Lock Drive"
 msgstr "_Sekkeṛ ableɣ"
 
-#: src/nautilus-files-view.c:9702
+#: src/nautilus-files-view.c:9721
 msgid "View items as a grid of icons"
 msgstr ""
 
-#: src/nautilus-files-view.c:9713
+#: src/nautilus-files-view.c:9732
 msgid "View items as a list"
 msgstr ""
 
@@ -3261,24 +3292,24 @@ msgstr "Azuɣer akked usersi ur itteddu ara."
 msgid "An invalid drag type was used."
 msgstr "Anaw n uzuɣer arameɣtu yettwaseqdec."
 
-#: src/nautilus-floating-bar.c:391
+#: src/nautilus-floating-bar.c:390
 msgctxt "Stop an ongoing operation"
 msgid "Stop"
 msgstr "Seḥbes"
 
-#: src/nautilus-grid-view.c:521 src/nautilus-list-view.c:385
-#: src/nautilus-network-view.c:350
+#: src/nautilus-grid-view.c:514 src/nautilus-list-view.c:385
+#: src/nautilus-network-view.c:349
 msgid "Content View"
 msgstr "Tamuɣli n ugbur"
 
-#: src/nautilus-grid-view.c:523 src/nautilus-list-view.c:387
-#: src/nautilus-network-view.c:352
+#: src/nautilus-grid-view.c:516 src/nautilus-list-view.c:387
+#: src/nautilus-network-view.c:351
 msgid "View of the current location"
 msgstr ""
 
 #. Translators: this refers to captions under icons.
 #. Translators: this is referred to the permissions the user has in a directory.
-#: src/nautilus-grid-view-captions-dialog.c:36 src/nautilus-properties.c:404
+#: src/nautilus-grid-view-captions-dialog.c:36 src/nautilus-properties.c:416
 msgid "None"
 msgstr "Ulac"
 
@@ -3333,11 +3364,11 @@ msgstr "Smir taq_ecwalt"
 msgid "_Trash Settings"
 msgstr "Iɣewwaren n _tqecwalt"
 
-#: src/nautilus-location-entry.c:807 src/nautilus-query-editor.c:680
+#: src/nautilus-location-entry.c:808 src/nautilus-query-editor.c:680
 msgid "Clear Entry"
 msgstr "Sfeḍ anekcam"
 
-#: src/nautilus-location-entry.c:816
+#: src/nautilus-location-entry.c:817
 msgid "Go to Location"
 msgstr "Ddu ɣer wadig"
 
@@ -3394,7 +3425,7 @@ msgid "The link “%s” is broken. Move it to Trash?"
 msgstr ""
 
 #: src/nautilus-mime-actions.c:675
-#: src/resources/menu/nautilus-files-view-context-menus.ui:231
+#: src/resources/menu/nautilus-files-view-context-menus.ui:221
 msgid "Mo_ve to Trash"
 msgstr "S_mutti ɣer tqecwalt"
 
@@ -3510,42 +3541,42 @@ msgstr "Semmet (_L)"
 msgid "Unable to get remote server location"
 msgstr ""
 
-#: src/nautilus-network-address-bar.c:296
+#: src/nautilus-network-address-bar.c:304
 msgid "AppleTalk"
 msgstr "AppleTalk"
 
-#: src/nautilus-network-address-bar.c:302
+#: src/nautilus-network-address-bar.c:310
 msgid "File Transfer Protocol"
 msgstr "Aneggaf n usiweḍ n yifuyla"
 
 #. Translators: do not translate ftp:// and ftps://
-#: src/nautilus-network-address-bar.c:304
+#: src/nautilus-network-address-bar.c:312
 msgid "ftp:// or ftps://"
 msgstr "ftp:// neɣ ftps://"
 
-#: src/nautilus-network-address-bar.c:310
+#: src/nautilus-network-address-bar.c:318
 msgid "Network File System"
 msgstr "Anagraw n yifuyla n uzeṭṭa"
 
-#: src/nautilus-network-address-bar.c:316
+#: src/nautilus-network-address-bar.c:324
 msgid "Samba"
 msgstr "Samba"
 
-#: src/nautilus-network-address-bar.c:322
+#: src/nautilus-network-address-bar.c:330
 msgid "SSH File Transfer Protocol"
 msgstr ""
 
 #. Translators: do not translate sftp:// and ssh://
-#: src/nautilus-network-address-bar.c:324
+#: src/nautilus-network-address-bar.c:332
 msgid "sftp:// or ssh://"
 msgstr "sftp:// neɣ ssh://"
 
-#: src/nautilus-network-address-bar.c:330
+#: src/nautilus-network-address-bar.c:338
 msgid "WebDAV"
 msgstr "WebDAV"
 
 #. Translators: do not translate dav:// and davs://
-#: src/nautilus-network-address-bar.c:332
+#: src/nautilus-network-address-bar.c:340
 msgid "dav:// or davs://"
 msgstr "dav:// neɣ davs://"
 
@@ -3555,16 +3586,16 @@ msgid "Online Account"
 msgstr "Amiḍan ɣef web"
 
 #. Translators: This refers to network places which are currently mounted
-#: src/nautilus-network-view.c:264
+#: src/nautilus-network-view.c:263
 msgid "Connected"
 msgstr "Yettwaqqen"
 
 #. Translators: This refers to network servers the user has previously connected to
-#: src/nautilus-network-view.c:271
+#: src/nautilus-network-view.c:270
 msgid "Previous"
 msgstr "Uzwir"
 
-#: src/nautilus-network-view.c:277
+#: src/nautilus-network-view.c:276
 msgid "Available on Current Network"
 msgstr ""
 
@@ -3651,97 +3682,97 @@ msgstr ""
 msgid "Another file with the same name already exists in “%s”."
 msgstr ""
 
-#: src/nautilus-operations-ui-manager.c:282
-#: src/resources/ui/nautilus-properties-widget.blp:405
+#: src/nautilus-operations-ui-manager.c:264
+#: src/resources/ui/nautilus-properties-widget.blp:415
 msgid "Original Folder"
 msgstr "Akaram aneṣli"
 
-#: src/nautilus-operations-ui-manager.c:283
-#: src/nautilus-operations-ui-manager.c:315
+#: src/nautilus-operations-ui-manager.c:265
+#: src/nautilus-operations-ui-manager.c:297
 msgid "Contents:"
 msgstr "Igburen :"
 
-#: src/nautilus-operations-ui-manager.c:287
+#: src/nautilus-operations-ui-manager.c:269
 msgid "Original File"
 msgstr "Afaylu aneṣli"
 
-#: src/nautilus-operations-ui-manager.c:288
-#: src/nautilus-operations-ui-manager.c:320
+#: src/nautilus-operations-ui-manager.c:270
+#: src/nautilus-operations-ui-manager.c:302
 msgid "Size:"
 msgstr "Tiddi:"
 
-#: src/nautilus-operations-ui-manager.c:293
-#: src/nautilus-operations-ui-manager.c:325
+#: src/nautilus-operations-ui-manager.c:275
+#: src/nautilus-operations-ui-manager.c:307
 msgid "Type:"
 msgstr "Tawsit:"
 
-#: src/nautilus-operations-ui-manager.c:296
-#: src/nautilus-operations-ui-manager.c:328
+#: src/nautilus-operations-ui-manager.c:278
+#: src/nautilus-operations-ui-manager.c:310
 msgid "Last modified:"
 msgstr "Abeddel aneggaru:"
 
-#: src/nautilus-operations-ui-manager.c:314
+#: src/nautilus-operations-ui-manager.c:296
 msgid "Merge With"
 msgstr "Smezdi akked"
 
-#: src/nautilus-operations-ui-manager.c:314
-#: src/nautilus-operations-ui-manager.c:319
+#: src/nautilus-operations-ui-manager.c:296
+#: src/nautilus-operations-ui-manager.c:301
 #: src/resources/ui/nautilus-batch-rename-dialog.blp:294
 msgid "Replace With"
 msgstr "Semselsi s"
 
-#: src/nautilus-operations-ui-manager.c:393
+#: src/nautilus-operations-ui-manager.c:368
 msgid "Merge Folder"
 msgstr "Smezdi akaram"
 
-#: src/nautilus-operations-ui-manager.c:394
-#: src/nautilus-operations-ui-manager.c:399
+#: src/nautilus-operations-ui-manager.c:369
+#: src/nautilus-operations-ui-manager.c:374
 msgid "File and Folder Conflict"
 msgstr ""
 
-#: src/nautilus-operations-ui-manager.c:400
+#: src/nautilus-operations-ui-manager.c:375
 msgid "File Conflict"
 msgstr ""
 
-#: src/nautilus-operations-ui-manager.c:586
+#: src/nautilus-operations-ui-manager.c:562
 msgid ""
 "Password-protected archives are not yet supported. This list contains apps "
 "that can open the archive."
 msgstr ""
 
-#: src/nautilus-operations-ui-manager.c:655
+#: src/nautilus-operations-ui-manager.c:631
 #, c-format
 msgid "“%s” is password-protected."
 msgstr "“%s” yettummesten s wawal n uɛeddi."
 
-#: src/nautilus-pathbar.c:314
+#: src/nautilus-pathbar.c:316
 msgid "Current Folder Menu"
 msgstr "Umuɣ n ukaram amiran"
 
 #. Translators: This is the label used in the pathbar when seeing
 #. * the root directory (also known as /)
-#: src/nautilus-pathbar.c:406 src/nautilus-properties.c:855
+#: src/nautilus-pathbar.c:408 src/nautilus-properties.c:895
 msgid "Operating System"
 msgstr "Anagraw n wammud"
 
 #. Translators: This is the filesystem root directory (also known
 #. * as /) when seen as administrator
-#: src/nautilus-pathbar.c:413
+#: src/nautilus-pathbar.c:415
 msgid "Administrator Root"
 msgstr "Anedbal aẓar"
 
-#: src/nautilus-portal.c:477 src/nautilus-sidebar.c:2836
+#: src/nautilus-portal.c:478 src/nautilus-sidebar.c:2836
 #: src/nautilus-sidebar.c:2949
-#: src/resources/menu/nautilus-files-view-context-menus.ui:92
-#: src/resources/ui/nautilus-app-chooser.blp:25
+#: src/resources/menu/nautilus-files-view-context-menus.ui:82
+#: src/resources/ui/nautilus-app-chooser.blp:27
 msgid "_Open"
 msgstr "_Ldi"
 
-#: src/nautilus-portal.c:481
+#: src/nautilus-portal.c:482
 msgid "_Save"
 msgstr "_Sekles"
 
-#: src/nautilus-portal.c:565
+#: src/nautilus-portal.c:566
 msgid "Open Read-Only"
 msgstr ""
 
@@ -3751,42 +3782,34 @@ msgstr ""
 msgid "Examples: “%s”, “%s”"
 msgstr "Imedya: “%s”, “%s”"
 
-#: src/nautilus-preferences-dialog.c:166
-msgid "Single-Click"
-msgstr "Asiti asuf"
-
-#: src/nautilus-preferences-dialog.c:166
-msgid "Double-Click"
-msgstr "Asiti uslig"
-
-#: src/nautilus-preferences-dialog.c:168 src/nautilus-preferences-dialog.c:170
-#: src/nautilus-preferences-dialog.c:172
+#: src/nautilus-preferences-dialog.c:179 src/nautilus-preferences-dialog.c:181
+#: src/nautilus-preferences-dialog.c:183
 msgid "On This Device Only"
 msgstr "Deg yibenk-a kan"
 
-#: src/nautilus-preferences-dialog.c:168
+#: src/nautilus-preferences-dialog.c:179
 msgid "All Locations"
 msgstr "Akk adigen"
 
-#: src/nautilus-preferences-dialog.c:168 src/nautilus-preferences-dialog.c:170
-#: src/nautilus-preferences-dialog.c:172
+#: src/nautilus-preferences-dialog.c:179 src/nautilus-preferences-dialog.c:181
+#: src/nautilus-preferences-dialog.c:183
 msgid "Never"
 msgstr "Weṛǧin"
 
-#: src/nautilus-preferences-dialog.c:170
+#: src/nautilus-preferences-dialog.c:181
 msgid "All Files"
 msgstr "Akk ifuyla"
 
-#: src/nautilus-preferences-dialog.c:172
+#: src/nautilus-preferences-dialog.c:183
 msgid "All Folders"
 msgstr "Akk ikaramen"
 
-#: src/nautilus-progress-info.c:383
+#: src/nautilus-progress-info.c:385
 msgid "Cancelled"
 msgstr "Yettwasemmet"
 
-#: src/nautilus-progress-info.c:424 src/nautilus-progress-info.c:445
-#: src/nautilus-progress-info.c:466
+#: src/nautilus-progress-info.c:426 src/nautilus-progress-info.c:447
+#: src/nautilus-progress-info.c:468
 msgid "Preparing"
 msgstr "Aheyyi"
 
@@ -3795,16 +3818,16 @@ msgstr "Aheyyi"
 msgid "Operation Completed"
 msgstr ""
 
-#: src/nautilus-progress-persistence-handler.c:106
+#: src/nautilus-progress-persistence-handler.c:108
 #: src/nautilus-progress-persistence-handler.c:146
 msgid "File Operations"
 msgstr "Timhalin n ufaylu"
 
-#: src/nautilus-progress-persistence-handler.c:108
+#: src/nautilus-progress-persistence-handler.c:110
 msgid "Show Details"
 msgstr "Sken tealqayt"
 
-#: src/nautilus-progress-persistence-handler.c:111
+#: src/nautilus-progress-persistence-handler.c:113
 #, c-format
 msgid "%'d file operation active"
 msgid_plural "%'d file operations active"
@@ -3815,164 +3838,164 @@ msgstr[1] ""
 msgid "All file operations have been completed"
 msgstr "Akk tigawin ɣef ifuyla mmḍent akken iwata"
 
-#: src/nautilus-properties.c:355
+#: src/nautilus-properties.c:367
 msgid "Read and Write"
 msgstr "Taɣuri akked d tira"
 
-#: src/nautilus-properties.c:359
+#: src/nautilus-properties.c:371
 msgid "Create and Delete Files"
 msgstr "Asnulfu akked tukksa n yifuyla"
 
-#: src/nautilus-properties.c:363
+#: src/nautilus-properties.c:375
 msgid "Read and Write, No Access"
 msgstr ""
 
-#: src/nautilus-properties.c:370
+#: src/nautilus-properties.c:382
 msgid "Read-Only"
 msgstr "Taɣuri kan"
 
-#: src/nautilus-properties.c:374
+#: src/nautilus-properties.c:386
 msgid "Access Files"
 msgstr "Anekcum ar ifuyla"
 
-#: src/nautilus-properties.c:378
+#: src/nautilus-properties.c:390
 msgid "List Files Only"
 msgstr "Sebder ifuyla kan"
 
-#: src/nautilus-properties.c:388
+#: src/nautilus-properties.c:400
 msgid "Write-Only"
 msgstr "Tira-kan"
 
-#: src/nautilus-properties.c:392
+#: src/nautilus-properties.c:404
 msgid "Write-Only, No Access"
 msgstr ""
 
-#: src/nautilus-properties.c:399
+#: src/nautilus-properties.c:411
 msgid "Access-Only"
 msgstr "Akeččum kan"
 
-#: src/nautilus-properties.c:621
+#: src/nautilus-properties.c:609
 msgid "Custom icon removed"
 msgstr ""
 
-#: src/nautilus-properties.c:622 src/nautilus-window.c:813
-#: src/resources/ui/nautilus-window.blp:25
+#: src/nautilus-properties.c:610 src/nautilus-window.c:848
+#: src/resources/ui/nautilus-window.blp:30
 msgid "_Undo"
 msgstr "Sefsex (_U)"
 
-#: src/nautilus-properties.c:653
-msgid "You cannot assign more than one custom icon at a time!"
-msgstr "Ur tezmireḍ ara ad tmuddeḍ ugar n yiwet n tignit i tikelt!"
-
-#: src/nautilus-properties.c:654
-msgid "Please drop just one image to set a custom icon."
+#: src/nautilus-properties.c:631
+msgid "Cannot Use This File"
 msgstr ""
 
-#: src/nautilus-properties.c:669
-msgid "The file that you dropped is not local."
-msgstr "Afaylu i tserseḍ ulac-it deg uselkim-agi."
-
-#: src/nautilus-properties.c:670 src/nautilus-properties.c:676
+#: src/nautilus-properties.c:632 src/nautilus-properties.c:717
 msgid "You can only use local images as custom icons."
 msgstr "Tzemreḍ kan ad tesqedceḍ tugniwin tidiganin am tignitin tudmawanin."
 
-#: src/nautilus-properties.c:675
-msgid "The file that you dropped is not an image."
-msgstr "Afaylu i tserseḍ mačči d tugna."
+#: src/nautilus-properties.c:702
+msgid "You cannot assign more than one custom icon at a time!"
+msgstr "Ur tezmireḍ ara ad tmuddeḍ ugar n yiwet n tignit i tikelt!"
+
+#: src/nautilus-properties.c:703
+msgid "Please drop just one image to set a custom icon."
+msgstr ""
+
+#: src/nautilus-properties.c:716
+msgid "The file that you dropped is not local."
+msgstr "Afaylu i tserseḍ ulac-it deg uselkim-agi."
 
 #. Unmarks a file as starred (starred)
-#: src/nautilus-properties.c:724 src/nautilus-star-cell.c:72
-#: src/resources/menu/nautilus-files-view-context-menus.ui:261
+#: src/nautilus-properties.c:764 src/nautilus-star-cell.c:72
+#: src/resources/menu/nautilus-files-view-context-menus.ui:251
 msgid "Unstar"
 msgstr "Kkes itri"
 
-#: src/nautilus-properties.c:724 src/nautilus-star-cell.c:72
+#: src/nautilus-properties.c:764 src/nautilus-star-cell.c:72
 msgctxt "Verb"
 msgid "Star"
 msgstr "Itri"
 
-#: src/nautilus-properties.c:820
+#: src/nautilus-properties.c:860
 #, c-format
 msgid "%d Selected Item"
 msgid_plural "%d Selected Items"
 msgstr[0] "%d n uferdis i yettwafernen"
 msgstr[1] "%d n iferdisen i yettwafernen"
 
-#: src/nautilus-properties.c:1590
+#: src/nautilus-properties.c:1606
 msgid "Cancel Group Change?"
 msgstr "Semmet asnifel n ugraw?"
 
-#: src/nautilus-properties.c:1737
+#: src/nautilus-properties.c:1751
 msgid "Cancel Owner Change?"
 msgstr "Semmet asnifel n bab-is?"
 
-#: src/nautilus-properties.c:1887 src/nautilus-properties.c:1934
+#: src/nautilus-properties.c:1899 src/nautilus-properties.c:1946
 msgid "Multiple"
 msgstr ""
 
-#: src/nautilus-properties.c:2068
+#: src/nautilus-properties.c:2080
 msgid "Empty folder"
 msgstr "Akaram ilem"
 
-#: src/nautilus-properties.c:2072
+#: src/nautilus-properties.c:2084
 msgid "Contents unreadable"
 msgstr "Ugbureb ur yattwaɣray ara"
 
-#: src/nautilus-properties.c:2084
+#: src/nautilus-properties.c:2096
 #, c-format
 msgid "%'d item, with size %s"
 msgid_plural "%'d items, totalling %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/nautilus-properties.c:2094
+#: src/nautilus-properties.c:2106
 msgid "(some contents unreadable)"
 msgstr "(kra n ugbur ur yattwaɣray ara)"
 
 #. Translators: %s will be filled with a filesystem type, such as 'ext4' or 'msdos'.
-#: src/nautilus-properties.c:2426
+#: src/nautilus-properties.c:2435
 #, c-format
 msgid "%s Filesystem"
 msgstr "%s anagraw n yifuyla"
 
-#: src/nautilus-properties.c:3532
+#: src/nautilus-properties.c:3537
 #, c-format
 msgid "The permissions of “%s” could not be determined."
 msgstr ""
 
-#: src/nautilus-properties.c:3921
+#: src/nautilus-properties.c:3990
 msgid "Select Custom Icon"
 msgstr "Fren tignit tudmawant"
 
-#: src/nautilus-query-editor.c:138
+#: src/nautilus-query-editor.c:140
 msgid "Search may be slow and will not include subfolders or file contents"
 msgstr ""
 
-#: src/nautilus-query-editor.c:145
+#: src/nautilus-query-editor.c:147
 msgid "Search may be slow and will not include file contents"
 msgstr ""
 
-#: src/nautilus-query-editor.c:153
+#: src/nautilus-query-editor.c:155
 msgid "Remote Location"
 msgstr ""
 
-#: src/nautilus-query-editor.c:159
+#: src/nautilus-query-editor.c:161
 msgid "External Drive"
 msgstr ""
 
-#: src/nautilus-query-editor.c:165
+#: src/nautilus-query-editor.c:167
 msgid "Folder Not in Search Locations"
 msgstr ""
 
-#: src/nautilus-query-editor.c:172
-msgid "Subfolders Not in Search Locations"
+#: src/nautilus-query-editor.c:174
+msgid "Limited Search in this Folder"
 msgstr ""
 
-#: src/nautilus-query-editor.c:181
+#: src/nautilus-query-editor.c:183
 msgid "Some subfolders will not be included in search results"
 msgstr ""
 
-#: src/nautilus-query-editor.c:188
+#: src/nautilus-query-editor.c:190
 msgid ""
 "Search will be slower and will not include file contents for some folders"
 msgstr ""
@@ -4095,16 +4118,16 @@ msgstr "Rnu ticreḍt tamaynut"
 #. Translators: This means that unlocking an encrypted storage
 #. * device failed. %s is the name of the device.
 #.
-#: src/nautilus-sidebar.c:1775
+#: src/nautilus-sidebar.c:1773
 #, c-format
 msgid "Error unlocking “%s”"
 msgstr "D ameɣzi tukksa n uzekṛun i “%s”"
 
-#: src/nautilus-sidebar.c:1929
+#: src/nautilus-sidebar.c:1927
 msgid "This name is already taken"
 msgstr "isem-a yettwasekles yakan"
 
-#: src/nautilus-sidebar.c:2010 src/nautilus-sidebar.c:2983
+#: src/nautilus-sidebar.c:2008 src/nautilus-sidebar.c:2983
 #: src/resources/ui/nautilus-batch-rename-dialog.blp:147
 #: src/resources/ui/nautilus-file-conflict-dialog.blp:31
 #: src/resources/ui/nautilus-rename-file-popover.blp:44
@@ -4122,13 +4145,13 @@ msgid "Unable to poll “%s” for media changes"
 msgstr ""
 
 #: src/nautilus-sidebar.c:2844 src/nautilus-sidebar.c:2957
-#: src/resources/menu/nautilus-files-view-context-menus.ui:103
+#: src/resources/menu/nautilus-files-view-context-menus.ui:93
 #: src/resources/menu/nautilus-pathbar-context-menu.ui:10
 msgid "Open in New _Tab"
 msgstr "Ldi deg iccer amaynu_t"
 
 #: src/nautilus-sidebar.c:2851 src/nautilus-sidebar.c:2966
-#: src/resources/menu/nautilus-files-view-context-menus.ui:108
+#: src/resources/menu/nautilus-files-view-context-menus.ui:98
 #: src/resources/menu/nautilus-pathbar-context-menu.ui:6
 msgid "Open in New _Window"
 msgstr "Ldi deg usfaylu amaynut (_W)"
@@ -4146,22 +4169,22 @@ msgid "Trash _Settings…"
 msgstr "Iɣewwaren n _tqecwalt…"
 
 #: src/nautilus-sidebar.c:3019
-#: src/resources/menu/nautilus-files-view-context-menus.ui:149
+#: src/resources/menu/nautilus-files-view-context-menus.ui:139
 msgid "_Mount"
 msgstr "Serkeb (_M)"
 
 #: src/nautilus-sidebar.c:3028
-#: src/resources/menu/nautilus-files-view-context-menus.ui:154
+#: src/resources/menu/nautilus-files-view-context-menus.ui:144
 msgid "_Unmount"
 msgstr "Kkes aserkeb (_U)"
 
 #: src/nautilus-sidebar.c:3035
-#: src/resources/menu/nautilus-files-view-context-menus.ui:159
+#: src/resources/menu/nautilus-files-view-context-menus.ui:149
 msgid "_Eject"
 msgstr "Ḍ_eqqer"
 
 #: src/nautilus-sidebar.c:3045
-#: src/resources/menu/nautilus-files-view-context-menus.ui:174
+#: src/resources/menu/nautilus-files-view-context-menus.ui:164
 msgid "_Detect Media"
 msgstr "Af-d ami_dya"
 
@@ -4182,7 +4205,7 @@ msgid "_Unlock Device"
 msgstr "Kkes azekṛ_un i webleɣ"
 
 #: src/nautilus-sidebar.c:3081
-#: src/resources/menu/nautilus-files-view-context-menus.ui:169
+#: src/resources/menu/nautilus-files-view-context-menus.ui:159
 msgid "_Stop"
 msgstr "_Seḥbes"
 
@@ -4203,7 +4226,7 @@ msgid "Format…"
 msgstr "Amasal…"
 
 #: src/nautilus-sidebar.c:3118
-#: src/resources/ui/nautilus-properties-widget.blp:36
+#: src/resources/ui/nautilus-properties-widget.blp:37
 msgid "Properties"
 msgstr "Iraten"
 
@@ -4219,35 +4242,42 @@ msgstr "Afeggag n yidis"
 msgid "List of common shortcuts, mountpoints, and bookmarks."
 msgstr ""
 
-#: src/nautilus-tag-manager.c:218
+#: src/nautilus-tag-manager.c:216
 msgid "starred"
 msgstr "s yitran"
 
-#: src/nautilus-tag-manager.c:228
+#: src/nautilus-tag-manager.c:226
 msgid "unstarred"
 msgstr ""
 
-#: src/nautilus-ui-utilities.c:538
+#: src/nautilus-ui-utilities.c:537
 msgid "You can stop this operation by clicking cancel."
 msgstr "Tzemred ad tesḥebseḍ tamhelt-agi s usiti ɣef semmet."
 
-#: src/nautilus-window.c:151
+#. Translators: This refers to a capped amount of items
+#: src/nautilus-ui-utilities.c:973
+#, c-format
+msgctxt "badge_count"
+msgid "%u+"
+msgstr "%u+"
+
+#: src/nautilus-window.c:149
 msgid "New tab"
 msgstr "Iccer amaynut"
 
-#: src/nautilus-window.c:152
+#: src/nautilus-window.c:150
 msgid "Close current view"
 msgstr "Mdel timeẓri tamirant"
 
 #. Translators: only one item has been moved to trash and %s is its name.
-#: src/nautilus-window.c:736
+#: src/nautilus-window.c:772
 #, c-format
 msgid "“%s” moved to trash"
 msgstr "“%s” yettwasmutti ɣer tqecwalt"
 
 #. Translators: one or more items might have been moved to trash, and %d
 #. * is the count.
-#: src/nautilus-window.c:743
+#: src/nautilus-window.c:779
 #, c-format
 msgid "%d file moved to trash"
 msgid_plural "%d files moved to trash"
@@ -4255,44 +4285,39 @@ msgstr[0] "%d n ufaylu yettwasmutti ɣer tqecwalt"
 msgstr[1] "%d n yifuyla ttwasmuttin ɣer tqecwalt"
 
 #. Translators: one item has been unstarred and %s is its name.
-#: src/nautilus-window.c:762
+#: src/nautilus-window.c:798
 #, c-format
 msgid "“%s” unstarred"
 msgstr ""
 
 #. Translators: one or more items have been unstarred, and %d
 #. * is the count.
-#: src/nautilus-window.c:768
+#: src/nautilus-window.c:804
 #, c-format
 msgid "%d file unstarred"
 msgid_plural "%d files unstarred"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/nautilus-window.c:823 src/resources/ui/nautilus-window.blp:30
+#: src/nautilus-window.c:857 src/resources/ui/nautilus-window.blp:35
 msgid "_Redo"
 msgstr "E_rr-d"
 
-#: src/nautilus-window.c:1733 src/nautilus-window.c:1738
-#: src/nautilus-window.c:1743
-msgid "The GNOME Project"
-msgstr "Asenfaṛ n GNOME"
-
-#: src/nautilus-window.c:1750
+#: src/nautilus-window.c:1746
 msgid "No plugins currently installed."
 msgstr ""
 
-#: src/nautilus-window.c:1754
+#: src/nautilus-window.c:1750
 msgid "Currently installed plugins:"
 msgstr ""
 
-#: src/nautilus-window.c:1756
+#: src/nautilus-window.c:1752
 msgid "For bug testing only, the following command can be used:"
 msgstr ""
 
 #. Translators should localize the following string which will be displayed at the bottom of
 #. * the about box to give credit to the translator(s).
-#: src/nautilus-window.c:1771
+#: src/nautilus-window.c:1767
 msgid "translator-credits"
 msgstr ""
 "Launchpad Contributions:\n"
@@ -4300,65 +4325,65 @@ msgstr ""
 "  atlantis103 https://launchpad.net/~atlantis103-hotmail\n"
 "  ButterflyOfFire https://l10n.gnome.org/users/ButterflyOfFire/"
 
-#: src/nautilus-window-slot.c:167
+#: src/nautilus-window-slot.c:164
 msgid "Parent folder"
 msgstr "Akaram amaraw"
 
-#: src/nautilus-window-slot.c:168
+#: src/nautilus-window-slot.c:165
 #: src/resources/ui/nautilus-history-controls.blp:13
 msgid "Back"
 msgstr "Tuɣalin"
 
-#: src/nautilus-window-slot.c:169
+#: src/nautilus-window-slot.c:166
 #: src/resources/ui/nautilus-history-controls.blp:20
 msgid "Forward"
 msgstr "Ɣer sdat"
 
-#: src/nautilus-window-slot.c:898 src/resources/ui/nautilus-file-chooser.blp:25
-#: src/resources/ui/nautilus-window.blp:128
+#: src/nautilus-window-slot.c:886 src/resources/ui/nautilus-file-chooser.blp:23
+#: src/resources/ui/nautilus-window.blp:154
 msgid "Search Everywhere"
 msgstr "Nadi deg yal adeg"
 
-#: src/nautilus-window-slot.c:899
+#: src/nautilus-window-slot.c:887
 msgid "Find files and folders in all search locations"
 msgstr ""
 
-#: src/nautilus-window-slot.c:902
+#: src/nautilus-window-slot.c:890
 msgid "Search Settings"
 msgstr "Anadi ɣef iɣewwaṛen"
 
-#: src/nautilus-window-slot.c:1833
+#: src/nautilus-window-slot.c:1727
 msgid "Unable to display the contents of this folder."
 msgstr ""
 
-#: src/nautilus-window-slot.c:1837
+#: src/nautilus-window-slot.c:1731
 msgid "This location doesn’t appear to be a folder."
 msgstr ""
 
-#: src/nautilus-window-slot.c:1850
+#: src/nautilus-window-slot.c:1744
 #, c-format
 msgid "Unable to find “%s”. Please check the spelling and try again."
 msgstr ""
 
-#: src/nautilus-window-slot.c:1855
+#: src/nautilus-window-slot.c:1749
 msgid ""
 "Unable to find the requested file. Please check the spelling and try again."
 msgstr ""
 
-#: src/nautilus-window-slot.c:1866
+#: src/nautilus-window-slot.c:1760
 #, c-format
 msgid "“%s” locations are not supported."
 msgstr ""
 
-#: src/nautilus-window-slot.c:1871
+#: src/nautilus-window-slot.c:1765
 msgid "Unable to handle this kind of location."
 msgstr ""
 
-#: src/nautilus-window-slot.c:1878
+#: src/nautilus-window-slot.c:1772
 msgid "Unable to access the requested location."
 msgstr ""
 
-#: src/nautilus-window-slot.c:1884
+#: src/nautilus-window-slot.c:1778
 msgid "Don’t have permission to access the requested location."
 msgstr ""
 
@@ -4367,7 +4392,7 @@ msgstr ""
 #. * But this case is also hit for legitimate web addresses when
 #. * the proxy is set up wrong.
 #.
-#: src/nautilus-window-slot.c:1895
+#: src/nautilus-window-slot.c:1789
 msgid ""
 "Unable to find the requested location. Please check the spelling or the "
 "network settings."
@@ -4376,18 +4401,18 @@ msgstr ""
 #. This case can be hit when server application is not installed
 #. * or is inactive in the system user is trying to connect to.
 #.
-#: src/nautilus-window-slot.c:1904
+#: src/nautilus-window-slot.c:1798
 msgid ""
 "The server has refused the connection. Typically this means that the "
 "firewall is blocking access or that the remote service is not running."
 msgstr ""
 
-#: src/nautilus-window-slot.c:1916 src/nautilus-window-slot.c:1924
+#: src/nautilus-window-slot.c:1810 src/nautilus-window-slot.c:1818
 #, c-format
 msgid "Unhandled error message: %s"
 msgstr ""
 
-#: src/nautilus-x-content-bar.c:141
+#: src/nautilus-x-content-bar.c:144
 msgid "Open with:"
 msgstr "Ldi s :"
 
@@ -4402,14 +4427,14 @@ msgid "New _Document"
 msgstr "Isemli amaynut (_D)"
 
 #: src/resources/menu/nautilus-files-view-context-menus.ui:16
-#: src/resources/menu/nautilus-files-view-context-menus.ui:81
-#: src/resources/menu/nautilus-files-view-context-menus.ui:115
+#: src/resources/menu/nautilus-files-view-context-menus.ui:71
+#: src/resources/menu/nautilus-files-view-context-menus.ui:105
 #: src/resources/menu/nautilus-pathbar-context-menu.ui:30
 msgid "Open _With…"
 msgstr "Ldi s… (_W)"
 
 #: src/resources/menu/nautilus-files-view-context-menus.ui:21
-#: src/resources/menu/nautilus-files-view-context-menus.ui:120
+#: src/resources/menu/nautilus-files-view-context-menus.ui:110
 #: src/resources/menu/nautilus-pathbar-context-menu.ui:34
 msgid "Open in Consol_e"
 msgstr "Ldi deg tdiwent (_E)"
@@ -4428,114 +4453,105 @@ msgstr "Senteḍ-it amzun d aseɣwen"
 msgid "Select _All"
 msgstr "Fren-iten a_kk"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:41
-#: src/resources/ui/nautilus-view-controls.blp:36
-msgid "_Visible Columns…"
-msgstr "Ijga d-yettbanen…"
-
-#: src/resources/menu/nautilus-files-view-context-menus.ui:46
-msgid "_Captions…"
-msgstr ""
-
-#: src/resources/menu/nautilus-files-view-context-menus.ui:53
+#: src/resources/menu/nautilus-files-view-context-menus.ui:43
 #: src/resources/menu/nautilus-pathbar-context-menu.ui:99
 msgid "Empty _Trash…"
 msgstr "Smir _taqecwalt…"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:61
-#: src/resources/menu/nautilus-files-view-context-menus.ui:281
+#: src/resources/menu/nautilus-files-view-context-menus.ui:51
+#: src/resources/menu/nautilus-files-view-context-menus.ui:271
 #: src/resources/menu/nautilus-pathbar-context-menu.ui:106
 msgid "P_roperties"
 msgstr "I_raten"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:71
+#: src/resources/menu/nautilus-files-view-context-menus.ui:61
 msgid "_Extract"
 msgstr "Ss_ef"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:76
+#: src/resources/menu/nautilus-files-view-context-menus.ui:66
 msgid "E_xtract to…"
 msgstr "Ssef ɣer… (_X)"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:87
+#: src/resources/menu/nautilus-files-view-context-menus.ui:77
 msgid "_Run as a Program"
 msgstr "Selkem-it am ahil (_R)"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:128
+#: src/resources/menu/nautilus-files-view-context-menus.ui:118
 msgid "_Open Item Location"
 msgstr ""
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:135
+#: src/resources/menu/nautilus-files-view-context-menus.ui:125
 msgid "_Scripts"
 msgstr "I_skripten"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:140
+#: src/resources/menu/nautilus-files-view-context-menus.ui:130
 msgid "_Open Scripts Folder"
 msgstr ""
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:183
+#: src/resources/menu/nautilus-files-view-context-menus.ui:173
 msgid "Cu_t"
 msgstr "Gzem (_T)"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:187
+#: src/resources/menu/nautilus-files-view-context-menus.ui:177
 msgid "_Copy"
 msgstr "Nɣel (_C)"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:191
+#: src/resources/menu/nautilus-files-view-context-menus.ui:181
 msgid "Move to…"
 msgstr "Smimmeḍ-it ɣer…"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:195
+#: src/resources/menu/nautilus-files-view-context-menus.ui:185
 msgid "Copy to…"
 msgstr "Nɣel ɣer…"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:202
+#: src/resources/menu/nautilus-files-view-context-menus.ui:192
 msgid "Rena_me…"
 msgstr "Snifel ise_m…"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:206
+#: src/resources/menu/nautilus-files-view-context-menus.ui:196
 msgid "_Paste Into Folder"
 msgstr "Senteḍ deg ukaram (_P)"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:211
-#: src/resources/ui/nautilus-preferences-dialog.blp:36
+#: src/resources/menu/nautilus-files-view-context-menus.ui:201
+#: src/resources/ui/nautilus-preferences-dialog.blp:51
 msgid "Create _Link"
 msgstr "Snulfu-d asaɣ"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:216
+#: src/resources/menu/nautilus-files-view-context-menus.ui:206
 msgid "C_ompress…"
 msgstr "Ssed… (_O)"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:221
+#: src/resources/menu/nautilus-files-view-context-menus.ui:211
 msgid "Set as Background…"
 msgstr "Sbadu-t d agilal n tnarit…"
 
 #. Translators: This is the transitive verb meaning 'to send via email' (e.g. 'email this document to Angela).
-#: src/resources/menu/nautilus-files-view-context-menus.ui:226
+#: src/resources/menu/nautilus-files-view-context-menus.ui:216
 msgid "Email…"
 msgstr "Imayl…"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:236
+#: src/resources/menu/nautilus-files-view-context-menus.ui:226
 msgid "_Delete From Trash…"
 msgstr "Kkes si tqecwalt (_D)"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:241
-#: src/resources/menu/nautilus-files-view-context-menus.ui:246
+#: src/resources/menu/nautilus-files-view-context-menus.ui:231
+#: src/resources/menu/nautilus-files-view-context-menus.ui:236
 msgid "_Delete Permanently…"
 msgstr "Kkes i leb_da…"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:251
+#: src/resources/menu/nautilus-files-view-context-menus.ui:241
 msgid "_Restore From Trash"
 msgstr ""
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:256
+#: src/resources/menu/nautilus-files-view-context-menus.ui:246
 msgid "_Remove From Recent"
 msgstr ""
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:269
+#: src/resources/menu/nautilus-files-view-context-menus.ui:259
 msgid "_Copy Address"
 msgstr "Nɣel Tansa (_C)"
 
-#: src/resources/menu/nautilus-files-view-context-menus.ui:273
+#: src/resources/menu/nautilus-files-view-context-menus.ui:263
 msgid "_Remove"
 msgstr "Kkes (_R)"
 
@@ -4611,12 +4627,16 @@ msgstr "Anaw (_T)"
 msgid "Last _Trashed"
 msgstr ""
 
-#: src/resources/ui/nautilus-app-chooser.blp:51
+#: src/resources/ui/nautilus-app-chooser.blp:66
 msgid "Choose an app to open the selected files"
 msgstr "Fren asnas s wacu ara teldiḍ ifuyla yettwafernen"
 
-#: src/resources/ui/nautilus-app-chooser.blp:61
+#: src/resources/ui/nautilus-app-chooser.blp:76
 msgid "Always use for this file type"
+msgstr ""
+
+#: src/resources/ui/nautilus-app-chooser-widget.blp:43
+msgid "No applications found"
 msgstr ""
 
 #: src/resources/ui/nautilus-batch-rename-dialog.blp:7
@@ -4819,48 +4839,48 @@ msgstr "I"
 msgid "_Filter"
 msgstr "Imsizdeg (_F)"
 
-#: src/resources/ui/nautilus-file-chooser.blp:126
+#: src/resources/ui/nautilus-file-chooser.blp:124
 #: src/resources/ui/nautilus-toolbar.blp:72
 msgid "Show Sidebar"
 msgstr "Sken afeggag n yidis"
 
-#: src/resources/ui/nautilus-file-chooser.blp:161
+#: src/resources/ui/nautilus-file-chooser.blp:159
 #: src/resources/ui/nautilus-new-folder-dialog.blp:5
 #: src/resources/ui/nautilus-toolbar.blp:99
 msgid "New Folder"
 msgstr "Akaram amaynut"
 
-#: src/resources/ui/nautilus-file-chooser.blp:185
+#: src/resources/ui/nautilus-file-chooser.blp:183
 msgid "Edit File Name"
 msgstr "Snifel isem n ufaylu"
 
-#: src/resources/ui/nautilus-file-chooser.blp:217
+#: src/resources/ui/nautilus-file-chooser.blp:215
 msgid "Reset File Name"
 msgstr ""
 
-#: src/resources/ui/nautilus-file-chooser.blp:230
+#: src/resources/ui/nautilus-file-chooser.blp:228
 msgid "File Name"
 msgstr "Isem _n ufaylu"
 
 #. Translators: 'Show' is a verb
-#: src/resources/ui/nautilus-file-chooser.blp:263
+#: src/resources/ui/nautilus-file-chooser.blp:261
 msgctxt "File Chooser tooltips"
 msgid "Show Options"
 msgstr "Sken-d tixtiṛiyin"
 
-#: src/resources/ui/nautilus-file-chooser.blp:269
+#: src/resources/ui/nautilus-file-chooser.blp:267
 msgid "Visible Files Filter"
 msgstr ""
 
-#: src/resources/ui/nautilus-file-conflict-dialog.blp:102
+#: src/resources/ui/nautilus-file-conflict-dialog.blp:120
 msgid "Select a _new name for the destination"
 msgstr "Fre_n isem amaynut i tɣerwaḍt-nni"
 
-#: src/resources/ui/nautilus-file-conflict-dialog.blp:120
+#: src/resources/ui/nautilus-file-conflict-dialog.blp:138
 msgid "R_eset"
 msgstr "Al_es awennez"
 
-#: src/resources/ui/nautilus-file-conflict-dialog.blp:129
+#: src/resources/ui/nautilus-file-conflict-dialog.blp:147
 msgid "_Apply this action to all files and folders"
 msgstr ""
 
@@ -4998,55 +5018,63 @@ msgstr ""
 msgid "_Action to Open Items"
 msgstr "_Asiti aḥerfi iwakken ad teldiḍ iferdisen"
 
-#: src/resources/ui/nautilus-preferences-dialog.blp:30
+#: src/resources/ui/nautilus-preferences-dialog.blp:32
+msgid "Single-Click"
+msgstr "Asiti asuf"
+
+#: src/resources/ui/nautilus-preferences-dialog.blp:37
+msgid "Double-Click"
+msgstr "Asiti uslig"
+
+#: src/resources/ui/nautilus-preferences-dialog.blp:45
 msgid "Optional Context Menu Actions"
 msgstr ""
 
-#: src/resources/ui/nautilus-preferences-dialog.blp:32
+#: src/resources/ui/nautilus-preferences-dialog.blp:47
 msgid ""
 "Show more actions in the menus. Keyboard shortcuts can be used even if the "
 "actions are not shown."
 msgstr ""
 
-#: src/resources/ui/nautilus-preferences-dialog.blp:41
+#: src/resources/ui/nautilus-preferences-dialog.blp:56
 msgid "_Delete Permanently"
 msgstr "Kkes i leb_da"
 
-#: src/resources/ui/nautilus-preferences-dialog.blp:47
+#: src/resources/ui/nautilus-preferences-dialog.blp:62
 msgid "Performance"
 msgstr "Atwal"
 
-#: src/resources/ui/nautilus-preferences-dialog.blp:49
+#: src/resources/ui/nautilus-preferences-dialog.blp:64
 msgid ""
 "These features may cause slowdowns and excess network usage, especially when "
 "browsing files outside this device, such as on a remote server."
 msgstr ""
 
-#: src/resources/ui/nautilus-preferences-dialog.blp:53
+#: src/resources/ui/nautilus-preferences-dialog.blp:68
 msgid "Search in Su_bfolders"
 msgstr ""
 
-#: src/resources/ui/nautilus-preferences-dialog.blp:58
+#: src/resources/ui/nautilus-preferences-dialog.blp:73
 msgid "Show _Thumbnails"
 msgstr "Sken-d tinfulin"
 
-#: src/resources/ui/nautilus-preferences-dialog.blp:63
+#: src/resources/ui/nautilus-preferences-dialog.blp:78
 msgid "_Count Number of Files in Folders"
 msgstr "Amḍan n iferdisen n yifuyla deg ukaram"
 
-#: src/resources/ui/nautilus-preferences-dialog.blp:69
+#: src/resources/ui/nautilus-preferences-dialog.blp:84
 msgid "Date and Time Format"
 msgstr ""
 
-#: src/resources/ui/nautilus-preferences-dialog.blp:70
+#: src/resources/ui/nautilus-preferences-dialog.blp:85
 msgid "Choose how dates and times are displayed in list and grid views."
 msgstr ""
 
-#: src/resources/ui/nautilus-preferences-dialog.blp:73
+#: src/resources/ui/nautilus-preferences-dialog.blp:88
 msgid "_Simple"
 msgstr ""
 
-#: src/resources/ui/nautilus-preferences-dialog.blp:87
+#: src/resources/ui/nautilus-preferences-dialog.blp:102
 msgid "Deta_iled"
 msgstr "S tleqqayt"
 
@@ -5054,112 +5082,116 @@ msgstr "S tleqqayt"
 msgid "Show File Operations"
 msgstr "Sken-d timhalin n ufaylu"
 
-#: src/resources/ui/nautilus-properties-widget.blp:122
+#: src/resources/ui/nautilus-properties-widget.blp:60
+msgid "Detach Window"
+msgstr ""
+
+#: src/resources/ui/nautilus-properties-widget.blp:132
 msgid "Set Custom Icon"
 msgstr "Sbadu tignit tudmawant"
 
-#: src/resources/ui/nautilus-properties-widget.blp:144
+#: src/resources/ui/nautilus-properties-widget.blp:154
 msgid "Remove Custom Icon"
 msgstr "Kkes tignit tudmawant"
 
-#: src/resources/ui/nautilus-properties-widget.blp:185
+#: src/resources/ui/nautilus-properties-widget.blp:195
 msgid "Unknown Filesystem"
 msgstr "Anagraw d yifuyla arussin"
 
-#: src/resources/ui/nautilus-properties-widget.blp:263
+#: src/resources/ui/nautilus-properties-widget.blp:273
 msgid "total"
 msgstr "aɣrud"
 
 #. Translators: Refers to the capacity of the filesystem
-#: src/resources/ui/nautilus-properties-widget.blp:292
+#: src/resources/ui/nautilus-properties-widget.blp:302
 msgid "used"
 msgstr "yettwaseqdec"
 
 #. Translators: Refers to the capacity of the filesystem
-#: src/resources/ui/nautilus-properties-widget.blp:322
+#: src/resources/ui/nautilus-properties-widget.blp:332
 msgid "free"
 msgstr "ilelli"
 
 #. Translators: Disks refers to GNOME Disks.
-#: src/resources/ui/nautilus-properties-widget.blp:336
+#: src/resources/ui/nautilus-properties-widget.blp:346
 msgid "_Open in Disks"
 msgstr "Ldi deg Iḍebṣiyen (_O)"
 
-#: src/resources/ui/nautilus-properties-widget.blp:347
+#: src/resources/ui/nautilus-properties-widget.blp:357
 msgid "_Link Target"
 msgstr ""
 
-#: src/resources/ui/nautilus-properties-widget.blp:362
+#: src/resources/ui/nautilus-properties-widget.blp:372
 msgid "Open the Target's Location"
 msgstr ""
 
-#: src/resources/ui/nautilus-properties-widget.blp:374
+#: src/resources/ui/nautilus-properties-widget.blp:384
 msgid "Parent _Folder"
 msgstr "Akaram amaraw (_F)"
 
-#: src/resources/ui/nautilus-properties-widget.blp:389
+#: src/resources/ui/nautilus-properties-widget.blp:399
 msgid "Open Parent Folder"
 msgstr "Ldi akaram anagbar"
 
-#: src/resources/ui/nautilus-properties-widget.blp:479
+#: src/resources/ui/nautilus-properties-widget.blp:489
 msgid "_Permissions"
 msgstr "Tisirag (_P)"
 
-#: src/resources/ui/nautilus-properties-widget.blp:499
+#: src/resources/ui/nautilus-properties-widget.blp:509
 msgid "_Executable as Program"
 msgstr "Aselkem n ufaylu am wahil"
 
-#: src/resources/ui/nautilus-properties-widget.blp:521
+#: src/resources/ui/nautilus-properties-widget.blp:531
 msgid "Set Custom Permissions"
 msgstr "Sbedd tisirag tudmawanin"
 
-#: src/resources/ui/nautilus-properties-widget.blp:533
+#: src/resources/ui/nautilus-properties-widget.blp:543
 msgid "Unknown Permissions"
 msgstr "Tisiragt d tirussinin"
 
-#: src/resources/ui/nautilus-properties-widget.blp:534
+#: src/resources/ui/nautilus-properties-widget.blp:544
 msgid "The permissions of the selected files could not be determined"
 msgstr ""
 
-#: src/resources/ui/nautilus-properties-widget.blp:545
+#: src/resources/ui/nautilus-properties-widget.blp:555
 msgid "Only the owner can edit these permissions"
 msgstr ""
 
-#: src/resources/ui/nautilus-properties-widget.blp:552
+#: src/resources/ui/nautilus-properties-widget.blp:562
 msgid "_Owner"
 msgstr "Bab-is (_O)"
 
-#: src/resources/ui/nautilus-properties-widget.blp:561
-#: src/resources/ui/nautilus-properties-widget.blp:593
-#: src/resources/ui/nautilus-properties-widget.blp:618
+#: src/resources/ui/nautilus-properties-widget.blp:571
+#: src/resources/ui/nautilus-properties-widget.blp:603
+#: src/resources/ui/nautilus-properties-widget.blp:628
 msgid "Access"
 msgstr "Anekcum"
 
-#: src/resources/ui/nautilus-properties-widget.blp:568
-#: src/resources/ui/nautilus-properties-widget.blp:600
-#: src/resources/ui/nautilus-properties-widget.blp:625
+#: src/resources/ui/nautilus-properties-widget.blp:578
+#: src/resources/ui/nautilus-properties-widget.blp:610
+#: src/resources/ui/nautilus-properties-widget.blp:635
 msgid "Folder Access"
 msgstr "Anekcum ar ukaram"
 
-#: src/resources/ui/nautilus-properties-widget.blp:575
-#: src/resources/ui/nautilus-properties-widget.blp:607
-#: src/resources/ui/nautilus-properties-widget.blp:632
+#: src/resources/ui/nautilus-properties-widget.blp:585
+#: src/resources/ui/nautilus-properties-widget.blp:617
+#: src/resources/ui/nautilus-properties-widget.blp:642
 msgid "File Access"
 msgstr "Anekcum ar ufaylu"
 
-#: src/resources/ui/nautilus-properties-widget.blp:584
+#: src/resources/ui/nautilus-properties-widget.blp:594
 msgid "_Group"
 msgstr "A_graw"
 
-#: src/resources/ui/nautilus-properties-widget.blp:613
+#: src/resources/ui/nautilus-properties-widget.blp:623
 msgid "Other Users"
 msgstr "Iseqdacen nniḍen"
 
-#: src/resources/ui/nautilus-properties-widget.blp:641
+#: src/resources/ui/nautilus-properties-widget.blp:651
 msgid "Security Context"
 msgstr "Asatel n tɣellist"
 
-#: src/resources/ui/nautilus-properties-widget.blp:657
+#: src/resources/ui/nautilus-properties-widget.blp:667
 msgid "Change Permissions for _Enclosed Files…"
 msgstr ""
 
@@ -5305,6 +5337,10 @@ msgstr "Smizzwer"
 msgid "Show _Hidden Files"
 msgstr "Sken ifuyla yeffren (_H)"
 
+#: src/resources/ui/nautilus-view-controls.blp:36
+msgid "_Visible Columns…"
+msgstr "Ijga d-yettbanen…"
+
 #: src/resources/ui/nautilus-view-controls.blp:44
 msgid "Captions…"
 msgstr ""
@@ -5323,6 +5359,7 @@ msgid "Zoom In"
 msgstr "Semɣeṛ"
 
 #: src/resources/ui/nautilus-window.blp:7
+#: src/resources/ui/nautilus-window.blp:111
 msgid "New _Window"
 msgstr "Asfaylu amaynut (_W)"
 
@@ -5330,53 +5367,58 @@ msgstr "Asfaylu amaynut (_W)"
 msgid "New _Tab"
 msgstr "Iccer amaynu_t"
 
-#: src/resources/ui/nautilus-window.blp:37
+#: src/resources/ui/nautilus-window.blp:19
+msgid "Show All Ta_bs"
+msgstr ""
+
+#: src/resources/ui/nautilus-window.blp:42
 msgid "_Preferences"
 msgstr "Ismenyafen (_P)"
 
-#: src/resources/ui/nautilus-window.blp:42
+#: src/resources/ui/nautilus-window.blp:47
 msgid "_Keyboard Shortcuts"
 msgstr "Inegzumen n unasiw (_K)"
 
-#: src/resources/ui/nautilus-window.blp:47
+#: src/resources/ui/nautilus-window.blp:52
 msgid "_Help"
 msgstr "Tallalt (_H)"
 
-#: src/resources/ui/nautilus-window.blp:52
+#: src/resources/ui/nautilus-window.blp:57
 msgid "_About Files"
 msgstr "Ɣef Ifuyla (_A)"
 
-#: src/resources/ui/nautilus-window.blp:61
+#: src/resources/ui/nautilus-window.blp:66
 msgid "_New Tab"
 msgstr "Iccer amay_nut"
 
-#: src/resources/ui/nautilus-window.blp:66
+#: src/resources/ui/nautilus-window.blp:71
+#: src/resources/ui/nautilus-window.blp:116
 msgid "Re_store Closed Tab"
 msgstr ""
 
-#: src/resources/ui/nautilus-window.blp:73
+#: src/resources/ui/nautilus-window.blp:78
 msgid "Move Tab to New _Window"
 msgstr "Smutti ɣer usfaylu amaynut (_W)"
 
 #. Translators: use “Move Tab _Right” for RTL languages
-#: src/resources/ui/nautilus-window.blp:79
+#: src/resources/ui/nautilus-window.blp:84
 msgid "Move Tab _Left"
 msgstr "Smutti iccer ɣer _zelmaḍ"
 
 #. Translators: use “Move Tab _Left” for RTL languages
-#: src/resources/ui/nautilus-window.blp:85
+#: src/resources/ui/nautilus-window.blp:90
 msgid "Move Tab _Right"
 msgstr "Smutti iccer amiran ɣer ye_fus"
 
-#: src/resources/ui/nautilus-window.blp:92
+#: src/resources/ui/nautilus-window.blp:97
 msgid "_Close Tab"
 msgstr "Mdel iccer (_C)"
 
-#: src/resources/ui/nautilus-window.blp:97
+#: src/resources/ui/nautilus-window.blp:102
 msgid "Close _Other Tabs"
 msgstr "Mdel accaren-nniḍen (_O)"
 
-#: src/resources/ui/nautilus-window.blp:139
+#: src/resources/ui/nautilus-window.blp:165
 msgid "Main Menu"
 msgstr "Umuɣ agejdan"
 
@@ -5516,11 +5558,9 @@ msgid "List View"
 msgstr "Tamuɣli s tebdart"
 
 #: src/resources/ui/shortcuts-dialog.blp:156
-#, fuzzy
-#| msgid "List View"
 msgctxt "shortcuts dialog"
 msgid "Grid View"
-msgstr "Tamuɣli s tebdart"
+msgstr ""
 
 #: src/resources/ui/shortcuts-dialog.blp:161
 msgctxt "shortcuts dialog"
@@ -5529,20 +5569,15 @@ msgstr ""
 
 #: src/resources/ui/shortcuts-dialog.blp:168
 #: src/resources/ui/shortcuts-dialog.blp:174
-#, fuzzy
-#| msgid "Open Folder"
 msgctxt "shortcuts dialog"
 msgid "Expand Folder"
-msgstr "Ldi Akaram"
+msgstr ""
 
 #: src/resources/ui/shortcuts-dialog.blp:180
 #: src/resources/ui/shortcuts-dialog.blp:186
-#, fuzzy
-#| msgctxt "shortcut window"
-#| msgid "Create Folder"
 msgctxt "shortcuts dialog"
 msgid "Collapse Folder"
-msgstr "Snulfu-d akaram"
+msgstr "Sbeḍfes akaram"
 
 #: src/resources/ui/shortcuts-dialog.blp:194
 msgctxt "shortcuts dialog"
@@ -5658,55 +5693,60 @@ msgstr "Mdel asfaylu neɣ iccer"
 
 #: src/resources/ui/shortcuts-dialog.blp:316
 msgctxt "shortcuts dialog"
+msgid "Show All Tabs"
+msgstr ""
+
+#: src/resources/ui/shortcuts-dialog.blp:321
+msgctxt "shortcuts dialog"
 msgid "Restore Closed Tab"
 msgstr "Err-d iccer yettwamedlen"
 
-#: src/resources/ui/shortcuts-dialog.blp:323
+#: src/resources/ui/shortcuts-dialog.blp:328
 msgctxt "shortcuts dialog"
 msgid "Go to Previous Tab"
 msgstr "Ddu ɣer yiccer yezrin"
 
-#: src/resources/ui/shortcuts-dialog.blp:328
+#: src/resources/ui/shortcuts-dialog.blp:333
 msgctxt "shortcuts dialog"
 msgid "Go to Next Tab"
 msgstr "Ddu ɣer yiccer uḍfir"
 
-#: src/resources/ui/shortcuts-dialog.blp:333
+#: src/resources/ui/shortcuts-dialog.blp:338
 msgctxt "shortcuts dialog"
 msgid "Open Tab"
 msgstr "Ldi accer"
 
-#: src/resources/ui/shortcuts-dialog.blp:340
+#: src/resources/ui/shortcuts-dialog.blp:345
 msgctxt "shortcuts dialog"
 msgid "Move Tab Left"
 msgstr "Smimmeḍ iccer ɣer tama tazelmaḍt"
 
-#: src/resources/ui/shortcuts-dialog.blp:345
+#: src/resources/ui/shortcuts-dialog.blp:350
 msgctxt "shortcuts dialog"
 msgid "Move Tab Right"
 msgstr "Smimmeḍ iccer ɣer tama tayeffust"
 
-#: src/resources/ui/shortcuts-dialog.blp:351
+#: src/resources/ui/shortcuts-dialog.blp:356
 msgctxt "shortcuts dialog"
 msgid "App"
 msgstr "Asnas"
 
-#: src/resources/ui/shortcuts-dialog.blp:354
+#: src/resources/ui/shortcuts-dialog.blp:359
 msgctxt "shortcuts dialog"
 msgid "Show Preferences"
 msgstr "Sken-d ismenyifen"
 
-#: src/resources/ui/shortcuts-dialog.blp:359
+#: src/resources/ui/shortcuts-dialog.blp:364
 msgctxt "shortcuts dialog"
 msgid "Shortcuts"
 msgstr "Inegzumen"
 
-#: src/resources/ui/shortcuts-dialog.blp:364
+#: src/resources/ui/shortcuts-dialog.blp:369
 msgctxt "shortcuts dialog"
 msgid "Show Help"
 msgstr "Sken-d tallalt"
 
-#: src/resources/ui/shortcuts-dialog.blp:369
+#: src/resources/ui/shortcuts-dialog.blp:374
 msgctxt "shortcuts dialog"
 msgid "Quit"
 msgstr "Ffeɣ"
