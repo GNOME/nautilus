@@ -64,7 +64,7 @@ from typing import NamedTuple
 functionNameRegex = re.compile(r'^(\w+) ?\(')
 parameterRegex = re.compile(
     r'^\s*(?P<type>(const\s+)?\w+)'
-    r'\s+(?P<stars>\**)'
+    r'\s+(?P<stars>\*(?:[ \t]*\*)*)?'
     r'\s*(?P<name>\w+)'
     r'\s*(?P<end>,|\))'
     r'\s*$')
@@ -97,7 +97,7 @@ def matchParameter(line):
     name = match.group('name')
     assert(name is not None)
     stars = match.group('stars')
-    numStars = len(stars) if stars is not None else 0
+    numStars = stars.count('*') if stars is not None else 0
     end = match.group('end')
     isLastParameter = True if end is not None and end == ')' else False
     return ParameterInfo(paramType, name, numStars, isLastParameter)
